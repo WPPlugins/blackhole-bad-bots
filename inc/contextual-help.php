@@ -16,7 +16,7 @@ function blackhole_get_help_sidebar() {
 		
 		'<ul>'.
 		'<li><a target="_blank" href="https://plugin-planet.com/blackhole-pro/">'. esc_html__('Get Blackhole Pro&nbsp;&raquo;', 'blackhole-bad-bots') .'</a></li>'.
-		'<li><a target="_blank" href="http://m0n.co/donate">'. esc_html__('Make a donation&nbsp;&raquo;', 'blackhole-bad-bots') .'</a></li>'.
+		'<li><a target="_blank" href="https://m0n.co/donate">'. esc_html__('Make a donation&nbsp;&raquo;', 'blackhole-bad-bots') .'</a></li>'.
 		'</ul>'.
 		
 		'<div id="fb-root"></div>
@@ -320,6 +320,10 @@ function blackhole_settings_contextual_help() {
 				'<p>'. 
 					esc_html__('Blackhole blocks bad bots via their reported IP address. This setting enables you to whitelist bots based on their reported user agent. ', 'blackhole-bad-bots') . 
 					esc_html__('That way you will never block important things like Google, et al. Note: any strings entered here will be matched against the user agent via regular expression. Separate multiple strings with commas.', 'blackhole-bad-bots') . 
+				'</p>'.
+				
+				'<p>'. 
+					esc_html__('Note that the IP address of your server automatically is added to the whitelist. If you are using anything like caching, load-balancing, or reverse proxy, make sure to add their respective IPs to the whitelist. ', 'blackhole-bad-bots') . 
 				'</p>'.
 				
 				'<p><em>'. esc_html__('Default: aolbuild, baidu, bingbot, bingpreview, msnbot, duckduckgo, adsbot-google, googlebot, mediapartners-google, teoma, slurp, yandex', 'blackhole-bad-bots') .'</em></p>'. 

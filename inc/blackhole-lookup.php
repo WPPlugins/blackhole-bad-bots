@@ -65,7 +65,7 @@ function blackhole_whois($ip) {
 		$replacements = array("\n", "\n\n", "");
 		$patterns = array("/\\n\\n\\n\\n/i", "/\\n\\n\\n/i", "/#(\s)?/i");
 		$buffer = preg_replace($patterns, $replacements, $buffer);
-		$buffer = htmlentities(trim($buffer), ENT_QUOTES, 'UTF-8');
+		$buffer = htmlentities(trim($buffer), ENT_QUOTES, get_option('blog_charset', 'UTF-8'));
 		
 		$msg .= $buffer;
 		

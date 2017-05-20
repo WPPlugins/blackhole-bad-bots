@@ -5,11 +5,11 @@ if (!defined('ABSPATH')) exit;
 function blackhole_menu_pages() {
 	
 	// add_menu_page( $page_title, $menu_title, $capability, $menu_slug, $function, $icon_url, $position );
-	add_menu_page('Blackhole for Bad Bots', 'Blackhole', 'manage_options', 'blackhole_settings', 'blackhole_display_settings'); // avoid duplicate menu item: menu function = submenu function
+	add_menu_page(esc_html__('Blackhole for Bad Bots', 'blackhole-bad-bots'), esc_html__('Blackhole', 'blackhole-bad-bots'), 'manage_options', 'blackhole_settings', 'blackhole_display_settings'); // avoid duplicate menu item: menu function = submenu function
 	
 	// add_submenu_page( $parent_slug, $page_title, $menu_title, $capability, $menu_slug, $function );
-	add_submenu_page('blackhole_settings', 'Settings', 'Settings', 'manage_options', 'blackhole_settings', 'blackhole_display_settings'); // avoid duplicate menu item: parent slug = menu slug
-	add_submenu_page('blackhole_settings', 'Bad Bots', 'Bad Bots', 'manage_options', 'blackhole_badbots',  'blackhole_display_badbots');
+	add_submenu_page('blackhole_settings', esc_html__('Settings', 'blackhole-bad-bots'), esc_html__('Settings', 'blackhole-bad-bots'), 'manage_options', 'blackhole_settings', 'blackhole_display_settings'); // avoid duplicate menu item: parent slug = menu slug
+	add_submenu_page('blackhole_settings', esc_html__('Bad Bots', 'blackhole-bad-bots'), esc_html__('Bad Bots', 'blackhole-bad-bots'), 'manage_options', 'blackhole_badbots',  'blackhole_display_badbots');
 	
 }
 

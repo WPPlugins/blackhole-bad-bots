@@ -7,14 +7,28 @@
 	Author: Jeff Starr
 	Contributors: specialk
 	Author URI: https://plugin-planet.com/
-	Donate link: http://m0n.co/donate
+	Donate link: https://m0n.co/donate
 	Requires at least: 4.1
-	Tested up to: 4.7
-	Stable tag: 1.5
-	Version: 1.5
+	Tested up to: 4.8
+	Stable tag: 1.6
+	Version: 1.6
 	Text Domain: blackhole-bad-bots
 	Domain Path: /languages
 	License: GPL v2 or later
+*/
+
+/*
+	This program is free software; you can redistribute it and/or
+	modify it under the terms of the GNU General Public License
+	as published by the Free Software Foundation; either version 2
+	of the License, or (at your option) any later version.
+	
+	This program is distributed in the hope that it will be useful,
+	but WITHOUT ANY WARRANTY; without even the implied warranty of
+	MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+	GNU General Public License for more details.
+	
+	Get a copy of the GNU General Public License: http://www.gnu.org/licenses/
 */
 
 if (!defined('ABSPATH')) die();
@@ -56,6 +70,9 @@ if (!class_exists('Blackhole_Bad_Bots')) {
 		}
 		
 		public static function options() {
+			
+			$ip_address = isset($_SERVER['SERVER_ADDR']) ? sanitize_text_field($_SERVER['SERVER_ADDR']) : '';
+			
 			$blackhole_options = array(
 				'email_alerts'    => true,
 				'email_address'   => get_option('admin_email'),
@@ -63,9 +80,11 @@ if (!class_exists('Blackhole_Bad_Bots')) {
 				'message_display' => 'default',
 				'message_custom'  => '<h1>'. esc_html__('You have been banned from this site.', 'blackhole-bad-bots') .'</h1>',
 				'bot_whitelist'   => 'aolbuild, baidu, bingbot, bingpreview, msnbot, duckduckgo, adsbot-google, googlebot, mediapartners-google, teoma, slurp, yandex',
-				'ip_whitelist'    => '',
+				'ip_whitelist'    => $ip_address,
 			);
+			
 			return apply_filters('blackhole_options', $blackhole_options);
+			
 		}
 		
 		public static function badbots() {
@@ -86,7 +105,7 @@ if (!class_exists('Blackhole_Bad_Bots')) {
 		
 		private function constants() {
 			if (!defined('BBB_REQUIRE')) define('BBB_REQUIRE', '4.1');
-			if (!defined('BBB_VERSION')) define('BBB_VERSION', '1.5');
+			if (!defined('BBB_VERSION')) define('BBB_VERSION', '1.6');
 			if (!defined('BBB_NAME'))    define('BBB_NAME',    'Blackhole for Bad Bots');
 			if (!defined('BBB_AUTHOR'))  define('BBB_AUTHOR',  'Jeff Starr');
 			if (!defined('BBB_HOME'))    define('BBB_HOME',    'https://wordpress.org/plugins/blackhole-bad-bots/');
@@ -158,7 +177,7 @@ if (!class_exists('Blackhole_Bad_Bots')) {
 		}
 		
 		public function check_version() {
-			global $wp_version;
+			$wp_version = get_bloginfo('version');
 			if (isset($_GET['activate']) && $_GET['activate'] == 'true') {
 				if (version_compare($wp_version, BBB_REQUIRE, '<')) {
 					if (is_plugin_active(BBB_FILE)) {

@@ -9,6 +9,9 @@ function blackhole_template($ip, $date, $whois, $vars) {
 ?><!doctype html>  
 <html lang="en-US">
 	<head>
+		<meta name="robots" content="noindex,nofollow">
+		<meta name="robots" content="noarchive">
+		<meta name="robots" content="nosnippet">
 		<title>Welcome to Blackhole!</title>
 		<style>
 			body {

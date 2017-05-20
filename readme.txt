@@ -3,15 +3,15 @@
 Plugin Name: Blackhole for Bad Bots
 Plugin URI: https://perishablepress.com/blackhole-bad-bots/
 Description: Protects your site against bad bots by trapping them in a blackhole.
-Tags: antispam, anti-spam, anti spam, bad bots, ban, blacklist, block, bots, honeypot, ip, protect, robots, robots.txt, security, spam, spider, trap, whois
+Tags: anti-spam, bots, honeypot, security, whois,  antispam, anti spam, bad bots, ban, blacklist, block, ip, protect, robots, robots.txt, spam, spider, trap
 Author: Jeff Starr
 Contributors: specialk
 Author URI: https://plugin-planet.com/
-Donate link: http://m0n.co/donate
+Donate link: https://m0n.co/donate
 Requires at least: 4.1
-Tested up to: 4.7
-Stable tag: 1.5
-Version: 1.5
+Tested up to: 4.8
+Stable tag: 1.6
+Version: 1.6
 Text Domain: blackhole-bad-bots
 Domain Path: /languages
 License: GPL v2 or later
@@ -44,9 +44,9 @@ _Using a caching plugin? Check out the [Installation notes](https://wordpress.or
 * Blackhole link includes "nofollow" attribute
 * Plugin options configurable via settings screen
 * Works silently behind the scenes to protect your site
-* Optionally receive an email alert with WHOIS lookup for blocked bots
-* All major search engine bots are whitelisted so they will never get blocked
+* Whitelists all major search engines to never block
 * Focused on flexibility, performance, and security
+* Email alerts with WHOIS lookup for blocked bots
 * Complete inline documentation via the Help tab
 * Provides setting to whitelist any IP addresses
 * Customize the message displayed to bad bots ;)
@@ -174,6 +174,7 @@ Blackhole provides plenty of hooks for customizing and extending:
 	blackhole_trigger
 	blackhole_vars
 	blackhole_log
+	blackhole_ip_keys
 	blackhole_alert_name
 	blackhole_alert_subject
 	blackhole_alert_message
@@ -236,7 +237,7 @@ Note: uninstalling the plugin from the WP Plugins screen results in the removal 
 
 **What other security plugins do you recommend?**
 
-I recently recorded a video tutorial series for Lynda.com on [how to secure WordPress sites](http://m0n.co/securewp). That's a good place to learn more about the best techniques and WP plugins for protecting your site against threats.
+I recently recorded a video tutorial series for Lynda.com on [how to secure WordPress sites](https://m0n.co/securewp). That's a good place to learn more about the best techniques and WP plugins for protecting your site against threats.
 
 **How is this plugin different than a firewall?**
 
@@ -339,7 +340,7 @@ Send any questions or feedback via my [contact form](https://perishablepress.com
 
 == Support development of this plugin ==
 
-I develop and maintain this free plugin with love for the WordPress community. To show support, you can [make a cash donation](http://m0n.co/donate), [bitcoin donation](http://m0n.co/bitcoin), or purchase one of my books: 
+I develop and maintain this free plugin with love for the WordPress community. To show support, you can [make a cash donation](https://m0n.co/donate), [bitcoin donation](https://m0n.co/bitcoin), or purchase one of my books: 
 
 * [The Tao of WordPress](https://wp-tao.com/)
 * [Digging into WordPress](https://digwp.com/)
@@ -358,6 +359,19 @@ Links, tweets and likes also appreciated. Thanks! :)
 
 
 == Changelog ==
+
+**1.6 (2017/04/09)**
+
+* Updates default IP keys
+* Adds some missing translation strings
+* Auto-adds server IP to whitelist settings
+* Adds French translation (thanks to Bouzin)
+* Adds filter for IP keys, `blackhole_ip_keys`
+* Adds meta noindex, nofollow to blackhole page
+* Replaces global `$wp_version` with `get_bloginfo('version')`
+* Enhances default character set for whois lookup
+* Regenerates default translation template
+* Tests on WordPress version 4.8
 
 **1.5 (2017/03/08)**
 

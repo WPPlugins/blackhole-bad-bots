@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2017-03-08 17:49+0000\n"
+"POT-Creation-Date: 2017-05-04 19:39+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: \n"
@@ -14,103 +14,70 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "X-Generator: Loco - https://localise.biz/"
 
-#: blackhole.php:64 inc/blackhole-core.php:265
+#: blackhole.php:67 inc/blackhole-core.php:267
 msgid "You have been banned from this site."
 msgstr ""
 
-#: blackhole.php:120
+#: blackhole.php:125
 msgid "Get Blackhole Pro!"
 msgstr ""
 
-#: blackhole.php:121
+#: blackhole.php:126
 msgid "Go&nbsp;Pro"
 msgstr ""
 
-#: blackhole.php:126
+#: blackhole.php:131 inc/settings-display.php:11 inc/settings-display.php:11
 msgid "Settings"
 msgstr ""
 
-#: blackhole.php:138
+#: blackhole.php:143
 msgid "Click here to rate and review this plugin on WordPress.org"
 msgstr ""
 
-#: blackhole.php:139
+#: blackhole.php:144
 msgid "Rate this plugin&nbsp;&raquo;"
 msgstr ""
 
-#: blackhole.php:152
+#: blackhole.php:157
 msgid "Warning:"
 msgstr ""
 
-#: blackhole.php:152
+#: blackhole.php:157
 msgid ""
 "Pro version of Blackhole currently active. Free and Pro versions cannot be "
 "activated at the same time. "
 msgstr ""
 
-#: blackhole.php:153 blackhole.php:167
+#: blackhole.php:158 blackhole.php:172
 msgid "Please return to the"
 msgstr ""
 
-#: blackhole.php:153 blackhole.php:167
+#: blackhole.php:158 blackhole.php:172
 msgid "WP Admin Area"
 msgstr ""
 
-#: blackhole.php:153
+#: blackhole.php:158
 msgid "and try again."
 msgstr ""
 
-#: blackhole.php:166
+#: blackhole.php:171
 msgid "requires WordPress "
 msgstr ""
 
-#: blackhole.php:166
+#: blackhole.php:171
 msgid " or higher, and has been deactivated! "
 msgstr ""
 
-#: blackhole.php:167
+#: blackhole.php:172
 msgid "to upgrade WordPress and try again."
 msgstr ""
 
-#: blackhole.php:179 blackhole.php:183
+#: blackhole.php:184 blackhole.php:188
 msgid "Cheatin&rsquo; huh?"
 msgstr ""
 
-#: inc/badbots-register.php:13
-msgid "List of blocked bots"
-msgstr ""
-
-#: inc/badbots-register.php:14
-msgid "Reset the list of bad bots"
-msgstr ""
-
-#: inc/badbots-register.php:15 inc/settings-register.php:24 
-#: inc/settings-register.php:214
-msgid "Get Blackhole Pro &raquo;"
-msgstr ""
-
-#: inc/badbots-register.php:39
-msgid "Here is a complete log of all blocked bots. "
-msgstr ""
-
-#: inc/badbots-register.php:40
-msgid "To remove a bot from the list, click the"
-msgstr ""
-
-#: inc/badbots-register.php:41
-msgid "Visit the Help tab for complete documentation."
-msgstr ""
-
-#: inc/badbots-register.php:50
-msgid "Reset Bad Bot Log"
-msgstr ""
-
-#: inc/badbots-register.php:88
-msgid "Delete this bot"
-msgstr ""
-
 #. Name of the plugin
-#: inc/blackhole-core.php:9
+#: inc/blackhole-core.php:9 inc/settings-display.php:8
 msgid "Blackhole for Bad Bots"
 msgstr ""
 
@@ -118,31 +85,31 @@ msgstr ""
 msgid "Do NOT follow this link or you will be banned from the site!"
 msgstr ""
 
-#: inc/blackhole-core.php:99
+#: inc/blackhole-core.php:101
 msgid "Error: Invalid Address"
 msgstr ""
 
-#: inc/blackhole-core.php:174
+#: inc/blackhole-core.php:176
 msgid "Bad Bot Alert at "
 msgstr ""
 
-#: inc/blackhole-core.php:177
+#: inc/blackhole-core.php:179
 msgid "Request URI: "
 msgstr ""
 
-#: inc/blackhole-core.php:178
+#: inc/blackhole-core.php:180
 msgid "IP Address: "
 msgstr ""
 
-#: inc/blackhole-core.php:179
+#: inc/blackhole-core.php:181
 msgid "User Agent: "
 msgstr ""
 
-#: inc/blackhole-core.php:180
+#: inc/blackhole-core.php:182
 msgid "Whois Lookup: "
 msgstr ""
 
-#: inc/blackhole-core.php:266
+#: inc/blackhole-core.php:268
 msgid ""
 "If you think there has been a mistake, please contact the administrator via "
 "proxy server."
@@ -172,118 +139,12 @@ msgstr ""
 msgid "No bots deleted."
 msgstr ""
 
-#: inc/blackhole-lookup.php:13
-msgid "IP address required for WHOIS lookup. "
+#: inc/settings-display.php:8
+msgid "Blackhole"
 msgstr ""
 
-#: inc/blackhole-lookup.php:20 inc/blackhole-lookup.php:54
-msgid "Timed-out connecting to "
-msgstr ""
-
-#: inc/blackhole-lookup.php:20 inc/blackhole-lookup.php:54
-msgid " (port 43). "
-msgstr ""
-
-#: inc/blackhole-lookup.php:49
-msgid "Deferred to specific whois server: "
-msgstr ""
-
-#: inc/blackhole-lookup.php:49
-msgid "..."
-msgstr ""
-
-#: inc/settings-register.php:14
-msgid "Add these rules to your site&rsquo;s robots.txt file"
-msgstr ""
-
-#: inc/settings-register.php:15
-msgid "Enable email alerts"
-msgstr ""
-
-#: inc/settings-register.php:16
-msgid "Email address for alerts"
-msgstr ""
-
-#: inc/settings-register.php:17
-msgid "Email address for &ldquo;From&rdquo; header"
-msgstr ""
-
-#: inc/settings-register.php:18
-msgid "Message displayed to blocked bots"
-msgstr ""
-
-#: inc/settings-register.php:19 inc/contextual-help.php:278
-msgid "Custom message"
-msgstr ""
-
-#: inc/settings-register.php:19
-msgid "(when Custom is selected in previous setting)"
-msgstr ""
-
-#: inc/settings-register.php:20
-msgid "User agents that never should be blocked"
-msgstr ""
-
-#: inc/settings-register.php:20 inc/settings-register.php:21
-msgid "(separate with commas)"
-msgstr ""
-
-#: inc/settings-register.php:21
-msgid "IP addresses that never should be blocked"
-msgstr ""
-
-#: inc/settings-register.php:22 inc/settings-register.php:170
-msgid "Restore default plugin options"
-msgstr ""
-
-#: inc/settings-register.php:23 inc/settings-register.php:204
-msgid "Show support with a 5-star rating &raquo;"
-msgstr ""
-
-#: inc/settings-register.php:55
-msgid ""
-"Thanks for using the free Blackhole plugin. May your site be free of "
-"disobedient bots. Visit the Help tab for complete documentation."
-msgstr ""
-
-#: inc/settings-register.php:64
-msgid "Default Message"
-msgstr ""
-
-#: inc/settings-register.php:64
-msgid "(displays some basic text and markup)"
-msgstr ""
-
-#: inc/settings-register.php:68
-msgid "Custom Message"
-msgstr ""
-
-#: inc/settings-register.php:68
-msgid "(define your own message in the next setting)"
-msgstr ""
-
-#: inc/settings-register.php:72 inc/contextual-help.php:279
-msgid "Into the Void"
-msgstr ""
-
-#: inc/settings-register.php:72
-msgid "(displays an empty page with a black background)"
-msgstr ""
-
-#: inc/settings-register.php:186
-msgid "Please check WP General Settings."
-msgstr ""
-
-#: inc/settings-register.php:193
-msgid "Add the following rules to your site&rsquo;s robots.txt file:"
-msgstr ""
-
-#: inc/settings-register.php:206
-msgid "Help keep Blackhole going strong! A huge THANK YOU for your support!"
-msgstr ""
-
-#: inc/settings-register.php:216 inc/contextual-help.php:47
-msgid "Blackhole Pro"
+#: inc/settings-display.php:12 inc/settings-display.php:12
+msgid "Bad Bots"
 msgstr ""
 
 #: inc/contextual-help.php:9 inc/contextual-help.php:213
@@ -318,6 +179,10 @@ msgstr ""
 msgid "Pro Version"
 msgstr ""
 
+#: inc/contextual-help.php:47 inc/settings-register.php:216
+msgid "Blackhole Pro"
+msgstr ""
+
 #: inc/contextual-help.php:50
 msgid ""
 "Like Blackhole for Bad Bots? Show support and upgrade to the Pro version. "
@@ -334,7 +199,7 @@ msgid "Pro version features include:"
 msgstr ""
 
 #: inc/contextual-help.php:65 inc/contextual-help.php:111 
-#: inc/contextual-help.php:383
+#: inc/contextual-help.php:387
 msgid "Bad Bot Log"
 msgstr ""
 
@@ -560,7 +425,8 @@ msgstr ""
 msgid "plugin documentation"
 msgstr ""
 
-#: inc/contextual-help.php:201 inc/contextual-help.php:203
+#: inc/contextual-help.php:201 inc/contextual-help.php:203 
+#: inc/settings-register.php:14
 msgid "Robots Rules"
 msgstr ""
 
@@ -614,7 +480,8 @@ msgstr ""
 msgid "Check your robots.txt rules"
 msgstr ""
 
-#: inc/contextual-help.php:234 inc/contextual-help.php:236
+#: inc/contextual-help.php:234 inc/contextual-help.php:236 
+#: inc/settings-register.php:15
 msgid "Email Alerts"
 msgstr ""
 
@@ -628,7 +495,7 @@ msgstr ""
 msgid "Default: Enabled"
 msgstr ""
 
-#: inc/contextual-help.php:242
+#: inc/contextual-help.php:242 inc/settings-register.php:16
 msgid "Email Address"
 msgstr ""
 
@@ -671,7 +538,7 @@ msgstr ""
 msgid "Frontend Display"
 msgstr ""
 
-#: inc/contextual-help.php:270
+#: inc/contextual-help.php:270 inc/settings-register.php:18
 msgid "Message Display"
 msgstr ""
 
@@ -689,8 +556,16 @@ msgstr ""
 msgid "Displays some basic text and markup"
 msgstr ""
 
+#: inc/contextual-help.php:278 inc/settings-register.php:19
+msgid "Custom message"
+msgstr ""
+
 #: inc/contextual-help.php:278
 msgid "Define your own message in the next setting"
+msgstr ""
+
+#: inc/contextual-help.php:279 inc/settings-register.php:72
+msgid "Into the Void"
 msgstr ""
 
 #: inc/contextual-help.php:279
@@ -701,7 +576,7 @@ msgstr ""
 msgid "Default: Default message"
 msgstr ""
 
-#: inc/contextual-help.php:284
+#: inc/contextual-help.php:284 inc/settings-register.php:19
 msgid "Message Custom"
 msgstr ""
 
@@ -770,7 +645,7 @@ msgstr ""
 msgid "Whitelist Settings"
 msgstr ""
 
-#: inc/contextual-help.php:318
+#: inc/contextual-help.php:318 inc/settings-register.php:20
 msgid "Whitelisted Bots"
 msgstr ""
 
@@ -787,94 +662,144 @@ msgid ""
 "expression. Separate multiple strings with commas."
 msgstr ""
 
-#: inc/contextual-help.php:325
+#: inc/contextual-help.php:326
+msgid ""
+"Note that the IP address of your server automatically is added to the "
+"whitelist. If you are using anything like caching, load-balancing, or "
+"reverse proxy, make sure to add their respective IPs to the whitelist. "
+msgstr ""
+
+#: inc/contextual-help.php:329
 msgid ""
 "Default: aolbuild, baidu, bingbot, bingpreview, msnbot, duckduckgo, adsbot-"
 "google, googlebot, mediapartners-google, teoma, slurp, yandex"
 msgstr ""
 
-#: inc/contextual-help.php:327
+#: inc/contextual-help.php:331 inc/settings-register.php:21
 msgid "Whitelisted IPs"
 msgstr ""
 
-#: inc/contextual-help.php:330
+#: inc/contextual-help.php:334
 msgid "Here you can whitelist bots based on their IP address. "
 msgstr ""
 
-#: inc/contextual-help.php:331
+#: inc/contextual-help.php:335
 msgid ""
 "Any IPs entered here will be matched against the reported IP address via "
 "regular expression. "
 msgstr ""
 
-#: inc/contextual-help.php:332
+#: inc/contextual-help.php:336
 msgid "So you can block entire ranges of IPs by adding something like"
 msgstr ""
 
-#: inc/contextual-help.php:333
+#: inc/contextual-help.php:337
 msgid "Separate multiple IP/strings with commas."
 msgstr ""
 
-#: inc/contextual-help.php:336
+#: inc/contextual-help.php:340
 msgid "Default: Blank/none"
 msgstr ""
 
-#: inc/contextual-help.php:346 inc/contextual-help.php:348
+#: inc/contextual-help.php:350 inc/contextual-help.php:352 
+#: inc/settings-register.php:22
 msgid "Reset Options"
 msgstr ""
 
-#: inc/contextual-help.php:350
+#: inc/contextual-help.php:354
 msgid ""
 "This setting enables you to restore the default plugin settings. Does not "
 "affect the Bad Bot Log."
 msgstr ""
 
-#: inc/contextual-help.php:352 inc/contextual-help.php:414
+#: inc/contextual-help.php:356 inc/contextual-help.php:418
 msgid "Default: none (it&rsquo;s just a link)"
 msgstr ""
 
-#: inc/contextual-help.php:385
+#: inc/contextual-help.php:389 inc/badbots-register.php:11
 msgid "Welcome to Blackhole.."
 msgstr ""
 
-#: inc/contextual-help.php:387
+#: inc/contextual-help.php:391
 msgid ""
 "On this screen you will find a complete log of all blocked bots. Everything "
 "should be self-explanatory, but there are a few tricks worth knowing:"
 msgstr ""
 
-#: inc/contextual-help.php:390
+#: inc/contextual-help.php:394
 msgid "To delete any bot(s), click its [x] button"
 msgstr ""
 
-#: inc/contextual-help.php:391
+#: inc/contextual-help.php:395
 msgid "The plugin adds a default bot as an example (cannot be deleted)"
 msgstr ""
 
-#: inc/contextual-help.php:392
+#: inc/contextual-help.php:396
 msgid ""
 "To clear the log and restore the default bot, click the link, &ldquo;Reset "
 "Bad Bots&rdquo;"
 msgstr ""
 
-#: inc/contextual-help.php:396
+#: inc/contextual-help.php:400
 msgid ""
 "Note that the Pro version provides much more information for each bot, along "
 "with robust bot-management features like refined search and Geo/IP lookups. "
 msgstr ""
 
-#: inc/contextual-help.php:397
+#: inc/contextual-help.php:401
 msgid "Check out Blackhole Pro&nbsp;&raquo;"
 msgstr ""
 
-#: inc/contextual-help.php:408 inc/contextual-help.php:410
+#: inc/contextual-help.php:412 inc/contextual-help.php:414 
+#: inc/badbots-register.php:14
 msgid "Reset Bad Bots"
 msgstr ""
 
-#: inc/contextual-help.php:412
+#: inc/contextual-help.php:416
 msgid ""
 "This setting enables you to clear the Bad Bot Log and restore the default "
 "bot. Does not affect plugin settings."
+msgstr ""
+
+#: inc/badbots-register.php:13
+msgid "Blocked Bots"
+msgstr ""
+
+#: inc/badbots-register.php:13
+msgid "List of blocked bots"
+msgstr ""
+
+#: inc/badbots-register.php:14
+msgid "Reset the list of bad bots"
+msgstr ""
+
+#: inc/badbots-register.php:15 inc/settings-register.php:24
+msgid "Upgrade to Pro"
+msgstr ""
+
+#: inc/badbots-register.php:15 inc/settings-register.php:24 
+#: inc/settings-register.php:214
+msgid "Get Blackhole Pro &raquo;"
+msgstr ""
+
+#: inc/badbots-register.php:39
+msgid "Here is a complete log of all blocked bots. "
+msgstr ""
+
+#: inc/badbots-register.php:40
+msgid "To remove a bot from the list, click the"
+msgstr ""
+
+#: inc/badbots-register.php:41
+msgid "Visit the Help tab for complete documentation."
+msgstr ""
+
+#: inc/badbots-register.php:50
+msgid "Reset Bad Bot Log"
+msgstr ""
+
+#: inc/badbots-register.php:88
+msgid "Delete this bot"
 msgstr ""
 
 #: inc/resources-enqueue.php:30 inc/resources-enqueue.php:35
@@ -911,6 +836,120 @@ msgstr ""
 
 #: inc/resources-enqueue.php:43
 msgid "No, stay on the leader."
+msgstr ""
+
+#: inc/settings-register.php:11
+msgid "Set the Controls.."
+msgstr ""
+
+#: inc/settings-register.php:14
+msgid "Add these rules to your site&rsquo;s robots.txt file"
+msgstr ""
+
+#: inc/settings-register.php:15
+msgid "Enable email alerts"
+msgstr ""
+
+#: inc/settings-register.php:16
+msgid "Email address for alerts"
+msgstr ""
+
+#: inc/settings-register.php:17
+msgid "From Address"
+msgstr ""
+
+#: inc/settings-register.php:17
+msgid "Email address for &ldquo;From&rdquo; header"
+msgstr ""
+
+#: inc/settings-register.php:18
+msgid "Message displayed to blocked bots"
+msgstr ""
+
+#: inc/settings-register.php:19
+msgid "(when Custom is selected in previous setting)"
+msgstr ""
+
+#: inc/settings-register.php:20
+msgid "User agents that never should be blocked"
+msgstr ""
+
+#: inc/settings-register.php:20 inc/settings-register.php:21
+msgid "(separate with commas)"
+msgstr ""
+
+#: inc/settings-register.php:21
+msgid "IP addresses that never should be blocked"
+msgstr ""
+
+#: inc/settings-register.php:22 inc/settings-register.php:170
+msgid "Restore default plugin options"
+msgstr ""
+
+#: inc/settings-register.php:23
+msgid "Support Plugin"
+msgstr ""
+
+#: inc/settings-register.php:23 inc/settings-register.php:204
+msgid "Show support with a 5-star rating &raquo;"
+msgstr ""
+
+#: inc/settings-register.php:55
+msgid ""
+"Thanks for using the free Blackhole plugin. May your site be free of "
+"disobedient bots. Visit the Help tab for complete documentation."
+msgstr ""
+
+#: inc/settings-register.php:64
+msgid "Default Message"
+msgstr ""
+
+#: inc/settings-register.php:64
+msgid "(displays some basic text and markup)"
+msgstr ""
+
+#: inc/settings-register.php:68
+msgid "Custom Message"
+msgstr ""
+
+#: inc/settings-register.php:68
+msgid "(define your own message in the next setting)"
+msgstr ""
+
+#: inc/settings-register.php:72
+msgid "(displays an empty page with a black background)"
+msgstr ""
+
+#: inc/settings-register.php:186
+msgid "Please check WP General Settings."
+msgstr ""
+
+#: inc/settings-register.php:193
+msgid "Add the following rules to your site&rsquo;s robots.txt file:"
+msgstr ""
+
+#: inc/settings-register.php:206
+msgid "Help keep Blackhole going strong! A huge THANK YOU for your support!"
+msgstr ""
+
+#: inc/blackhole-lookup.php:13
+msgid "IP address required for WHOIS lookup. "
+msgstr ""
+
+#: inc/blackhole-lookup.php:20 inc/blackhole-lookup.php:54
+msgid "Timed-out connecting to "
+msgstr ""
+
+#: inc/blackhole-lookup.php:20 inc/blackhole-lookup.php:54
+msgid " (port 43). "
+msgstr ""
+
+#: inc/blackhole-lookup.php:49
+msgid "Deferred to specific whois server: "
+msgstr ""
+
+#: inc/blackhole-lookup.php:49
+msgid "..."
 msgstr ""
 
 #. Description of the plugin
