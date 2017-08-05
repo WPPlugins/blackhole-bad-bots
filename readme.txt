@@ -10,8 +10,8 @@ Author URI: https://plugin-planet.com/
 Donate link: https://m0n.co/donate
 Requires at least: 4.1
 Tested up to: 4.8
-Stable tag: 1.6
-Version: 1.6
+Stable tag: 1.7
+Version: 1.7
 Text Domain: blackhole-bad-bots
 Domain Path: /languages
 License: GPL v2 or later
@@ -122,17 +122,19 @@ Done. See the next section to learn more and validate your robots.txt file.
 
 **Caching Plugins**
 
-Blackhole for Bad Bots is not yet tested with all caching plugins and scripts. So it may not be compatible with all of them. Here is a list of known compatible caching plugins and the steps required for full compatibility:
+Blackhole for Bad Bots is not yet tested with all caching plugins and scripts. So it may not be compatible with all of them. Here is a list of known compatible caching plugins/scripts and the steps required for full compatibility:
 
-* WP Fastest Cache — Add the blackhole trigger URL to the cache ignore list
-* [Report another caching plugin](https://perishablepress.com/contact/)
+* WP Fastest Cache
+* Siteground SG SuperCacher plugin
+* Probably others: [report another cache plugin](https://perishablepress.com/contact/)
 
-If you are using a caching plugin or script, and Blackhole isn't working, you can try one of the the following solutions:
+If you are using a caching plugin, follow these steps:
 
-* Add the blackhole URL (available via the "Robots Rules" setting) to your caching plugin's "ignore" list
-* Add the IP(s) of your caching script or load balancer to the Blackhole setting, "Whitelisted IPs"
+* Add the Blackhole URL (available via the "Robots Rules" setting) to the cache plugin's "ignore" list
+* Add the IP(s) of your site, proxy server, cache plugin, etc. to the Blackhole setting, "Whitelisted IPs"
+* Also check out the [whitelist tutorial](https://plugin-planet.com/blackhole-pro-whitelist-plugins/) for more information
 
-If neither of those tricks work, it's recommended to deactivate the plugin. Please test thoroughly (refer to next section for more infos).
+If none of those tricks work, it's recommended to deactivate the plugin. Please test thoroughly (refer to next section for more infos).
 
 
 
@@ -158,7 +160,7 @@ You can also whitelist bots by IP address. Visit the setting, "Whitelisted IPs",
 
 	123.456.
 
-That will allow all bots reporting any IP that begins with `123.456.`.
+That will allow all bots reporting any IP that begins with `123.456.`. You can also whitelist IP addresses using CIDR notation. Check out the Help tab on the plugin settings page for details.
 
 
 
@@ -359,6 +361,14 @@ Links, tweets and likes also appreciated. Thanks! :)
 
 
 == Changelog ==
+
+**1.7 (2017/07/29)**
+
+* Adds support for CIDR notation for whitelisted IPs
+* Adds function to ignore command-line requests
+* Adds logic to ignore WP-Cron requests
+* Updates contextual help (Help tab)
+* Tests on WordPress 4.9 (alpha)
 
 **1.6 (2017/04/09)**
 

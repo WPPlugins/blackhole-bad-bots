@@ -3,15 +3,15 @@
 	Plugin Name: Blackhole for Bad Bots
 	Plugin URI: https://perishablepress.com/blackhole-bad-bots/
 	Description: Protects your site against bad bots by trapping them in a blackhole.
-	Tags: antispam, anti-spam, anti spam, bad bots, ban, blacklist, block, bots, honeypot, ip, protect, robots, robots.txt, security, spam, spider, trap, whois
+	Tags: anti-spam, bots, honeypot, security, whois,  antispam, anti spam, bad bots, ban, blacklist, block, ip, protect, robots, robots.txt, spam, spider, trap
 	Author: Jeff Starr
 	Contributors: specialk
 	Author URI: https://plugin-planet.com/
 	Donate link: https://m0n.co/donate
 	Requires at least: 4.1
 	Tested up to: 4.8
-	Stable tag: 1.6
-	Version: 1.6
+	Stable tag: 1.7
+	Version: 1.7
 	Text Domain: blackhole-bad-bots
 	Domain Path: /languages
 	License: GPL v2 or later
@@ -20,15 +20,18 @@
 /*
 	This program is free software; you can redistribute it and/or
 	modify it under the terms of the GNU General Public License
-	as published by the Free Software Foundation; either version 2
-	of the License, or (at your option) any later version.
+	as published by the Free Software Foundation; either version 
+	2 of the License, or (at your option) any later version.
 	
 	This program is distributed in the hope that it will be useful,
 	but WITHOUT ANY WARRANTY; without even the implied warranty of
 	MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
 	GNU General Public License for more details.
 	
-	Get a copy of the GNU General Public License: http://www.gnu.org/licenses/
+	You should have received a copy of the GNU General Public License
+	with this program. If not, visit: https://www.gnu.org/licenses/
+	
+	Copyright 2017 Monzilla Media. All rights reserved.
 */
 
 if (!defined('ABSPATH')) die();
@@ -105,7 +108,7 @@ if (!class_exists('Blackhole_Bad_Bots')) {
 		
 		private function constants() {
 			if (!defined('BBB_REQUIRE')) define('BBB_REQUIRE', '4.1');
-			if (!defined('BBB_VERSION')) define('BBB_VERSION', '1.6');
+			if (!defined('BBB_VERSION')) define('BBB_VERSION', '1.7');
 			if (!defined('BBB_NAME'))    define('BBB_NAME',    'Blackhole for Bad Bots');
 			if (!defined('BBB_AUTHOR'))  define('BBB_AUTHOR',  'Jeff Starr');
 			if (!defined('BBB_HOME'))    define('BBB_HOME',    'https://wordpress.org/plugins/blackhole-bad-bots/');

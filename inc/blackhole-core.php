@@ -18,22 +18,66 @@ function blackhole_whitelist() {
 	
 	global $bbb_options;
 	
-	$whitelist_bots = isset($bbb_options['bot_whitelist']) ? $bbb_options['bot_whitelist'] : '';
-	$whitelist_bots = array_filter(array_map('trim', explode(',', $whitelist_bots)));
-	$whitelist_bots = implode('|', $whitelist_bots);
-	
-	$whitelist_ips = isset($bbb_options['ip_whitelist']) ? $bbb_options['ip_whitelist'] : '';
-	$whitelist_ips = array_filter(array_map('trim', explode(',', $whitelist_ips)));
-	$whitelist_ips = implode('|', $whitelist_ips);
-	
 	$vars = blackhole_get_vars();
 	
 	list ($ip_address, $request_uri, $query_string, $user_agent, $referrer, $protocol, $method) = $vars;
 	
-	if (!empty($whitelist_bots) && preg_match("/(".  $whitelist_bots .")/i",  $user_agent, $matches)) return true;
-	if (!empty($whitelist_ips)  && preg_match("/^(". $whitelist_ips  .")$/i", $ip_address, $matches)) return true;
+	// bots
+	
+	$whitelist_bots = isset($bbb_options['bot_whitelist']) ? $bbb_options['bot_whitelist'] : '';
+	$whitelist_bots = array_filter(array_map('trim', explode(',', $whitelist_bots)));
+	$whitelist_bots = implode('|', $whitelist_bots);
+	
+	if (!empty($whitelist_bots) && preg_match("/(".  $whitelist_bots .")/i",  $user_agent, $matches)) {
+		
+		return true;
+	
+	}
+	
+	// ips
+	
+	$whitelist_ips = isset($bbb_options['ip_whitelist']) ? $bbb_options['ip_whitelist'] : '';
+	$whitelist_ips = array_filter(array_map('trim', explode(',', $whitelist_ips)));
+	
+	foreach ($whitelist_ips as $ip) {
+		
+		if (strpos($ip, '/') === false) {
+			
+			if (substr($ip_address, 0, strlen($ip)) === $ip) {
+				
+				return true;
+				
+			}
+			
+		} else {
+			
+			if (blackhole_ip_in_range($ip_address, $ip)) {
+				
+				return true;
+				
+			}
+			
+		}
+		
+	}
 	
 	return false;
+	
+}
+
+function blackhole_ip_in_range($ip, $range) {
+
+	list($range, $netmask) = explode('/', $range, 2);
+	
+	$range_decimal = ip2long($range);
+	
+	$ip_decimal = ip2long($ip);
+	
+	$wildcard_decimal = pow(2, (32 - $netmask)) - 1;
+	
+	$netmask_decimal = ~ $wildcard_decimal;
+	
+	return (($ip_decimal & $netmask_decimal) == ($range_decimal & $netmask_decimal));
 	
 }
 
@@ -295,6 +339,22 @@ function blackhole_is_login() {
 	
 }
 
+function blackhole_is_tty() {
+	
+	if (function_exists('posix_isatty')) {
+		
+		if (defined('STDOUT')) {
+			
+			if (posix_isatty(STDOUT)) return true;
+			
+		}
+		
+	}
+	
+	return false;
+	
+}
+
 function blackhole_abort() {
 	
 	$ignore_loggedin = apply_filters('blackhole_ignore_loggedin', false);
@@ -307,7 +367,9 @@ function blackhole_abort() {
 		($ignore_backend  && is_admin()) || 
 		($ignore_login    && blackhole_is_login()) || 
 		
-		(blackhole_whitelist())
+		(blackhole_whitelist()) || 
+		(blackhole_is_tty()) ||
+		(wp_doing_cron())
 		
 	) return true;
 	

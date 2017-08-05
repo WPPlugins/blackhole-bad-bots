@@ -333,11 +333,21 @@ function blackhole_settings_contextual_help() {
 				'<p>'. 
 					esc_html__('Here you can whitelist bots based on their IP address. ', 'blackhole-bad-bots') . 
 					esc_html__('Any IPs entered here will be matched against the reported IP address via regular expression. ', 'blackhole-bad-bots') . 
-					esc_html__('So you can block entire ranges of IPs by adding something like', 'blackhole-bad-bots') .' <code>173.203.204.</code> '. 
-					esc_html__('Separate multiple IP/strings with commas.', 'blackhole-bad-bots') . 
+					esc_html__('So you can do any of the following:', 'blackhole-bad-bots') . 
+					
+				'<ul>'. 
+					'<li>'. esc_html__('Block an individual IP address, like', 'blackhole-bad-bots') .' <code>173.203.204.22</code></li>'. 
+					'<li>'. esc_html__('Block a range of sequential IP addresses, like', 'blackhole-bad-bots') .' <code>173.203.</code></li>'. 
+					'<li>'. esc_html__('Block a range of IP addresses in CIDR notation, like', 'blackhole-bad-bots') .' <code>173.203.204.22/24</code></li>'. 
+				'</ul>'. 
+				
+				'<p>'. 
+					esc_html__('Separate multiple IP/strings with commas. ', 'blackhole-bad-bots') . 
+					esc_html__('Note that the plugin automatically adds your server IP address, if it is available. ', 'blackhole-bad-bots') . 
+					esc_html__('If you are using anything like caching, load-balancing, or reverse proxy, make sure to add their respective IPs to the whitelist.', 'blackhole-bad-bots') . 
 				'</p>'.
 				
-				'<p><em>'. esc_html__('Default: Blank/none', 'blackhole-bad-bots') .'</em></p>'
+				'<p><em>'. esc_html__('Default: Your server IP address, or blank/none if server IP is not available', 'blackhole-bad-bots') .'</em></p>'
 			
 		)
 	);
