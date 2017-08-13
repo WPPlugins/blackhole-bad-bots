@@ -367,9 +367,9 @@ function blackhole_abort() {
 		($ignore_backend  && is_admin()) || 
 		($ignore_login    && blackhole_is_login()) || 
 		
+		(defined('DOING_CRON') && DOING_CRON) || 
 		(blackhole_whitelist()) || 
-		(blackhole_is_tty()) ||
-		(wp_doing_cron())
+		(blackhole_is_tty())
 		
 	) return true;
 	

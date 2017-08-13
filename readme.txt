@@ -10,8 +10,8 @@ Author URI: https://plugin-planet.com/
 Donate link: https://m0n.co/donate
 Requires at least: 4.1
 Tested up to: 4.8
-Stable tag: 1.7
-Version: 1.7
+Stable tag: 1.7.1
+Version: 1.7.1
 Text Domain: blackhole-bad-bots
 Domain Path: /languages
 License: GPL v2 or later
@@ -361,6 +361,11 @@ Links, tweets and likes also appreciated. Thanks! :)
 
 
 == Changelog ==
+
+**1.7.1 (2017/08/13)**
+
+* Replaces `wp_doing_cron()` with direct check for `DOING_CRON`
+* Tests on WordPress 4.9 (alpha)
 
 **1.7 (2017/07/29)**
 
