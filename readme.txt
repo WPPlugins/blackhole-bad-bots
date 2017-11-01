@@ -9,9 +9,10 @@ Contributors: specialk
 Author URI: https://plugin-planet.com/
 Donate link: https://m0n.co/donate
 Requires at least: 4.1
-Tested up to: 4.8
-Stable tag: 1.7.1
-Version: 1.7.1
+Tested up to: 4.9
+Stable tag: 1.8
+Version: 1.8
+Requires PHP: 5.2
 Text Domain: blackhole-bad-bots
 Domain Path: /languages
 License: GPL v2 or later
@@ -223,7 +224,14 @@ _[More options available in the Pro version &raquo;](https://plugin-planet.com/b
 
 **Uninstalling**
 
-Blackhole for Bad Bots cleans up after itself. All plugin settings and the bad bot list will be removed from your database when the plugin is uninstalled via the Plugins screen.
+Blackhole for Bad Bots cleans up after itself. All plugin settings and the bad bot list will be removed from your database when the plugin is uninstalled via the Plugins screen. After uninstalling, don't forget to remove the blackhole rules from your `robots.txt` file. It's fine to leave them in place, it will not hurt anything, but they serve no purpose without the plugin installed.
+
+More specifically, Blackhole adds only two things to the database: options and bot list. When the plugin is uninstalled/deleted via the Plugins screen, both of those items are removed automatically via the following lines in `uninstall.php`:
+
+	delete_option('bbb_options');
+	delete_option('bbb_badbots');
+
+So after uninstalling the plugin and deleting the robots.txt rules, there will be no trace of Blackhole for Bad Bots on your site.
 
 
 
@@ -320,18 +328,17 @@ By default, WordPress will automatically serve a hidden, "virtual" robots.txt fi
 
 **Which WP caching plugins are compatible with Blackhole?**
 
-Blackhole for Bad Bots is not yet tested with all caching plugins and scripts. So it may not be compatible with all of them. Here is a list of known compatible caching plugins and the steps required for full compatibility:
+Check out the section on "Caching Plugins" in the [plugin documentation](https://wordpress.org/plugins/blackhole-bad-bots/#installation)
 
-* WP Fastest Cache — Add the blackhole trigger URL to the cache ignore list
-* [Report another caching plugin](https://perishablepress.com/contact/)
 
-If you are using a caching plugin or script, and Blackhole isn't working, you can try one of the the following solutions:
+**Does Blackhole clean up after itself?**
 
-* Add the blackhole URL (available via the "Robots Rules" setting) to your caching plugin's "ignore" list
-* Add the IP(s) of your caching script or load balancer to the Blackhole setting, "Whitelisted IPs"
+Yes! As explained in the "Uninstalling" section in the [plugin documentation](https://wordpress.org/plugins/blackhole-bad-bots/#installation), when Blackhole is uninstalled via the Plugins screen, it removes everything from the database. After uninstalling, don't forget to remove the blackhole rules from your `robots.txt` file. Then there will be zero trace of the plugin on your site.
 
-If neither of those tricks work, it's recommended to deactivate the plugin. Please test thoroughly (for more info, refer to the "Testing" section in the readme.txt).
 
+**Do you offer any other security plugins?**
+
+Yes, check out [BBQ: Block Bad Queries](https://wordpress.org/plugins/block-bad-queries/) for super-fast WordPress firewall security. I also have a [video course on WordPress security](https://m0n.co/securewp) with more plugin recommendations and lots of tips and tricks.
 
 
 **Got a question?**
@@ -361,6 +368,12 @@ Links, tweets and likes also appreciated. Thanks! :)
 
 
 == Changelog ==
+
+**1.8 (2017/10/19)**
+
+* Adds to default whitelisted user agents: `apis-google`, `facebot`, `facebookexternalhit`, `pinterest`, `twitter`, `wordpress`
+* Updates readme/documentation
+* Tests on WordPress 4.9
 
 **1.7.1 (2017/08/13)**
 
@@ -467,5 +480,3 @@ Important: if you are upgrading from a previous version and are using a Custom W
 **1.0 (2016/02/22)**
 
 * Initial release
-
-

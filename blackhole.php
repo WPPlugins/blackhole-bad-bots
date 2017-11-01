@@ -9,9 +9,10 @@
 	Author URI: https://plugin-planet.com/
 	Donate link: https://m0n.co/donate
 	Requires at least: 4.1
-	Tested up to: 4.8
-	Stable tag: 1.7.1
-	Version: 1.7.1
+	Tested up to: 4.9
+	Stable tag: 1.8
+	Version: 1.8
+	Requires PHP: 5.2
 	Text Domain: blackhole-bad-bots
 	Domain Path: /languages
 	License: GPL v2 or later
@@ -82,7 +83,7 @@ if (!class_exists('Blackhole_Bad_Bots')) {
 				'email_from'      => get_option('admin_email'),
 				'message_display' => 'default',
 				'message_custom'  => '<h1>'. esc_html__('You have been banned from this site.', 'blackhole-bad-bots') .'</h1>',
-				'bot_whitelist'   => 'aolbuild, baidu, bingbot, bingpreview, msnbot, duckduckgo, adsbot-google, googlebot, mediapartners-google, teoma, slurp, yandex',
+				'bot_whitelist'   => 'aolbuild, baidu, bingbot, bingpreview, msnbot, duckduckgo, facebot, facebookexternalhit, adsbot-google, apis-google, googlebot, mediapartners-google, teoma, slurp, yandex, pinterest, twitter, wordpress',
 				'ip_whitelist'    => $ip_address,
 			);
 			
@@ -108,7 +109,7 @@ if (!class_exists('Blackhole_Bad_Bots')) {
 		
 		private function constants() {
 			if (!defined('BBB_REQUIRE')) define('BBB_REQUIRE', '4.1');
-			if (!defined('BBB_VERSION')) define('BBB_VERSION', '1.7.1');
+			if (!defined('BBB_VERSION')) define('BBB_VERSION', '1.8');
 			if (!defined('BBB_NAME'))    define('BBB_NAME',    'Blackhole for Bad Bots');
 			if (!defined('BBB_AUTHOR'))  define('BBB_AUTHOR',  'Jeff Starr');
 			if (!defined('BBB_HOME'))    define('BBB_HOME',    'https://wordpress.org/plugins/blackhole-bad-bots/');
