@@ -1,8 +1,8 @@
-<?php // Blackhole for Bad Bots - Blackhole WHOIS Lookup
+<?php // Blackhole for Bad Bots - Blackhole WHOIS Lookup 
 
 if (!defined('ABSPATH')) exit;
 
-function blackhole_whois($ip) { 
+function blackhole_whois($ip) {
 	
 	$msg = '';
 	$extra = '';

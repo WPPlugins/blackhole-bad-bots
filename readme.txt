@@ -10,8 +10,8 @@ Author URI: https://plugin-planet.com/
 Donate link: https://m0n.co/donate
 Requires at least: 4.1
 Tested up to: 4.9
-Stable tag: 1.9.1
-Version: 1.9.1
+Stable tag: 1.9.2
+Version: 1.9.2
 Requires PHP: 5.2
 Text Domain: blackhole-bad-bots
 Domain Path: /languages
@@ -23,7 +23,7 @@ Protect your site against bad bots by trapping them in a virtual blackhole.
 
 == Description ==
 
-> Gutenberg-compliant: works perfectly with or without Gutenberg 
+> Gutenberg-compliant: works perfectly with or without Gutenberg
 
 Add your own virtual Blackhole trap for bad bots. The Blackhole plugin includes a hidden link to your pages. You then add a line to your robots.txt file that forbids bots from following the hidden link. Bots that ignore or disobey your robots rules will crawl the link and fall into the honeypot trap. Once trapped, bad bots are denied further access to your WordPress-powered website.
 
@@ -361,7 +361,7 @@ Links, tweets and likes also appreciated. Thanks! :)
 
 == Changelog ==
 
-**1.9/1.9.1 (2018/05/11)**
+**1.9/1.9.1/1.9.2 (2018/05/11)**
 
 * Adds support for WP Fastest Cache
 * Improves support for caching plugins
