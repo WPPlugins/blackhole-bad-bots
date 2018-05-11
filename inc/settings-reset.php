@@ -80,7 +80,14 @@ function blackhole_reset_badbots() {
 		$badbots_update = update_option('bbb_badbots', $badbots_default);
 		
 		$result = 'false';
-		if ($badbots_update) $result = 'true';
+		
+		if ($badbots_update) {
+			
+			blackhole_clear_cache();
+			
+			$result = 'true';
+			
+		}
 		
 		$location = admin_url('admin.php?page=blackhole_badbots&reset-badbots='. $result);
 		wp_redirect($location);
@@ -106,7 +113,14 @@ function blackhole_delete_bot() {
 		$badbots_update = update_option('bbb_badbots', $bbb_badbots);
 		
 		$result = 'false';
-		if ($badbots_update) $result = 'true';
+		
+		if ($badbots_update) {
+			
+			blackhole_clear_cache();
+			
+			$result = 'true';
+			
+		}
 		
 		$location = admin_url('admin.php?page=blackhole_badbots&delete-bot='. $result);
 		wp_redirect($location);

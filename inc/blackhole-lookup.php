@@ -2,7 +2,7 @@
 
 if (!defined('ABSPATH')) exit;
 
-function blackhole_whois($ip) {
+function blackhole_whois($ip) { 
 	
 	$msg = '';
 	$extra = '';

@@ -202,7 +202,7 @@ function blackhole_callback_robots() {
 function blackhole_callback_rate($args) {
 	
 	$label = isset($args['label']) ? $args['label'] : esc_html__('Show support with a 5-star rating &raquo;', 'blackhole-bad-bots');
-	$href  = 'https://wordpress.org/support/view/plugin-reviews/'. BBB_SLUG .'?rate=5#postform';
+	$href  = 'https://wordpress.org/support/plugin/'. BBB_SLUG .'/reviews/?rate=5#new-post';
 	$title = esc_attr__('Help keep Blackhole going strong! A huge THANK YOU for your support!', 'blackhole-bad-bots');
 	
 	echo '<a target="_blank" class="bbb-rate-plugin" href="'. $href .'" title="'. $title .'">'. $label .'</a>';

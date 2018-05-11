@@ -87,7 +87,7 @@ function blackhole_callback_blocked_bots() {
 		
 		$delete_link = '<a class="bbb-delete-bot" href="'. $href .'" title="'. esc_attr__('Delete this bot', 'blackhole-bad-bots') .'">[x]</a> ';
 		
-		$delete = ($ip_address === '123.456.789.000') ? '<span class="bbb-delete-bot-icon"></span>' : $delete_link;
+		$delete = ($ip_address === '173.203.204.123') ? '<span class="bbb-delete-bot-icon"></span>' : $delete_link;
 		
 		echo '<li>'. $delete . $data .'</li>';
 		

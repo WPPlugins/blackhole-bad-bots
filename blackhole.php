@@ -10,8 +10,8 @@
 	Donate link: https://m0n.co/donate
 	Requires at least: 4.1
 	Tested up to: 4.9
-	Stable tag: 1.8
-	Version: 1.8
+	Stable tag: 1.9
+	Version: 1.9
 	Requires PHP: 5.2
 	Text Domain: blackhole-bad-bots
 	Domain Path: /languages
@@ -32,7 +32,7 @@
 	You should have received a copy of the GNU General Public License
 	with this program. If not, visit: https://www.gnu.org/licenses/
 	
-	Copyright 2017 Monzilla Media. All rights reserved.
+	Copyright 2018 Monzilla Media. All rights reserved.
 */
 
 if (!defined('ABSPATH')) die();
@@ -55,6 +55,7 @@ if (!class_exists('Blackhole_Bad_Bots')) {
 				add_action('plugins_loaded',      array(self::$instance, 'load_i18n'));
 				add_filter('plugin_action_links', array(self::$instance, 'action_links'), 10, 2);
 				add_filter('plugin_row_meta',     array(self::$instance, 'plugin_links'), 10, 2);
+				add_filter('safe_style_css',      array(self::$instance, 'blackhole_allow_style'));
 				
 				add_action('admin_enqueue_scripts', 'blackhole_enqueue_resources_admin');
 				add_action('admin_print_scripts',   'blackhole_print_js_vars_admin');
@@ -68,6 +69,7 @@ if (!class_exists('Blackhole_Bad_Bots')) {
 				
 				add_action('wp_footer', 'blackhole_trigger');
 				add_action('init',      'blackhole_scanner');
+				// add_filter('nonce_life', 'blackhole_nonce_life');
 				
 			}
 			return self::$instance;
@@ -75,16 +77,14 @@ if (!class_exists('Blackhole_Bad_Bots')) {
 		
 		public static function options() {
 			
-			$ip_address = isset($_SERVER['SERVER_ADDR']) ? sanitize_text_field($_SERVER['SERVER_ADDR']) : '';
-			
 			$blackhole_options = array(
 				'email_alerts'    => true,
 				'email_address'   => get_option('admin_email'),
 				'email_from'      => get_option('admin_email'),
 				'message_display' => 'default',
 				'message_custom'  => '<h1>'. esc_html__('You have been banned from this site.', 'blackhole-bad-bots') .'</h1>',
-				'bot_whitelist'   => 'aolbuild, baidu, bingbot, bingpreview, msnbot, duckduckgo, facebot, facebookexternalhit, adsbot-google, apis-google, googlebot, mediapartners-google, teoma, slurp, yandex, pinterest, twitter, wordpress',
-				'ip_whitelist'    => $ip_address,
+				'bot_whitelist'   => self::default_uas(),
+				'ip_whitelist'    => self::default_ips(),
 			);
 			
 			return apply_filters('blackhole_options', $blackhole_options);
@@ -94,8 +94,8 @@ if (!class_exists('Blackhole_Bad_Bots')) {
 		public static function badbots() {
 			$blackhole_badbots = array(
 				array(
-					'ip_address'   => '123.456.789.000',
-					'request_uri'  => 'http://example.com/',
+					'ip_address'   => '173.203.204.123',
+					'request_uri'  => 'https://example.com/',
 					'query_string' => 'example=true',
 					'user_agent'   => 'Cygnus X-1 (Space Invaders) User Agent (Atari 2600)',
 					'referrer'     => 'http://domain.tld/',
@@ -109,7 +109,7 @@ if (!class_exists('Blackhole_Bad_Bots')) {
 		
 		private function constants() {
 			if (!defined('BBB_REQUIRE')) define('BBB_REQUIRE', '4.1');
-			if (!defined('BBB_VERSION')) define('BBB_VERSION', '1.8');
+			if (!defined('BBB_VERSION')) define('BBB_VERSION', '1.9');
 			if (!defined('BBB_NAME'))    define('BBB_NAME',    'Blackhole for Bad Bots');
 			if (!defined('BBB_AUTHOR'))  define('BBB_AUTHOR',  'Jeff Starr');
 			if (!defined('BBB_HOME'))    define('BBB_HOME',    'https://wordpress.org/plugins/blackhole-bad-bots/');
@@ -133,6 +133,31 @@ if (!class_exists('Blackhole_Bad_Bots')) {
 				require_once BBB_DIR .'inc/badbots-register.php';
 				
 			}
+			
+		}
+		
+		public static function default_ips() {
+			
+			$ip_server = isset($_SERVER['SERVER_ADDR']) ? sanitize_text_field($_SERVER['SERVER_ADDR']) : '';
+			$ip_remote = isset($_SERVER['REMOTE_ADDR']) ? sanitize_text_field($_SERVER['REMOTE_ADDR']) : '';
+			
+			$ip_securi = '162.216.19.183';
+			$ip_wprocket = '167.114.255.163, 167.114.238.112, 167.114.236.135, 167.114.234.234';
+			
+			$ips = $ip_server .', '. $ip_remote .', '. $ip_securi .', '. $ip_wprocket;
+			
+			return apply_filters('blackhole_default_ips', $ips);
+			
+		}
+		
+		public static function default_uas() {
+			
+			$uas  = 'adsbot-google, aolbuild, apis-google, baidu, bingbot, bingpreview, butterfly, cloudflare, duckduckgo, embedly, ';
+			$uas .= 'facebookexternalhit, facebot, googlebot, ia_archiver, linkedinbot, mediapartners-google, msnbot, netcraftsurvey, ';
+			$uas .= 'outbrain, pinterest, quora, rogerbot, showyoubot, slackbot, slurp, sogou, teoma, tweetmemebot, twitterbot, ';
+			$uas .= 'urlresolver, vkshare, w3c_validator, wordpress, wprocketbot, yandex';
+			
+			return apply_filters('blackhole_default_uas', $uas);
 			
 		}
 		
@@ -194,6 +219,14 @@ if (!class_exists('Blackhole_Bad_Bots')) {
 			}
 		}
 		
+		public function blackhole_allow_style($styles) {
+			
+			$styles[] = 'display';
+			
+			return $styles;
+			
+		}
+
 		public function load_i18n() {
 			load_plugin_textdomain('blackhole-bad-bots', false, BBB_DIR .'languages/');
 		}

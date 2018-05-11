@@ -17,6 +17,7 @@ function blackhole_get_help_sidebar() {
 		'<ul>'.
 		'<li><a target="_blank" href="https://plugin-planet.com/blackhole-pro/">'. esc_html__('Get Blackhole Pro&nbsp;&raquo;', 'blackhole-bad-bots') .'</a></li>'.
 		'<li><a target="_blank" href="https://m0n.co/donate">'. esc_html__('Make a donation&nbsp;&raquo;', 'blackhole-bad-bots') .'</a></li>'.
+		'<li><a target="_blank" href="https://wordpress.org/support/plugin/blackhole-bad-bots/reviews/?rate=5#new-post">'. esc_html__('Give 5&#10025; Rating&nbsp;&raquo;', 'blackhole-bad-bots') .'</a></li>'.
 		'</ul>'.
 		
 		'<div id="fb-root"></div>
@@ -326,7 +327,7 @@ function blackhole_settings_contextual_help() {
 					esc_html__('Note that the IP address of your server automatically is added to the whitelist. If you are using anything like caching, load-balancing, or reverse proxy, make sure to add their respective IPs to the whitelist. ', 'blackhole-bad-bots') . 
 				'</p>'.
 				
-				'<p><em>'. esc_html__('Default: aolbuild, baidu, bingbot, bingpreview, msnbot, duckduckgo, adsbot-google, googlebot, mediapartners-google, teoma, slurp, yandex', 'blackhole-bad-bots') .'</em></p>'. 
+				'<p><em>'. esc_html__('Default: adsbot-google, aolbuild, apis-google, baidu, bingbot, bingpreview, butterfly, cloudflare, duckduckgo, embedly, facebookexternalhit, facebot, googlebot, ia_archiver, linkedinbot, mediapartners-google, msnbot, netcraftsurvey, outbrain, pinterest, quora, rogerbot, showyoubot, slackbot, slurp, sogou, teoma, tweetmemebot, twitterbot, urlresolver, vkshare, w3c_validator, wordpress, wprocketbot, yandex', 'blackhole-bad-bots') .'</em></p>'. 
 				
 				'<p><strong>'. esc_html__('Whitelisted IPs', 'blackhole-bad-bots') .'</strong></p>'.
 				
@@ -347,7 +348,7 @@ function blackhole_settings_contextual_help() {
 					esc_html__('If you are using anything like caching, load-balancing, or reverse proxy, make sure to add their respective IPs to the whitelist.', 'blackhole-bad-bots') . 
 				'</p>'.
 				
-				'<p><em>'. esc_html__('Default: Your server IP address, or blank/none if server IP is not available', 'blackhole-bad-bots') .'</em></p>'
+				'<p><em>'. esc_html__('Default: Your server IP address, your local IP address, Securi Sitecheck IP address, WP Rocket IP addresses', 'blackhole-bad-bots') .'</em></p>'
 			
 		)
 	);

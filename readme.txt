@@ -10,8 +10,8 @@ Author URI: https://plugin-planet.com/
 Donate link: https://m0n.co/donate
 Requires at least: 4.1
 Tested up to: 4.9
-Stable tag: 1.8
-Version: 1.8
+Stable tag: 1.9
+Version: 1.9
 Requires PHP: 5.2
 Text Domain: blackhole-bad-bots
 Domain Path: /languages
@@ -22,6 +22,8 @@ Protect your site against bad bots by trapping them in a virtual blackhole.
 
 
 == Description ==
+
+> Gutenberg-compliant: works perfectly with or without Gutenberg 
 
 Add your own virtual Blackhole trap for bad bots. The Blackhole plugin includes a hidden link to your pages. You then add a line to your robots.txt file that forbids bots from following the hidden link. Bots that ignore or disobey your robots rules will crawl the link and fall into the honeypot trap. Once trapped, bad bots are denied further access to your WordPress-powered website.
 
@@ -36,12 +38,12 @@ _Using a caching plugin? Check out the [Installation notes](https://wordpress.or
 * Easy to set up
 * Squeaky clean code
 * Focused and modular
-* Born of simplicity, no frills
 * Lightweight, fast and flexible
 * Built with the WordPress API
 * Works with other security plugins
 * Easy to reset the list of bad bots
 * Easy to delete any bot from the list
+* Regularly updated and "future proof"
 * Blackhole link includes "nofollow" attribute
 * Plugin options configurable via settings screen
 * Works silently behind the scenes to protect your site
@@ -74,7 +76,7 @@ By default, this plugin does NOT block any of the major search engines:
 * Yahoo!
 * Yandex
 
-These search engines (and all of their myriad variations) are whitelisted. They always are allowed full access to your site, even if they disobey your robots.txt rules. This list can be customized in the plugin settings.
+These search engines (and all of their myriad variations) are whitelisted. So are a bunch of other "useful" bots. They always are allowed full access to your site, even if they disobey your robots.txt rules. This list can be customized in the plugin settings.
 
 _Header Image Courtesy NASA/JPL-Caltech._
 
@@ -123,19 +125,9 @@ Done. See the next section to learn more and validate your robots.txt file.
 
 **Caching Plugins**
 
-Blackhole for Bad Bots is not yet tested with all caching plugins and scripts. So it may not be compatible with all of them. Here is a list of known compatible caching plugins/scripts and the steps required for full compatibility:
+Blackhole works with any type of caching plugin where "page caching" is not enabled.
 
-* WP Fastest Cache
-* Siteground SG SuperCacher plugin
-* Probably others: [report another cache plugin](https://perishablepress.com/contact/)
-
-If you are using a caching plugin, follow these steps:
-
-* Add the Blackhole URL (available via the "Robots Rules" setting) to the cache plugin's "ignore" list
-* Add the IP(s) of your site, proxy server, cache plugin, etc. to the Blackhole setting, "Whitelisted IPs"
-* Also check out the [whitelist tutorial](https://plugin-planet.com/blackhole-pro-whitelist-plugins/) for more information
-
-If none of those tricks work, it's recommended to deactivate the plugin. Please test thoroughly (refer to next section for more infos).
+There are many types of cache plugins. They provide all sorts of different caching mechanisms and features. All caching features work great with Blackhole except for “page caching”. With page caching, the required WP `init` hook may not be fired, which means that plugins like Blackhole are not able to log and ban requests dynamically. Fortunately, some of the most popular caching plugins provide settings that enable full compatibility with Blackhole. For a complete list, check out [this article](https://plugin-planet.com/blackhole-pro-cache-plugins/). Note: that article was written for [Blackhole Pro](https://plugin-planet.com/blackhole-pro/), but the compatibility list and general info apply also to Blackhole (free version).
 
 
 
@@ -358,16 +350,29 @@ I develop and maintain this free plugin with love for the WordPress community. T
 
 And/or purchase one of my premium WordPress plugins:
 
-* [BBQ Pro](https://plugin-planet.com/bbq-pro/) - Pro version of Block Bad Queries
-* [Blackhole Pro](https://plugin-planet.com/blackhole-pro/) - Pro version of Blackhole for Bad Bots
-* [SES Pro](https://plugin-planet.com/ses-pro/) - Super-simple &amp; flexible email signup forms
-* [USP Pro](https://plugin-planet.com/usp-pro/) - Pro version of User Submitted Posts
+* [BBQ Pro](https://plugin-planet.com/bbq-pro/) - Super fast WordPress firewall
+* [Blackhole Pro](https://plugin-planet.com/blackhole-pro/) - Automatically block bad bots
+* [Banhammer Pro](https://plugin-planet.com/banhammer-pro/) - Monitor traffic and ban the bad guys
+* [USP Pro](https://plugin-planet.com/usp-pro/) - Unlimited front-end forms
 
 Links, tweets and likes also appreciated. Thanks! :)
 
 
 
 == Changelog ==
+
+**1.9 (2018/05/11)**
+
+* Adds support for WP Fastest Cache
+* Improves support for caching plugins
+* Updates default set of whitelisted user agents
+* Updates default set of whitelisted IP addresses
+* Adds filter hook, `blackhole_verify_nonce`
+* Adds function to enable `display` in textarea settings
+* Changes example IP address to `173.203.204.123`
+* Fixes obscure `call_user_func` error
+* Generates new translation template
+* Tests on WordPress 5.0 (alpha)
 
 **1.8 (2017/10/19)**
 

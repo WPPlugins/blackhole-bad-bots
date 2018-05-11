@@ -2,6 +2,12 @@
 
 if (!defined('ABSPATH')) exit;
 
+function blackhole_nonce_life($life) {
+	
+	return 60; // enabled only when testing
+	
+}
+
 function blackhole_trigger() {
 	
 	$nonce = wp_create_nonce('blackhole_trigger');
@@ -355,6 +361,35 @@ function blackhole_is_tty() {
 	
 }
 
+function blackhole_disable_cache() {
+	
+	if (!defined('DONOTCACHEPAGE')) define('DONOTCACHEPAGE', true);
+	
+	if (
+		isset($GLOBALS['wp_fastest_cache']) && 
+		is_object($GLOBALS['wp_fastest_cache']) && 
+		method_exists($GLOBALS['wp_fastest_cache'], 'deleteCache') && 
+		is_callable(array($GLOBALS['wp_fastest_cache'], 'deleteCache'))
+	) {
+		
+		$GLOBALS['wp_fastest_cache']->deleteCache();
+		
+	}
+	
+	return DONOTCACHEPAGE;
+	
+}
+
+function blackhole_clear_cache() {
+	
+	if (function_exists('w3tc_pgcache_flush')) w3tc_pgcache_flush();
+	
+	if (function_exists('wp_cache_clear_cache')) wp_cache_clear_cache();
+	
+	if (isset($GLOBALS['wp_fastest_cache']) && method_exists($GLOBALS['wp_fastest_cache'], 'deleteCache')) $GLOBALS['wp_fastest_cache']->deleteCache();
+		
+}
+
 function blackhole_abort() {
 	
 	$ignore_loggedin = apply_filters('blackhole_ignore_loggedin', false);
@@ -431,7 +466,13 @@ function blackhole_scanner() {
 	
 	if (blackhole_abort()) return false;
 	
-	if (isset($_GET['blackhole']) && wp_verify_nonce($_GET['blackhole'], 'blackhole_trigger')) {
+	$verify = isset($_GET['blackhole']) ? wp_verify_nonce($_GET['blackhole'], 'blackhole_trigger') : false;
+	
+	$verify = apply_filters('blackhole_verify_nonce', $verify);
+	
+	if ($verify && isset($_GET['blackhole'])) {
+		
+		blackhole_disable_cache();
 		
 		if (blackhole_check_log()) {
 			
@@ -446,6 +487,8 @@ function blackhole_scanner() {
 	} else {
 		
 		if (blackhole_check_log()) {
+			
+			blackhole_disable_cache();
 			
 			blackhole_display_message();
 			
