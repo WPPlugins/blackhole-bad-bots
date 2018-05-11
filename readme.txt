@@ -10,8 +10,8 @@ Author URI: https://plugin-planet.com/
 Donate link: https://m0n.co/donate
 Requires at least: 4.1
 Tested up to: 4.9
-Stable tag: 1.9
-Version: 1.9
+Stable tag: 1.9.1
+Version: 1.9.1
 Requires PHP: 5.2
 Text Domain: blackhole-bad-bots
 Domain Path: /languages
@@ -361,7 +361,7 @@ Links, tweets and likes also appreciated. Thanks! :)
 
 == Changelog ==
 
-**1.9 (2018/05/11)**
+**1.9/1.9.1 (2018/05/11)**
 
 * Adds support for WP Fastest Cache
 * Improves support for caching plugins

@@ -10,8 +10,8 @@
 	Donate link: https://m0n.co/donate
 	Requires at least: 4.1
 	Tested up to: 4.9
-	Stable tag: 1.9
-	Version: 1.9
+	Stable tag: 1.9.1
+	Version: 1.9.1
 	Requires PHP: 5.2
 	Text Domain: blackhole-bad-bots
 	Domain Path: /languages
@@ -109,7 +109,7 @@ if (!class_exists('Blackhole_Bad_Bots')) {
 		
 		private function constants() {
 			if (!defined('BBB_REQUIRE')) define('BBB_REQUIRE', '4.1');
-			if (!defined('BBB_VERSION')) define('BBB_VERSION', '1.9');
+			if (!defined('BBB_VERSION')) define('BBB_VERSION', '1.9.1');
 			if (!defined('BBB_NAME'))    define('BBB_NAME',    'Blackhole for Bad Bots');
 			if (!defined('BBB_AUTHOR'))  define('BBB_AUTHOR',  'Jeff Starr');
 			if (!defined('BBB_HOME'))    define('BBB_HOME',    'https://wordpress.org/plugins/blackhole-bad-bots/');
