@@ -7,11 +7,11 @@ Tags: anti-spam, bots, honeypot, security, whois,  antispam, anti spam, bad bots
 Author: Jeff Starr
 Contributors: specialk
 Author URI: https://plugin-planet.com/
-Donate link: https://m0n.co/donate
+Donate link: https://monzillamedia.com/donate.html
 Requires at least: 4.1
 Tested up to: 4.9
-Stable tag: 1.9.2
-Version: 1.9.2
+Stable tag: 2.0
+Version: 2.0
 Requires PHP: 5.2
 Text Domain: blackhole-bad-bots
 Domain Path: /languages
@@ -22,8 +22,6 @@ Protect your site against bad bots by trapping them in a virtual blackhole.
 
 
 == Description ==
-
-> Gutenberg-compliant: works perfectly with or without Gutenberg
 
 Add your own virtual Blackhole trap for bad bots. The Blackhole plugin includes a hidden link to your pages. You then add a line to your robots.txt file that forbids bots from following the hidden link. Bots that ignore or disobey your robots rules will crawl the link and fall into the honeypot trap. Once trapped, bad bots are denied further access to your WordPress-powered website.
 
@@ -79,6 +77,14 @@ By default, this plugin does NOT block any of the major search engines:
 These search engines (and all of their myriad variations) are whitelisted. So are a bunch of other "useful" bots. They always are allowed full access to your site, even if they disobey your robots.txt rules. This list can be customized in the plugin settings.
 
 _Header Image Courtesy NASA/JPL-Caltech._
+
+
+
+**GDPR**
+
+This plugin automatically blocks bad bots. When bad bots fall into the trap, their IP address, user agent, and other information is stored in the WP database. No other user data is collected by this plugin. At any time, you may delete all saved data by visiting the plugin settings. So this plugin does _not_ do anything to make your site _less_ compliant with GDPR. I have done my best to ensure that this plugin is 100% GDPR compliant, but I'm not a lawyer so can't guarantee anything. To determine if your site is GDPR compliant, please consult an attorney.
+
+> Works perfectly with or without Gutenberg
 
 
 
@@ -301,6 +307,11 @@ Yes, the [Pro version](https://plugin-planet.com/blackhole-pro/) is available at
 Not yet, but it's on the to-do list.
 
 
+**Which IP address are added by default?**
+
+Your server IP address, your local (home) IP address, Securi Sitecheck IP address, WP Rocket IP addresses.
+
+
 **Can I manually include the blackhole link?**
 
 Yes, you can add the following code anywhere in your theme template:
@@ -341,7 +352,7 @@ Send any questions or feedback via my [contact form](https://perishablepress.com
 
 == Support development of this plugin ==
 
-I develop and maintain this free plugin with love for the WordPress community. To show support, you can [make a cash donation](https://m0n.co/donate), [bitcoin donation](https://m0n.co/bitcoin), or purchase one of my books: 
+I develop and maintain this free plugin with love for the WordPress community. To show support, you can [make a donation](https://monzillamedia.com/donate.html) or purchase one of my books: 
 
 * [The Tao of WordPress](https://wp-tao.com/)
 * [Digging into WordPress](https://digwp.com/)
@@ -360,6 +371,14 @@ Links, tweets and likes also appreciated. Thanks! :)
 
 
 == Changelog ==
+
+**2.0 (2018/08/21)**
+
+* Adds intro blurb to email alerts
+* Adds `rel="noopener noreferrer"` to all [blank-target links](https://perishablepress.com/wordpress-blank-target-vulnerability/)
+* Updates GDPR blurb and donate link
+* Regenerates default translation template
+* Further tests on WP 4.9 and 5.0 (alpha)
 
 **1.9/1.9.1/1.9.2 (2018/05/11)**
 

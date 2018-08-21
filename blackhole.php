@@ -7,11 +7,11 @@
 	Author: Jeff Starr
 	Contributors: specialk
 	Author URI: https://plugin-planet.com/
-	Donate link: https://m0n.co/donate
+	Donate link: https://monzillamedia.com/donate.html
 	Requires at least: 4.1
 	Tested up to: 4.9
-	Stable tag: 1.9.2
-	Version: 1.9.2
+	Stable tag: 2.0
+	Version: 2.0
 	Requires PHP: 5.2
 	Text Domain: blackhole-bad-bots
 	Domain Path: /languages
@@ -109,7 +109,7 @@ if (!class_exists('Blackhole_Bad_Bots')) {
 		
 		private function constants() {
 			if (!defined('BBB_REQUIRE')) define('BBB_REQUIRE', '4.1');
-			if (!defined('BBB_VERSION')) define('BBB_VERSION', '1.9.2');
+			if (!defined('BBB_VERSION')) define('BBB_VERSION', '2.0');
 			if (!defined('BBB_NAME'))    define('BBB_NAME',    'Blackhole for Bad Bots');
 			if (!defined('BBB_AUTHOR'))  define('BBB_AUTHOR',  'Jeff Starr');
 			if (!defined('BBB_HOME'))    define('BBB_HOME',    'https://wordpress.org/plugins/blackhole-bad-bots/');
@@ -169,7 +169,7 @@ if (!class_exists('Blackhole_Bad_Bots')) {
 				$pro_text   = esc_html__('Go&nbsp;Pro', 'blackhole-bad-bots');
 				$pro_style  = 'font-weight:bold;';
 				
-				$pro = '<a target="_blank" href="'. $pro_href .'" title="'. $pro_title .'" style="'. $pro_style .'">'. $pro_text .'</a>';
+				$pro = '<a target="_blank" rel="noopener noreferrer" href="'. $pro_href .'" title="'. $pro_title .'" style="'. $pro_style .'">'. $pro_text .'</a>';
 				
 				$settings = '<a href="'. admin_url('admin.php?page=blackhole_settings') .'">'. esc_html__('Settings', 'blackhole-bad-bots') .'</a>';
 				
@@ -186,7 +186,7 @@ if (!class_exists('Blackhole_Bad_Bots')) {
 				$rate_title = esc_attr__('Click here to rate and review this plugin on WordPress.org', 'blackhole-bad-bots');
 				$rate_text  = esc_html__('Rate this plugin&nbsp;&raquo;', 'blackhole-bad-bots');
 				
-				$links[] = '<a target="_blank" href="'. $rate_href .'" title="'. $rate_title .'">'. $rate_text .'</a>';
+				$links[] = '<a target="_blank" rel="noopener noreferrer" href="'. $rate_href .'" title="'. $rate_title .'">'. $rate_text .'</a>';
 				
 			}
 			return $links;

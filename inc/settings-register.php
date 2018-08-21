@@ -205,7 +205,7 @@ function blackhole_callback_rate($args) {
 	$href  = 'https://wordpress.org/support/plugin/'. BBB_SLUG .'/reviews/?rate=5#new-post';
 	$title = esc_attr__('Help keep Blackhole going strong! A huge THANK YOU for your support!', 'blackhole-bad-bots');
 	
-	echo '<a target="_blank" class="bbb-rate-plugin" href="'. $href .'" title="'. $title .'">'. $label .'</a>';
+	echo '<a target="_blank" rel="noopener noreferrer" class="bbb-rate-plugin" href="'. $href .'" title="'. $title .'">'. $label .'</a>';
 	
 }
 
@@ -215,7 +215,7 @@ function blackhole_callback_pro($args) {
 	$href  = 'https://plugin-planet.com/blackhole-pro/';
 	$alt   = esc_attr__('Blackhole Pro', 'blackhole-bad-bots');
 	
-	echo '<div class="blackhole-pro"><a target="_blank" href="'. $href .'" title="'. $label .'">';
+	echo '<div class="blackhole-pro"><a target="_blank" rel="noopener noreferrer" href="'. $href .'" title="'. $label .'">';
 	echo '<img src="'. BBB_URL .'/img/blackhole-pro.jpg" width="400" height="104" alt="'. $alt .'" /></a></div>';
 	
 }

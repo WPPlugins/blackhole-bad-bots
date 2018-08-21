@@ -225,7 +225,15 @@ function blackhole_send_email($whois) {
 
 	$subject = apply_filters('blackhole_alert_subject', __('Bad Bot Alert at ', 'blackhole-bad-bots') . $name);
 	
-	$message   = $date . "\n\n";
+	$intro  = __('Hello! This email alert is sent from your WordPress site. ', 'blackhole-bad-bots');
+	$intro .= __('There, you are using a plugin called Blackhole for Bad Bots. ', 'blackhole-bad-bots');
+	$intro .= __('This email alert tells you that the plugin is working great, ', 'blackhole-bad-bots');
+	$intro .= __('doing its job blocking bad bots. ', 'blackhole-bad-bots');
+	$intro .= __('Below you will find details about the bad bot that was denied access. ', 'blackhole-bad-bots');
+	$intro .= __('To disable these email alerts at any time, visit the plugin settings. ', 'blackhole-bad-bots');
+	
+	$message   = $intro . "\n\n";
+	$message  .= $date . "\n\n";
 	$message  .= __('Request URI: ',  'blackhole-bad-bots') . $request_uri    . "\n";
 	$message  .= __('IP Address: ',   'blackhole-bad-bots') . $ip_address     . "\n";
 	$message  .= __('User Agent: ',   'blackhole-bad-bots') . $user_agent     . "\n\n";

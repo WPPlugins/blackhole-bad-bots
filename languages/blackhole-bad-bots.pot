@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2018-03-20 18:43+0000\n"
+"POT-Creation-Date: 2018-08-21 22:47+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: \n"
@@ -14,7 +14,7 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "X-Generator: Loco https://localise.biz/"
 
-#: blackhole.php:85 inc/blackhole-core.php:317
+#: blackhole.php:85 inc/blackhole-core.php:325
 msgid "You have been banned from this site."
 msgstr ""
 
@@ -93,23 +93,47 @@ msgstr ""
 msgid "Bad Bot Alert at "
 msgstr ""
 
+#: inc/blackhole-core.php:228
+msgid "Hello! This email alert is sent from your WordPress site. "
+msgstr ""
+
 #: inc/blackhole-core.php:229
-msgid "Request URI: "
+msgid "There, you are using a plugin called Blackhole for Bad Bots. "
 msgstr ""
 
 #: inc/blackhole-core.php:230
-msgid "IP Address: "
+msgid "This email alert tells you that the plugin is working great, "
 msgstr ""
 
 #: inc/blackhole-core.php:231
-msgid "User Agent: "
+msgid "doing its job blocking bad bots. "
 msgstr ""
 
 #: inc/blackhole-core.php:232
+msgid "Below you will find details about the bad bot that was denied access. "
+msgstr ""
+
+#: inc/blackhole-core.php:233
+msgid "To disable these email alerts at any time, visit the plugin settings. "
+msgstr ""
+
+#: inc/blackhole-core.php:237
+msgid "Request URI: "
+msgstr ""
+
+#: inc/blackhole-core.php:238
+msgid "IP Address: "
+msgstr ""
+
+#: inc/blackhole-core.php:239
+msgid "User Agent: "
+msgstr ""
+
+#: inc/blackhole-core.php:240
 msgid "Whois Lookup: "
 msgstr ""
 
-#: inc/blackhole-core.php:318
+#: inc/blackhole-core.php:326
 msgid ""
 "If you think there has been a mistake, please contact the administrator via "
 "proxy server."
