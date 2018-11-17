@@ -9,9 +9,9 @@ Contributors: specialk
 Author URI: https://plugin-planet.com/
 Donate link: https://monzillamedia.com/donate.html
 Requires at least: 4.1
-Tested up to: 4.9
-Stable tag: 2.0
-Version: 2.0
+Tested up to: 5.0
+Stable tag: 2.1
+Version: 2.1
 Requires PHP: 5.2
 Text Domain: blackhole-bad-bots
 Domain Path: /languages
@@ -63,7 +63,7 @@ _[Pro version now available &raquo;](https://plugin-planet.com/blackhole-pro/)_
 
 **Whitelist**
 
-By default, this plugin does NOT block any of the major search engines:
+By default, this plugin does NOT block any of the major search engines (user agents):
 
 * AOL.com
 * Baidu
@@ -74,7 +74,15 @@ By default, this plugin does NOT block any of the major search engines:
 * Yahoo!
 * Yandex
 
-These search engines (and all of their myriad variations) are whitelisted. So are a bunch of other "useful" bots. They always are allowed full access to your site, even if they disobey your robots.txt rules. This list can be customized in the plugin settings.
+These search engines (and all of their myriad variations) are whitelisted via user agent. So are a bunch of other "useful" bots. They always are allowed full access to your site, even if they disobey your robots.txt rules. This list can be customized in the plugin settings. For a complete list of whitelisted bots, visit the Help tab in the plugin settings (under "Whitelist Settings").
+
+Also by default, Blackhole Pro whitelists the following IP addresses:
+
+	Securi    = 162.216.19.183
+	WP Rocket = 167.114.255.163, 167.114.238.112, 167.114.236.135, 167.114.234.234
+
+And then it also adds the IP address of your server and local machine (ISP).
+
 
 _Header Image Courtesy NASA/JPL-Caltech._
 
@@ -84,7 +92,7 @@ _Header Image Courtesy NASA/JPL-Caltech._
 
 This plugin automatically blocks bad bots. When bad bots fall into the trap, their IP address, user agent, and other information is stored in the WP database. No other user data is collected by this plugin. At any time, you may delete all saved data by visiting the plugin settings. So this plugin does _not_ do anything to make your site _less_ compliant with GDPR. I have done my best to ensure that this plugin is 100% GDPR compliant, but I'm not a lawyer so can't guarantee anything. To determine if your site is GDPR compliant, please consult an attorney.
 
-> Works perfectly with or without Gutenberg
+> Works perfectly with or without Gutenberg Block Editor
 
 
 
@@ -233,6 +241,12 @@ So after uninstalling the plugin and deleting the robots.txt rules, there will b
 
 
 
+**Like the plugin?**
+
+If you like Blackhole for Bad Bots, please take a moment to [give a 5-star rating](https://wordpress.org/support/plugin/blackhole-bad-bots/reviews/?rate=5#new-post). It helps to keep development and support going strong. Thank you!
+
+
+
 == Upgrade Notice ==
 
 To upgrade Blackhole for Bad Bots, remove the old version and replace with the new version. Or just click "Update" from the Plugins screen and let WordPress do it for you automatically.
@@ -371,6 +385,13 @@ Links, tweets and likes also appreciated. Thanks! :)
 
 
 == Changelog ==
+
+**2.1 (2018/11/16)**
+
+* Adds link to robots.txt from settings page
+* Adds homepage link to Plugins screen
+* Updates default translation template
+* Tests on WordPress 5.0 (beta)
 
 **2.0 (2018/08/21)**
 

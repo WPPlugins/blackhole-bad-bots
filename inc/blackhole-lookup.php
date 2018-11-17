@@ -6,6 +6,7 @@ function blackhole_whois($ip) {
 	
 	$msg = '';
 	$extra = '';
+	$buffer = '';
 	$server = 'whois.arin.net';
 	
 	if (!$ip = gethostbyname($ip)) {
@@ -22,7 +23,6 @@ function blackhole_whois($ip) {
 		} else {
 			
 			fputs($sock, "n " . $ip . "\n");
-			$buffer = '';
 			while (!feof($sock)) $buffer .= fgets($sock, 10240); 
 			fclose($sock);
 			
@@ -45,7 +45,6 @@ function blackhole_whois($ip) {
 		
 		if (isset($nextServer)) {
 			
-			$buffer = '';
 			$msg .= esc_html__('Deferred to specific whois server: ', 'blackhole-bad-bots') . $nextServer . esc_html__('...', 'blackhole-bad-bots') . "\n\n";
 			
 			if (!$sock = fsockopen($nextServer, 43, $num, $error, 10)) {

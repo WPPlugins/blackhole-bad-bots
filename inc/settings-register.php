@@ -190,7 +190,11 @@ function blackhole_callback_robots() {
 		$site_url = str_replace($base_url, '', $site_url);
 		$robots   = 'User-agent: *'. "\n" .'Disallow: '. $site_url;
 		
-		$display  = '<em>'. esc_html__('Add the following rules to your site&rsquo;s robots.txt file:', 'blackhole-bad-bots') .'</em>';
+		$robots_prefix = is_ssl() ? 'https://' : 'http://';
+		$robots_url    = isset($_SERVER['SERVER_NAME']) ? $robots_prefix . $_SERVER['SERVER_NAME'] .'/robots.txt' : '#';
+		$robots_link   = '<a target="_blank" rel="noopener noreferrer" href="'. esc_url($robots_url) .'" title="View robots.txt">'. esc_html__('robots.txt file', 'blackhole-bad-bots') .'</a>';
+		
+		$display  = '<em>'. esc_html__('Add the following rules to your site&rsquo;s ', 'blackhole-bad-bots') . $robots_link .':</em>';
 		$display .= '<pre>'. $robots .'</pre>';
 		
 	}

@@ -9,9 +9,9 @@
 	Author URI: https://plugin-planet.com/
 	Donate link: https://monzillamedia.com/donate.html
 	Requires at least: 4.1
-	Tested up to: 4.9
-	Stable tag: 2.0
-	Version: 2.0
+	Tested up to: 5.0
+	Stable tag: 2.1
+	Version: 2.1
 	Requires PHP: 5.2
 	Text Domain: blackhole-bad-bots
 	Domain Path: /languages
@@ -109,7 +109,7 @@ if (!class_exists('Blackhole_Bad_Bots')) {
 		
 		private function constants() {
 			if (!defined('BBB_REQUIRE')) define('BBB_REQUIRE', '4.1');
-			if (!defined('BBB_VERSION')) define('BBB_VERSION', '2.0');
+			if (!defined('BBB_VERSION')) define('BBB_VERSION', '2.1');
 			if (!defined('BBB_NAME'))    define('BBB_NAME',    'Blackhole for Bad Bots');
 			if (!defined('BBB_AUTHOR'))  define('BBB_AUTHOR',  'Jeff Starr');
 			if (!defined('BBB_HOME'))    define('BBB_HOME',    'https://wordpress.org/plugins/blackhole-bad-bots/');
@@ -181,6 +181,12 @@ if (!class_exists('Blackhole_Bad_Bots')) {
 		
 		public function plugin_links($links, $file) {
 			if ($file == plugin_basename(__FILE__)) {
+				
+				$home_href  = 'https://perishablepress.com/blackhole-bad-bots/';
+				$home_title = esc_attr__('Plugin Homepage', 'blackhole-bad-bots');
+				$home_text  = esc_html__('Homepage', 'blackhole-bad-bots');
+				
+				$links[] = '<a target="_blank" rel="noopener noreferrer" href="'. $home_href .'" title="'. $home_title .'">'. $home_text .'</a>';
 				
 				$rate_href  = 'https://wordpress.org/support/plugin/'. BBB_SLUG .'/reviews/?rate=5#new-post';
 				$rate_title = esc_attr__('Click here to rate and review this plugin on WordPress.org', 'blackhole-bad-bots');
