@@ -9,9 +9,9 @@
 	Author URI: https://plugin-planet.com/
 	Donate link: https://monzillamedia.com/donate.html
 	Requires at least: 4.1
-	Tested up to: 5.0
-	Stable tag: 2.1
-	Version: 2.1
+	Tested up to: 5.1
+	Stable tag: 2.2
+	Version: 2.2
 	Requires PHP: 5.2
 	Text Domain: blackhole-bad-bots
 	Domain Path: /languages
@@ -109,7 +109,7 @@ if (!class_exists('Blackhole_Bad_Bots')) {
 		
 		private function constants() {
 			if (!defined('BBB_REQUIRE')) define('BBB_REQUIRE', '4.1');
-			if (!defined('BBB_VERSION')) define('BBB_VERSION', '2.1');
+			if (!defined('BBB_VERSION')) define('BBB_VERSION', '2.2');
 			if (!defined('BBB_NAME'))    define('BBB_NAME',    'Blackhole for Bad Bots');
 			if (!defined('BBB_AUTHOR'))  define('BBB_AUTHOR',  'Jeff Starr');
 			if (!defined('BBB_HOME'))    define('BBB_HOME',    'https://wordpress.org/plugins/blackhole-bad-bots/');

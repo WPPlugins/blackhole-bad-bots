@@ -9,9 +9,9 @@ Contributors: specialk
 Author URI: https://plugin-planet.com/
 Donate link: https://monzillamedia.com/donate.html
 Requires at least: 4.1
-Tested up to: 5.0
-Stable tag: 2.1
-Version: 2.1
+Tested up to: 5.1
+Stable tag: 2.2
+Version: 2.2
 Requires PHP: 5.2
 Text Domain: blackhole-bad-bots
 Domain Path: /languages
@@ -386,12 +386,16 @@ Links, tweets and likes also appreciated. Thanks! :)
 
 == Changelog ==
 
+**2.2 (2019/02/20)**
+
+* Tests on WordPress 5.1
+
 **2.1 (2018/11/16)**
 
 * Adds link to robots.txt from settings page
 * Adds homepage link to Plugins screen
 * Updates default translation template
-* Tests on WordPress 5.0 (beta)
+* Tests on WordPress 5.0
 
 **2.0 (2018/08/21)**
 
