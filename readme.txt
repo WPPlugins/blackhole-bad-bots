@@ -2,34 +2,40 @@
 
 Plugin Name: Blackhole for Bad Bots
 Plugin URI: https://perishablepress.com/blackhole-bad-bots/
-Description: Protects your site against bad bots by trapping them in a blackhole.
-Tags: anti-spam, bots, honeypot, security, whois,  antispam, anti spam, bad bots, ban, blacklist, block, ip, protect, robots, robots.txt, spam, spider, trap
+Description: Protects your site against bad bots by trapping them in a virtual blackhole.
+Tags: anti-spam, bad bots, blackhole, honeypot, security, anti spam, antispam, ban, blacklist, block, bots, ip, robots, robots.txt, spam, spider, trap, whois
 Author: Jeff Starr
 Contributors: specialk
 Author URI: https://plugin-planet.com/
 Donate link: https://monzillamedia.com/donate.html
 Requires at least: 4.1
 Tested up to: 5.1
-Stable tag: 2.2
-Version: 2.2
+Stable tag: 2.3
+Version: 2.3
 Requires PHP: 5.2
 Text Domain: blackhole-bad-bots
 Domain Path: /languages
 License: GPL v2 or later
 
-Protect your site against bad bots by trapping them in a virtual blackhole.
+Blackhole is a WordPress security plugin that detects and traps bad bots in a virtual blackhole, where they are denied access to your entire site.
 
 
 
 == Description ==
 
-Add your own virtual Blackhole trap for bad bots. The Blackhole plugin includes a hidden link to your pages. You then add a line to your robots.txt file that forbids bots from following the hidden link. Bots that ignore or disobey your robots rules will crawl the link and fall into the honeypot trap. Once trapped, bad bots are denied further access to your WordPress-powered website.
+> Add your own virtual Blackhole trap for bad bots.
+
+**Bye bye bad bots..**
+
+Bad bots are the worst. They do all sorts of nasty stuff and waste server resources. Blackhole Pro helps to stop bad bots and save precious resources for legit visitors.
+
+**How does it work?**
+
+First the plugin adds a hidden trigger link to the footer of your pages. You then add a line to your robots.txt file that forbids all bots from following the hidden link. Bots that then ignore or disobey your robots rules will crawl the link and fall into the trap. Once trapped, bad bots are denied further access to your WordPress site.
 
 I call it the "one-strike" rule: bots have one chance to obey your site's robots.txt rule. Failure to comply results in immediate banishment. The best part is that the Blackhole only affects bad bots: human users never see the hidden link, and good bots obey the robots rules in the first place. Win-win! :)
 
 _Using a caching plugin? Check out the [Installation notes](https://wordpress.org/plugins/blackhole-bad-bots/installation/) for important info._
-
-
 
 **Features**
 
@@ -76,23 +82,18 @@ By default, this plugin does NOT block any of the major search engines (user age
 
 These search engines (and all of their myriad variations) are whitelisted via user agent. So are a bunch of other "useful" bots. They always are allowed full access to your site, even if they disobey your robots.txt rules. This list can be customized in the plugin settings. For a complete list of whitelisted bots, visit the Help tab in the plugin settings (under "Whitelist Settings").
 
-Also by default, Blackhole Pro whitelists the following IP addresses:
 
-	Securi    = 162.216.19.183
-	WP Rocket = 167.114.255.163, 167.114.238.112, 167.114.236.135, 167.114.234.234
 
-And then it also adds the IP address of your server and local machine (ISP).
+**Privacy**
+
+__User Data:__ This plugin automatically blocks bad bots. When bad bots fall into the trap, their IP address, user agent, and other request data are stored in the WP database. No other user data is collected by this plugin. At any time, the administrator may delete all saved data via the plugin settings. 
+
+__Services:__ This plugin does not connect to any third-party locations or services.
+
+__Cookies:__ This plugin does not set any cookies.
 
 
 _Header Image Courtesy NASA/JPL-Caltech._
-
-
-
-**GDPR**
-
-This plugin automatically blocks bad bots. When bad bots fall into the trap, their IP address, user agent, and other information is stored in the WP database. No other user data is collected by this plugin. At any time, you may delete all saved data by visiting the plugin settings. So this plugin does _not_ do anything to make your site _less_ compliant with GDPR. I have done my best to ensure that this plugin is 100% GDPR compliant, but I'm not a lawyer so can't guarantee anything. To determine if your site is GDPR compliant, please consult an attorney.
-
-> Works perfectly with or without Gutenberg Block Editor
 
 
 
@@ -378,6 +379,7 @@ And/or purchase one of my premium WordPress plugins:
 * [BBQ Pro](https://plugin-planet.com/bbq-pro/) - Super fast WordPress firewall
 * [Blackhole Pro](https://plugin-planet.com/blackhole-pro/) - Automatically block bad bots
 * [Banhammer Pro](https://plugin-planet.com/banhammer-pro/) - Monitor traffic and ban the bad guys
+* [GA Google Analytics Pro](https://plugin-planet.com/ga-google-analytics-pro/) - Connect your WordPress to Google Analytics
 * [USP Pro](https://plugin-planet.com/usp-pro/) - Unlimited front-end forms
 
 Links, tweets and likes also appreciated. Thanks! :)
@@ -385,6 +387,18 @@ Links, tweets and likes also appreciated. Thanks! :)
 
 
 == Changelog ==
+
+If you like Blackhole for Bad Bots, please take a moment to [give a 5-star rating](https://wordpress.org/support/plugin/blackhole-bad-bots/reviews/?rate=5#new-post). It helps to keep development and support going strong. Thank you!
+
+
+**2.3 (2019/03/11)**
+
+* Adds domain name to email alerts
+* Improves function `action_links()`
+* Refines plugin settings screen UI
+* Updates URL for constant `BBB_HOME`
+* Generates new default translation template
+* Tests on WordPress 5.1 and 5.2 (alpha)
 
 **2.2 (2019/02/20)**
 
@@ -405,7 +419,7 @@ Links, tweets and likes also appreciated. Thanks! :)
 * Regenerates default translation template
 * Further tests on WP 4.9 and 5.0 (alpha)
 
-**1.9/1.9.1/1.9.2 (2018/05/11)**
+**1.9.2 (2018/05/11)**
 
 * Adds support for WP Fastest Cache
 * Improves support for caching plugins

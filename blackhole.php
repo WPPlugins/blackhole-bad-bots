@@ -3,15 +3,15 @@
 	Plugin Name: Blackhole for Bad Bots
 	Plugin URI: https://perishablepress.com/blackhole-bad-bots/
 	Description: Protects your site against bad bots by trapping them in a blackhole.
-	Tags: anti-spam, bots, honeypot, security, whois,  antispam, anti spam, bad bots, ban, blacklist, block, ip, protect, robots, robots.txt, spam, spider, trap
+	Tags: anti-spam, bad bots, blackhole, honeypot, security, anti spam, antispam, ban, blacklist, block, bots, ip, robots, robots.txt, spam, spider, trap, whois
 	Author: Jeff Starr
 	Contributors: specialk
 	Author URI: https://plugin-planet.com/
 	Donate link: https://monzillamedia.com/donate.html
 	Requires at least: 4.1
 	Tested up to: 5.1
-	Stable tag: 2.2
-	Version: 2.2
+	Stable tag: 2.3
+	Version: 2.3
 	Requires PHP: 5.2
 	Text Domain: blackhole-bad-bots
 	Domain Path: /languages
@@ -32,7 +32,7 @@
 	You should have received a copy of the GNU General Public License
 	with this program. If not, visit: https://www.gnu.org/licenses/
 	
-	Copyright 2018 Monzilla Media. All rights reserved.
+	Copyright 2019 Monzilla Media. All rights reserved.
 */
 
 if (!defined('ABSPATH')) die();
@@ -109,10 +109,10 @@ if (!class_exists('Blackhole_Bad_Bots')) {
 		
 		private function constants() {
 			if (!defined('BBB_REQUIRE')) define('BBB_REQUIRE', '4.1');
-			if (!defined('BBB_VERSION')) define('BBB_VERSION', '2.2');
+			if (!defined('BBB_VERSION')) define('BBB_VERSION', '2.3');
 			if (!defined('BBB_NAME'))    define('BBB_NAME',    'Blackhole for Bad Bots');
 			if (!defined('BBB_AUTHOR'))  define('BBB_AUTHOR',  'Jeff Starr');
-			if (!defined('BBB_HOME'))    define('BBB_HOME',    'https://wordpress.org/plugins/blackhole-bad-bots/');
+			if (!defined('BBB_HOME'))    define('BBB_HOME',    'https://perishablepress.com/blackhole-bad-bots/');
 			if (!defined('BBB_URL'))     define('BBB_URL',     plugin_dir_url(__FILE__));
 			if (!defined('BBB_DIR'))     define('BBB_DIR',     plugin_dir_path(__FILE__));
 			if (!defined('BBB_FILE'))    define('BBB_FILE',    plugin_basename(__FILE__));
@@ -162,6 +162,15 @@ if (!class_exists('Blackhole_Bad_Bots')) {
 		}
 		
 		public function action_links($links, $file) {
+			
+			if ($file == BBB_FILE && current_user_can('manage_options')) {
+				
+				$settings = '<a href="'. admin_url('admin.php?page=blackhole_settings') .'">'. esc_html__('Settings', 'blackhole-bad-bots') .'</a>';
+				
+				array_unshift($links, $settings);
+				
+			}
+			
 			if ($file == BBB_FILE) {
 				
 				$pro_href   = 'https://plugin-planet.com/blackhole-pro/?plugin';
@@ -171,12 +180,12 @@ if (!class_exists('Blackhole_Bad_Bots')) {
 				
 				$pro = '<a target="_blank" rel="noopener noreferrer" href="'. $pro_href .'" title="'. $pro_title .'" style="'. $pro_style .'">'. $pro_text .'</a>';
 				
-				$settings = '<a href="'. admin_url('admin.php?page=blackhole_settings') .'">'. esc_html__('Settings', 'blackhole-bad-bots') .'</a>';
-				
-				array_unshift($links, $pro, $settings);
+				array_unshift($links, $pro);
 				
 			}
+			
 			return $links;
+			
 		}
 		
 		public function plugin_links($links, $file) {

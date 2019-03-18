@@ -219,13 +219,15 @@ function blackhole_send_email($whois) {
 	
 	$name  = apply_filters('blackhole_alert_name', get_option('blogname'));
 	
+	$domain = parse_url(get_home_url(), PHP_URL_HOST);
+	
 	$email = isset($bbb_options['email_address']) ? $bbb_options['email_address'] : get_option('admin_email');
 	
 	$from = (isset($bbb_options['email_from']) && !empty($bbb_options['email_from'])) ? $bbb_options['email_from'] : $email;
 
-	$subject = apply_filters('blackhole_alert_subject', __('Bad Bot Alert at ', 'blackhole-bad-bots') . $name);
+	$subject = apply_filters('blackhole_alert_subject', __('Bad Bot Alert at ', 'blackhole-bad-bots') . $name .' @ '. $domain);
 	
-	$intro  = __('Hello! This email alert is sent from your WordPress site. ', 'blackhole-bad-bots');
+	$intro  = __('Hello! This email alert is sent from your WordPress site, ', 'blackhole-bad-bots') . $name .' @ '. $domain .'. ';
 	$intro .= __('There, you are using a plugin called Blackhole for Bad Bots. ', 'blackhole-bad-bots');
 	$intro .= __('This email alert tells you that the plugin is working great, ', 'blackhole-bad-bots');
 	$intro .= __('doing its job blocking bad bots. ', 'blackhole-bad-bots');
