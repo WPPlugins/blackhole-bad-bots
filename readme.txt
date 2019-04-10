@@ -10,8 +10,8 @@ Author URI: https://plugin-planet.com/
 Donate link: https://monzillamedia.com/donate.html
 Requires at least: 4.1
 Tested up to: 5.1
-Stable tag: 2.3
-Version: 2.3
+Stable tag: 2.4
+Version: 2.4
 Requires PHP: 5.2
 Text Domain: blackhole-bad-bots
 Domain Path: /languages
@@ -390,6 +390,12 @@ Links, tweets and likes also appreciated. Thanks! :)
 
 If you like Blackhole for Bad Bots, please take a moment to [give a 5-star rating](https://wordpress.org/support/plugin/blackhole-bad-bots/reviews/?rate=5#new-post). It helps to keep development and support going strong. Thank you!
 
+
+**2.4 (2019/04/10)**
+
+* Adds caching for get_vars data
+* Adds `a6-indexer` and `ahrefsbot` to default user-agent whitelist
+* Tests on WordPress 5.1 and 5.2 (alpha)
 
 **2.3 (2019/03/11)**
 
