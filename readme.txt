@@ -9,10 +9,10 @@ Contributors: specialk
 Author URI: https://plugin-planet.com/
 Donate link: https://monzillamedia.com/donate.html
 Requires at least: 4.1
-Tested up to: 5.1
-Stable tag: 2.4
-Version: 2.4
-Requires PHP: 5.2
+Tested up to: 5.2
+Stable tag: 2.5
+Version: 2.5
+Requires PHP: 5.6.20
 Text Domain: blackhole-bad-bots
 Domain Path: /languages
 License: GPL v2 or later
@@ -91,6 +91,9 @@ __User Data:__ This plugin automatically blocks bad bots. When bad bots fall int
 __Services:__ This plugin does not connect to any third-party locations or services.
 
 __Cookies:__ This plugin does not set any cookies.
+
+
+> Works with or without Gutenberg Block Editor
 
 
 _Header Image Courtesy NASA/JPL-Caltech._
@@ -390,6 +393,12 @@ Links, tweets and likes also appreciated. Thanks! :)
 
 If you like Blackhole for Bad Bots, please take a moment to [give a 5-star rating](https://wordpress.org/support/plugin/blackhole-bad-bots/reviews/?rate=5#new-post). It helps to keep development and support going strong. Thank you!
 
+
+**2.5 (2019/05/01)**
+
+* Bumps [minimum PHP version](https://codex.wordpress.org/Template:Server_requirements) to 5.6.20
+* Updates default translation template
+* Tests on WordPress 5.2
 
 **2.4 (2019/04/10)**
 
