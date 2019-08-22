@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2019-03-11 23:29+0000\n"
+"POT-Creation-Date: 2019-08-22 19:30+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: \n"
@@ -14,137 +14,87 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "X-Generator: Loco https://localise.biz/"
 
-#: blackhole.php:85 inc/blackhole-core.php:327
+#: blackhole.php:84 inc/blackhole-response.php:25
 msgid "You have been banned from this site."
 msgstr ""
 
-#: blackhole.php:169
-msgid "Get Blackhole Pro!"
-msgstr ""
-
-#: blackhole.php:170
-msgid "Go&nbsp;Pro"
-msgstr ""
-
-#: blackhole.php:181 inc/settings-display.php:11 inc/settings-display.php:11
+#: blackhole.php:170 inc/settings-display.php:11 inc/settings-display.php:11
 msgid "Settings"
 msgstr ""
 
-#: blackhole.php:195
+#: blackhole.php:179
+msgid "Get Blackhole Pro!"
+msgstr ""
+
+#: blackhole.php:180
+msgid "Go&nbsp;Pro"
+msgstr ""
+
+#: blackhole.php:197
 msgid "Plugin Homepage"
 msgstr ""
 
-#: blackhole.php:196
+#: blackhole.php:198
 msgid "Homepage"
 msgstr ""
 
-#: blackhole.php:201
+#: blackhole.php:203
 msgid "Click here to rate and review this plugin on WordPress.org"
 msgstr ""
 
-#: blackhole.php:202
+#: blackhole.php:204
 msgid "Rate this plugin&nbsp;&raquo;"
 msgstr ""
 
-#: blackhole.php:215
+#: blackhole.php:217
 msgid "Warning:"
 msgstr ""
 
-#: blackhole.php:215
+#: blackhole.php:217
 msgid ""
 "Pro version of Blackhole currently active. Free and Pro versions cannot be "
 "activated at the same time. "
 msgstr ""
 
-#: blackhole.php:216 blackhole.php:230
+#: blackhole.php:218 blackhole.php:232
 msgid "Please return to the"
 msgstr ""
 
-#: blackhole.php:216 blackhole.php:230
+#: blackhole.php:218 blackhole.php:232
 msgid "WP Admin Area"
 msgstr ""
 
-#: blackhole.php:216
+#: blackhole.php:218
 msgid "and try again."
 msgstr ""
 
-#: blackhole.php:229
+#: blackhole.php:231
 msgid "requires WordPress "
 msgstr ""
 
-#: blackhole.php:229
+#: blackhole.php:231
 msgid " or higher, and has been deactivated! "
 msgstr ""
 
-#: blackhole.php:230
+#: blackhole.php:232
 msgid "to upgrade WordPress and try again."
 msgstr ""
 
-#: blackhole.php:250 blackhole.php:254
+#: blackhole.php:252 blackhole.php:256
 msgid "Cheatin&rsquo; huh?"
 msgstr ""
 
 #. Name of the plugin
-#: inc/blackhole-core.php:15 inc/settings-display.php:8
+#: inc/blackhole-core.php:9 inc/settings-display.php:8
 msgid "Blackhole for Bad Bots"
 msgstr ""
 
-#: inc/blackhole-core.php:16
+#: inc/blackhole-core.php:10
 msgid "Do NOT follow this link or you will be banned from the site!"
 msgstr ""
 
-#: inc/blackhole-core.php:151
+#: inc/blackhole-ip.php:45
 msgid "Error: Invalid Address"
-msgstr ""
-
-#: inc/blackhole-core.php:228
-msgid "Bad Bot Alert at "
-msgstr ""
-
-#: inc/blackhole-core.php:230
-msgid "Hello! This email alert is sent from your WordPress site, "
-msgstr ""
-
-#: inc/blackhole-core.php:231
-msgid "There, you are using a plugin called Blackhole for Bad Bots. "
-msgstr ""
-
-#: inc/blackhole-core.php:232
-msgid "This email alert tells you that the plugin is working great, "
-msgstr ""
-
-#: inc/blackhole-core.php:233
-msgid "doing its job blocking bad bots. "
-msgstr ""
-
-#: inc/blackhole-core.php:234
-msgid "Below you will find details about the bad bot that was denied access. "
-msgstr ""
-
-#: inc/blackhole-core.php:235
-msgid "To disable these email alerts at any time, visit the plugin settings. "
-msgstr ""
-
-#: inc/blackhole-core.php:239
-msgid "Request URI: "
-msgstr ""
-
-#: inc/blackhole-core.php:240
-msgid "IP Address: "
-msgstr ""
-
-#: inc/blackhole-core.php:241
-msgid "User Agent: "
-msgstr ""
-
-#: inc/blackhole-core.php:242
-msgid "Whois Lookup: "
-msgstr ""
-
-#: inc/blackhole-core.php:328
-msgid ""
-"If you think there has been a mistake, please contact the administrator via "
-"proxy server."
 msgstr ""
 
 #: inc/settings-reset.php:15
@@ -827,6 +777,12 @@ msgid ""
 "bot. Does not affect plugin settings."
 msgstr ""
 
+#: inc/blackhole-response.php:26
+msgid ""
+"If you think there has been a mistake, please contact the administrator via "
+"proxy server."
+msgstr ""
+
 #: inc/badbots-register.php:13
 msgid "Blocked Bots"
 msgstr ""
@@ -1000,6 +956,50 @@ msgstr ""
 
 #: inc/settings-register.php:210
 msgid "Help keep Blackhole going strong! A huge THANK YOU for your support!"
+msgstr ""
+
+#: inc/blackhole-helpers.php:133
+msgid "Bad Bot Alert at "
+msgstr ""
+
+#: inc/blackhole-helpers.php:135
+msgid "Hello! This email alert is sent from your WordPress site, "
+msgstr ""
+
+#: inc/blackhole-helpers.php:136
+msgid "There, you are using a plugin called Blackhole for Bad Bots. "
+msgstr ""
+
+#: inc/blackhole-helpers.php:137
+msgid "This email alert tells you that the plugin is working great, "
+msgstr ""
+
+#: inc/blackhole-helpers.php:138
+msgid "doing its job blocking bad bots. "
+msgstr ""
+
+#: inc/blackhole-helpers.php:139
+msgid "Below you will find details about the bad bot that was denied access. "
+msgstr ""
+
+#: inc/blackhole-helpers.php:140
+msgid "To disable these email alerts at any time, visit the plugin settings. "
+msgstr ""
+
+#: inc/blackhole-helpers.php:144
+msgid "Request URI: "
+msgstr ""
+
+#: inc/blackhole-helpers.php:145
+msgid "IP Address: "
+msgstr ""
+
+#: inc/blackhole-helpers.php:146
+msgid "User Agent: "
+msgstr ""
+
+#: inc/blackhole-helpers.php:147
+msgid "Whois Lookup: "
 msgstr ""
 
 #: inc/blackhole-lookup.php:14

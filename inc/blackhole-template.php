@@ -47,7 +47,7 @@ function blackhole_template($ip, $date, $whois, $vars) {
 			</p>
 			<h3>Your IP Address is <?php echo $ip; ?></h3>
 			<pre>WHOIS Lookup for <?php echo $ip . "\n" . $date . "\n" . $whois; ?></pre>
-			<h5><a target="_blank" rel="noopener noreferrer" href="http://perishablepress.com/blackhole-bad-bots/" title="Blackhole WordPress Plugin">Blackhole for Bad Bots</a></h5>
+			<h5><a target="_blank" rel="noopener noreferrer" href="https://perishablepress.com/blackhole-bad-bots/" title="Blackhole WordPress Plugin">Blackhole for Bad Bots</a></h5>
 		</div>
 	</body>
 </html><?php 

@@ -2,7 +2,7 @@
 
 Plugin Name: Blackhole for Bad Bots
 Plugin URI: https://perishablepress.com/blackhole-bad-bots/
-Description: Protects your site against bad bots by trapping them in a virtual blackhole.
+Description: Protects your site against bad bots by trapping them in a virtual black hole.
 Tags: anti-spam, bad bots, blackhole, honeypot, security, anti spam, antispam, ban, blacklist, block, bots, ip, robots, robots.txt, spam, spider, trap, whois
 Author: Jeff Starr
 Contributors: specialk
@@ -10,24 +10,24 @@ Author URI: https://plugin-planet.com/
 Donate link: https://monzillamedia.com/donate.html
 Requires at least: 4.1
 Tested up to: 5.2
-Stable tag: 2.5
-Version: 2.5
+Stable tag: 2.6
+Version: 2.6
 Requires PHP: 5.6.20
 Text Domain: blackhole-bad-bots
 Domain Path: /languages
 License: GPL v2 or later
 
-Blackhole is a WordPress security plugin that detects and traps bad bots in a virtual blackhole, where they are denied access to your entire site.
+Blackhole is a WordPress security plugin that detects and traps bad bots in a virtual black hole, where they are denied access to your entire site.
 
 
 
 == Description ==
 
-> Add your own virtual Blackhole trap for bad bots.
+> Add your own virtual black hole trap for bad bots.
 
 **Bye bye bad bots..**
 
-Bad bots are the worst. They do all sorts of nasty stuff and waste server resources. Blackhole Pro helps to stop bad bots and save precious resources for legit visitors.
+Bad bots are the worst. They do all sorts of nasty stuff and waste server resources. The Blackhole plugin helps to stop bad bots and save precious resources for legit visitors.
 
 **How does it work?**
 
@@ -63,7 +63,7 @@ Blackhole for Bad Bots protects your site against bad bots, spammers, scrapers, 
 
 _Not using WordPress? Check out the [standalone PHP version of Blackhole](https://perishablepress.com/blackhole-bad-bots/)!_
 
-_[Pro version now available &raquo;](https://plugin-planet.com/blackhole-pro/)_
+_Check out [Blackhole Pro](https://plugin-planet.com/blackhole-pro/) and level up with advanced features!_
 
 
 
@@ -118,7 +118,7 @@ _Header Image Courtesy NASA/JPL-Caltech._
 
 For complete documentation, click the "Help" tab in the upper-right corner of the Blackhole settings screen. Help tab also available on the "Bad Bots" screen.
 
-[More info on installing WP plugins](http://codex.wordpress.org/Managing_Plugins#Installing_Plugins)
+[More info on installing WP plugins](https://codex.wordpress.org/Managing_Plugins#Installing_Plugins)
 
 
 
@@ -135,8 +135,8 @@ Done. See the next section to learn more and validate your robots.txt file.
 
 **Robots Tools & Info**
 
-* [Learn more about robots.txt](http://www.robotstxt.org/)
-* [Validate your robots.txt file](http://www.lxrmarketplace.com/robots-txt-validator-tool.html)
+* [Learn more about robots.txt](https://www.robotstxt.org/)
+* [Validate your robots.txt file](https://lxrmarketplace.com/robots-txt-validator-tool.html)
 * [Validate robots.txt in Google Webmaster Tools](https://www.google.com/webmasters/tools/robots-testing-tool)
 
 
@@ -203,6 +203,7 @@ Blackhole provides plenty of hooks for customizing and extending:
 	blackhole_block_protocol
 	blackhole_block_connection
 	blackhole_ip_filter
+	blackhole_validate_ip_log
 	blackhole_settings_contextual_help
 	blackhole_badbots_contextual_help
 
@@ -393,6 +394,18 @@ Links, tweets and likes also appreciated. Thanks! :)
 
 If you like Blackhole for Bad Bots, please take a moment to [give a 5-star rating](https://wordpress.org/support/plugin/blackhole-bad-bots/reviews/?rate=5#new-post). It helps to keep development and support going strong. Thank you!
 
+
+**2.6 (2019/08/21)**
+
+* Optimizes plugin performance
+* Optimizes internal code structure
+* Removes all transients functionality
+* Adds code to remove transients on uninstall
+* Adds filter for error log output
+* Improves error log handling
+* Updates some links to https
+* Generates new default translation template
+* Tests on WordPress 5.3 (alpha)
 
 **2.5 (2019/05/01)**
 
