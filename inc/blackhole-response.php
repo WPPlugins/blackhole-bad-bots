@@ -1,5 +1,7 @@
 <?php // Blackhole for Bad Bots - Responses & Messages
 
+if (!defined('ABSPATH')) exit;
+
 function blackhole_display_message() {
 	
 	global $bbb_options;

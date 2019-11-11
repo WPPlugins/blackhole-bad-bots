@@ -2,7 +2,7 @@
 
 if (!defined('ABSPATH')) exit;
 
-function blackhole_template($ip, $date, $whois, $vars) { 
+function blackhole_template($ip, $host, $date, $whois, $vars) {
 
 // BEGIN TEMPLATE
 
@@ -23,10 +23,8 @@ function blackhole_template($ip, $date, $whois, $vars) {
 				width: 88%; max-width: 700px; margin: 20px auto; 
 				}
 			pre {
-				padding: 20px; border-radius: 10px; 
-				color: #fff; background-color: #b34334; 
-				word-break: break-word; white-space: pre-line;
-				overflow-wrap: break-word; word-wrap: break-word; 
+				margin: 25px 0 0 0; padding: 20px; border-radius: 10px; color: #fff; background-color: #b34334; 
+				word-break: break-word; white-space: pre-line; overflow-wrap: break-word; word-wrap: break-word; 
 				}
 			h5 a {
 				font-size: 11px; font-weight: normal; 
@@ -45,12 +43,16 @@ function blackhole_template($ip, $date, $whois, $vars) {
 				Because you did not obey the robots.txt rules, further requests from your IP Address will be denied access.
 				If you feel this is a mistake, you can access the site via proxy service and contact the administrator. 
 			</p>
-			<h3>Your IP Address is <?php echo $ip; ?></h3>
-			<pre>WHOIS Lookup for <?php echo $ip . "\n" . $date . "\n" . $whois; ?></pre>
+			<h2>Your Information</h2>
+			<ul>
+				<li><strong>IP Address:</strong> <?php echo $ip; ?></li>
+				<li><strong>Host Name:</strong> <?php echo $host; ?></li>
+			</ul>
+			<pre>WHOIS Lookup for <?php echo $ip . "\n\n" . $date . "\n\n" . $whois; ?></pre>
 			<h5><a target="_blank" rel="noopener noreferrer" href="https://perishablepress.com/blackhole-bad-bots/" title="Blackhole WordPress Plugin">Blackhole for Bad Bots</a></h5>
 		</div>
 	</body>
-</html><?php 
+</html><?php
 
 // END TEMPLATE
 

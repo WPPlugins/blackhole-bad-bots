@@ -22,6 +22,7 @@ function blackhole_validate_badbots($bots) {
 		
 		$bots[$key]['ip_address']   = isset($bots[$key]['ip_address'])   ? sanitize_text_field($bots[$key]['ip_address'])   : null;
 		$bots[$key]['request_uri']  = isset($bots[$key]['request_uri'])  ? sanitize_text_field($bots[$key]['request_uri'])  : null;
+		$bots[$key]['remote_host']  = isset($bots[$key]['remote_host'])  ? sanitize_text_field($bots[$key]['remote_host'])  : null;
 		$bots[$key]['query_string'] = isset($bots[$key]['query_string']) ? sanitize_text_field($bots[$key]['query_string']) : null;
 		$bots[$key]['user_agent']   = isset($bots[$key]['user_agent'])   ? sanitize_text_field($bots[$key]['user_agent'])   : null;
 		$bots[$key]['referrer']     = isset($bots[$key]['referrer'])     ? sanitize_text_field($bots[$key]['referrer'])     : null;
@@ -65,6 +66,7 @@ function blackhole_callback_blocked_bots() {
 		
 		$ip_address   = isset($val['ip_address'])   ? $val['ip_address']   : '';
 		$request_uri  = isset($val['request_uri'])  ? $val['request_uri']  : '';
+		$remote_host  = isset($val['remote_host'])  ? $val['remote_host']  : '';
 		$query_string = isset($val['query_string']) ? $val['query_string'] : '';
 		$user_agent   = isset($val['user_agent'])   ? $val['user_agent']   : '';
 		$referrer     = isset($val['referrer'])     ? $val['referrer']     : '';
@@ -78,6 +80,7 @@ function blackhole_callback_blocked_bots() {
 		
 		echo '<input name="bbb_badbots['. $key .'][ip_address]"   type="hidden" value="'. $ip_address .'" /> ';
 		echo '<input name="bbb_badbots['. $key .'][request_uri]"  type="hidden" value="'. $request_uri .'" /> ';
+		echo '<input name="bbb_badbots['. $key .'][remote_host]"  type="hidden" value="'. $remote_host .'" /> ';
 		echo '<input name="bbb_badbots['. $key .'][query_string]" type="hidden" value="'. $query_string .'" /> ';
 		echo '<input name="bbb_badbots['. $key .'][user_agent]"   type="hidden" value="'. $user_agent .'" /> ';
 		echo '<input name="bbb_badbots['. $key .'][referrer]"     type="hidden" value="'. $referrer .'" /> ';

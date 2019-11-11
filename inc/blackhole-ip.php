@@ -1,5 +1,7 @@
 <?php // Blackhole for Bad Bots - IP functionality
 
+if (!defined('ABSPATH')) exit;
+
 function blackhole_get_ip() {
 	
 	$ip = blackhole_evaluate_ip();

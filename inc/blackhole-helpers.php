@@ -1,5 +1,7 @@
 <?php // Blackhole for Bad Bots - Helper functions
 
+if (!defined('ABSPATH')) exit;
+
 // add_filter('nonce_life', 'blackhole_nonce_life');
 function blackhole_nonce_life($life) {
 	
@@ -11,6 +13,8 @@ function blackhole_get_vars() {
 	
 	$ip_address = blackhole_get_ip();
 	
+	$remote_host = blackhole_get_host($ip_address);
+
 	$request_uri  = isset($_SERVER['REQUEST_URI'])     ? sanitize_text_field($_SERVER['REQUEST_URI'])     : '';
 	$query_string = isset($_SERVER['QUERY_STRING'])    ? sanitize_text_field($_SERVER['QUERY_STRING'])    : '';
 	$user_agent   = isset($_SERVER['HTTP_USER_AGENT']) ? sanitize_text_field($_SERVER['HTTP_USER_AGENT']) : '';
@@ -20,9 +24,31 @@ function blackhole_get_vars() {
 	
 	$date = date('Y/m/d @ h:i:s a', current_time('timestamp'));
 	
-	$vars = array($ip_address, $request_uri, $query_string, $user_agent, $referrer, $protocol, $method, $date);
+	$vars = array($ip_address, $request_uri, $remote_host, $query_string, $user_agent, $referrer, $protocol, $method, $date);
 	
 	return apply_filters('blackhole_vars', $vars);
+	
+}
+
+function blackhole_get_host($ip_address) {
+	
+	$remote_host = '';
+	
+	if (apply_filters('blackhole_enable_host_check', true)) {
+		
+		$remote_host = isset($ip_address) ? sanitize_text_field(gethostbyaddr($ip_address)) : '';
+		
+		if (strstr($remote_host, ', ')) {
+			
+			$ips = explode(', ', $remote_host);
+			
+			$remote_host = $ips[0];
+			
+		}
+		
+	}
+	
+	return $remote_host;
 	
 }
 
@@ -64,7 +90,7 @@ function blackhole_whitelist($vars) {
 	
 	global $bbb_options;
 	
-	list ($ip_address, $request_uri, $query_string, $user_agent, $referrer, $protocol, $method) = $vars;
+	list ($ip_address, $request_uri, $remote_host, $query_string, $user_agent, $referrer, $protocol, $method) = $vars;
 	
 	// bots
 	
@@ -115,7 +141,7 @@ function blackhole_send_email($whois, $vars) {
 	
 	if (isset($bbb_options['email_alerts']) && !$bbb_options['email_alerts']) return false;
 	
-	list ($ip_address, $request_uri, $query_string, $user_agent, $referrer, $protocol, $method, $date) = $vars;
+	list ($ip_address, $request_uri, $remote_host, $query_string, $user_agent, $referrer, $protocol, $method, $date) = $vars;
 	
 	require_once 'blackhole-lookup.php';
 	
@@ -142,6 +168,7 @@ function blackhole_send_email($whois, $vars) {
 	$message  .= $date . "\n\n";
 	$message  .= __('Request URI: ',  'blackhole-bad-bots') . $request_uri    . "\n";
 	$message  .= __('IP Address: ',   'blackhole-bad-bots') . $ip_address     . "\n";
+	$message  .= __('Host Name: ',    'blackhole-bad-bots') . $remote_host    . "\n";
 	$message  .= __('User Agent: ',   'blackhole-bad-bots') . $user_agent     . "\n\n";
 	$message  .= __('Whois Lookup: ', 'blackhole-bad-bots') . "\n\n" . $whois . "\n\n";
 	

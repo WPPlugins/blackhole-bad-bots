@@ -9,9 +9,9 @@
 	Author URI: https://plugin-planet.com/
 	Donate link: https://monzillamedia.com/donate.html
 	Requires at least: 4.1
-	Tested up to: 5.2
-	Stable tag: 2.6
-	Version: 2.6
+	Tested up to: 5.3
+	Stable tag: 2.7
+	Version: 2.7
 	Requires PHP: 5.6.20
 	Text Domain: blackhole-bad-bots
 	Domain Path: /languages
@@ -108,7 +108,7 @@ if (!class_exists('Blackhole_Bad_Bots')) {
 		
 		private function constants() {
 			if (!defined('BBB_REQUIRE')) define('BBB_REQUIRE', '4.1');
-			if (!defined('BBB_VERSION')) define('BBB_VERSION', '2.6');
+			if (!defined('BBB_VERSION')) define('BBB_VERSION', '2.7');
 			if (!defined('BBB_NAME'))    define('BBB_NAME',    'Blackhole for Bad Bots');
 			if (!defined('BBB_AUTHOR'))  define('BBB_AUTHOR',  'Jeff Starr');
 			if (!defined('BBB_HOME'))    define('BBB_HOME',    'https://perishablepress.com/blackhole-bad-bots/');
@@ -157,7 +157,7 @@ if (!class_exists('Blackhole_Bad_Bots')) {
 			$uas  = 'a6-indexer, adsbot-google, ahrefsbot, aolbuild, apis-google, baidu, bingbot, bingpreview, butterfly, cloudflare, duckduckgo, embedly, ';
 			$uas .= 'facebookexternalhit, facebot, googlebot, ia_archiver, linkedinbot, mediapartners-google, msnbot, netcraftsurvey, ';
 			$uas .= 'outbrain, pinterest, quora, rogerbot, showyoubot, slackbot, slurp, sogou, teoma, tweetmemebot, twitterbot, ';
-			$uas .= 'urlresolver, vkshare, w3c_validator, wordpress, wprocketbot, yandex';
+			$uas .= 'uptimerobot, urlresolver, vkshare, w3c_validator, wordpress, wprocketbot, yandex';
 			
 			return apply_filters('blackhole_default_uas', $uas);
 			

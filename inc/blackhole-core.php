@@ -60,7 +60,7 @@ function blackhole_check_log($vars) {
 	
 	$bbb_badbots = (array) $bbb_badbots;
 	
-	list ($ip_address, $request_uri, $query_string, $user_agent, $referrer, $protocol, $method, $date) = $vars;
+	list ($ip_address, $request_uri, $remote_host, $query_string, $user_agent, $referrer, $protocol, $method, $date) = $vars;
 	
 	$needle = apply_filters('blackhole_needle', 'ip_address', $vars, $bbb_badbots);
 	
@@ -88,11 +88,11 @@ function blackhole_display_warning($vars) {
 	
 	blackhole_get_deps();
 	
-	list ($ip_address, $request_uri, $query_string, $user_agent, $referrer, $protocol, $method, $date) = $vars;
+	list ($ip_address, $request_uri, $remote_host, $query_string, $user_agent, $referrer, $protocol, $method, $date) = $vars;
 	
 	$whois = blackhole_whois($ip_address);
 	
-	blackhole_template($ip_address, $date, $whois, $vars);
+	blackhole_template($ip_address, $remote_host, $date, $whois, $vars);
 	
 	if (blackhole_log_bot($vars)) blackhole_send_email($whois, $vars);
 	
@@ -106,12 +106,13 @@ function blackhole_log_bot($vars) {
 	
 	$bbb_badbots = (array) $bbb_badbots;
 	
-	list ($ip_address, $request_uri, $query_string, $user_agent, $referrer, $protocol, $method, $date) = $vars;
+	list ($ip_address, $request_uri, $remote_host, $query_string, $user_agent, $referrer, $protocol, $method, $date) = $vars;
 	
 	$log = array(
 		array(
 			'ip_address'   => $ip_address,
 			'request_uri'  => $request_uri,
+			'remote_host'  => $remote_host,
 			'query_string' => $query_string,
 			'user_agent'   => $user_agent,
 			'referrer'     => $referrer,

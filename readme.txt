@@ -9,9 +9,9 @@ Contributors: specialk
 Author URI: https://plugin-planet.com/
 Donate link: https://monzillamedia.com/donate.html
 Requires at least: 4.1
-Tested up to: 5.2
-Stable tag: 2.6
-Version: 2.6
+Tested up to: 5.3
+Stable tag: 2.7
+Version: 2.7
 Requires PHP: 5.6.20
 Text Domain: blackhole-bad-bots
 Domain Path: /languages
@@ -394,6 +394,15 @@ Links, tweets and likes also appreciated. Thanks! :)
 
 If you like Blackhole for Bad Bots, please take a moment to [give a 5-star rating](https://wordpress.org/support/plugin/blackhole-bad-bots/reviews/?rate=5#new-post). It helps to keep development and support going strong. Thank you!
 
+
+**2.7 (2019/11/09)**
+
+* Adds Host Name to email alerts and warning page
+* Adds filter `hook blackhole_enable_host_check`
+* Adds `!defined('ABSPATH')` to new core files
+* Adds "uptimerobot" to default whitelist
+* Updates styles for plugin settings page
+* Tests on WordPress 5.3
 
 **2.6 (2019/08/21)**
 
