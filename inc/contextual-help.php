@@ -155,7 +155,7 @@ function blackhole_settings_contextual_help() {
 				'</p>'.
 				'<p>'. 
 					esc_html__('I call it the &ldquo;one-strike&rdquo; rule: bots have one chance to obey your site&rsquo;s robots.txt rules. ', 'blackhole-bad-bots') . 
-					esc_html__('Failure to comply results in immediate banishment. ', 'blackhole-bad-bots') . 
+					esc_html__('Failure to comply results in immediate banishment.', 'blackhole-bad-bots') . 
 				'</p>'. 
 				
 				'<p><strong>'. esc_html__('What about human visitors?', 'blackhole-bad-bots') .'</strong></p>'.
@@ -166,6 +166,20 @@ function blackhole_settings_contextual_help() {
 					esc_html__('And even if someone does happen to find the link, it clearly warns against following it. So there is virtually zero chance of false positives. ', 'blackhole-bad-bots') . 
 					esc_html__('Worst-case scenario if someone ignores the warning and follows the link? Visit the Bad Bots screen and remove them from the list.', 'blackhole-bad-bots') . 
 				'</p>'.
+				
+				'<p><strong>'. esc_html__('Important note about cache plugins', 'blackhole-bad-bots') .'</strong></p>'.
+				
+				'<p>'. 
+					esc_html__('Blackhole works with any type of cache plugin where "page caching" is not enabled. ', 'blackhole-bad-bots') . 
+				'</p>'.
+				
+				'<p>'.
+					esc_html__('There are many types of cache plugins. They provide all sorts of different caching mechanisms and features. All caching features work great with Blackhole except for "page caching". ', 'blackhole-bad-bots') . 
+					esc_html__('With page caching, the required WP init hook may not be fired, which means that plugins like Blackhole are not able to log and ban requests dynamically. ', 'blackhole-bad-bots') . 
+					esc_html__('Fortunately, some of the most popular cache plugins provide settings that enable full compatibility with Blackhole. For a complete list, check out', 'blackhole-bad-bots') . 
+					' <a target="_blank" rel="noopener noreferrer" href="https://plugin-planet.com/blackhole-pro-cache-plugins/">this post</a> '.
+					esc_html__('at Plugin Planet.', 'blackhole-bad-bots') . 
+				'</p>'. 
 				
 				'<p><strong>'. esc_html__('How to use Blackhole Pro', 'blackhole-bad-bots') .'</strong></p>'.
 				
@@ -327,7 +341,7 @@ function blackhole_settings_contextual_help() {
 					esc_html__('Note that the IP address of your server automatically is added to the whitelist. If you are using anything like caching, load-balancing, or reverse proxy, make sure to add their respective IPs to the whitelist. ', 'blackhole-bad-bots') . 
 				'</p>'.
 				
-				'<p><em>'. esc_html__('Default: adsbot-google, aolbuild, apis-google, baidu, bingbot, bingpreview, butterfly, cloudflare, duckduckgo, embedly, facebookexternalhit, facebot, googlebot, ia_archiver, linkedinbot, mediapartners-google, msnbot, netcraftsurvey, outbrain, pinterest, quora, rogerbot, showyoubot, slackbot, slurp, sogou, teoma, tweetmemebot, twitterbot, urlresolver, vkshare, w3c_validator, wordpress, wprocketbot, yandex', 'blackhole-bad-bots') .'</em></p>'. 
+				'<p><em>'. esc_html__('Default:', 'blackhole-bad-bots') .' a6-indexer, adsbot-google, ahrefsbot, aolbuild, apis-google, baidu, bingbot, bingpreview, butterfly, cloudflare, duckduckgo, embedly, facebookexternalhit, facebot, googlebot, ia_archiver, linkedinbot, mediapartners-google, msnbot, netcraftsurvey, outbrain, pinterest, quora, rogerbot, showyoubot, slackbot, slurp, sogou, teoma, tweetmemebot, twitterbot, uptimerobot, urlresolver, vkshare, w3c_validator, wordpress, wprocketbot, yandex</em></p>'. 
 				
 				'<p><strong>'. esc_html__('Whitelisted IPs', 'blackhole-bad-bots') .'</strong></p>'.
 				
@@ -335,7 +349,8 @@ function blackhole_settings_contextual_help() {
 					esc_html__('Here you can whitelist bots based on their IP address. ', 'blackhole-bad-bots') . 
 					esc_html__('Any IPs entered here will be matched against the reported IP address via regular expression. ', 'blackhole-bad-bots') . 
 					esc_html__('So you can do any of the following:', 'blackhole-bad-bots') . 
-					
+				'</p>'.
+				
 				'<ul>'. 
 					'<li>'. esc_html__('Block an individual IP address, like', 'blackhole-bad-bots') .' <code>173.203.204.22</code></li>'. 
 					'<li>'. esc_html__('Block a range of sequential IP addresses, like', 'blackhole-bad-bots') .' <code>173.203.</code></li>'. 
@@ -348,7 +363,13 @@ function blackhole_settings_contextual_help() {
 					esc_html__('If you are using anything like caching, load-balancing, or reverse proxy, make sure to add their respective IPs to the whitelist.', 'blackhole-bad-bots') . 
 				'</p>'.
 				
-				'<p><em>'. esc_html__('Default: Your server IP address, your local IP address, Securi Sitecheck IP address, WP Rocket IP addresses', 'blackhole-bad-bots') .'</em></p>'
+				'<p><em>'. esc_html__('Default: Your server IP address, your local IP address, Securi Sitecheck IP address, WP Rocket IP addresses', 'blackhole-bad-bots') .'</em></p>'.
+				
+				'<p><strong>'. esc_html__('Notes', 'blackhole-bad-bots') .'</strong></p>'.
+				
+				'<p>'. 
+					esc_html__('Just FYI, any items specified in the whitelist settings will never be blocked. I.e., the whitelist settings always take precedence and override all other options.', 'blackhole-bad-bots') . 
+				'</p>'
 			
 		)
 	);

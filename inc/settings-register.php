@@ -196,6 +196,7 @@ function blackhole_callback_robots() {
 		
 		$display  = '<em>'. esc_html__('Add the following rules to your site&rsquo;s ', 'blackhole-bad-bots') . $robots_link .':</em>';
 		$display .= '<pre>'. $robots .'</pre>';
+		$display .= '<em>'. esc_html__('Important note about', 'blackhole-bad-bots') .' <a target="_blank" rel="noopener noreferrer" href="https://plugin-planet.com/blackhole-pro-cache-plugins/">'. esc_html__('cache plugins', 'blackhole-bad-bots') .'&nbsp;&raquo;</a></em>';
 		
 	}
 	

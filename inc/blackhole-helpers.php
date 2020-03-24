@@ -34,7 +34,7 @@ function blackhole_get_host($ip_address) {
 	
 	$remote_host = '';
 	
-	if (apply_filters('blackhole_enable_host_check', true)) {
+	if (filter_var($ip_address, FILTER_VALIDATE_IP) && apply_filters('blackhole_enable_host_check', true)) {
 		
 		$remote_host = isset($ip_address) ? sanitize_text_field(gethostbyaddr($ip_address)) : '';
 		

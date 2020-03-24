@@ -9,9 +9,9 @@ Contributors: specialk
 Author URI: https://plugin-planet.com/
 Donate link: https://monzillamedia.com/donate.html
 Requires at least: 4.1
-Tested up to: 5.3
-Stable tag: 2.7
-Version: 2.7
+Tested up to: 5.4
+Stable tag: 2.8
+Version: 2.8
 Requires PHP: 5.6.20
 Text Domain: blackhole-bad-bots
 Domain Path: /languages
@@ -363,6 +363,13 @@ Yes! As explained in the "Uninstalling" section in the [plugin documentation](ht
 Yes, check out [BBQ: Block Bad Queries](https://wordpress.org/plugins/block-bad-queries/) for super-fast WordPress firewall security. I also have a [video course on WordPress security](https://m0n.co/securewp) with more plugin recommendations and lots of tips and tricks.
 
 
+**How to disable the hostname lookup?**
+
+By default, the plugin uses PHP's `gethostbyaddr()` function to lookup the host name for blocked requests. This is fine on most servers but some may experience slight reduced performance. So for those who may need it, the following code snippet can be added to disable the host lookup:
+
+	function blackhole_enable_host_check() { return false; }
+	add_filter('blackhole_enable_host_check', 'blackhole_enable_host_check');
+
 **Got a question?**
 
 Send any questions or feedback via my [contact form](https://perishablepress.com/contact/)
@@ -394,6 +401,15 @@ Links, tweets and likes also appreciated. Thanks! :)
 
 If you like Blackhole for Bad Bots, please take a moment to [give a 5-star rating](https://wordpress.org/support/plugin/blackhole-bad-bots/reviews/?rate=5#new-post). It helps to keep development and support going strong. Thank you!
 
+
+**2.8 (2020/03/19)**
+
+* Improves markup/meta of blackhole warning page
+* Adds note about cache plugins on settings page
+* Fixes PHP warning with `gethostbyaddr()`
+* Updates contextual help tab information
+* Generates new default translation template
+* Tests on WordPress 5.4
 
 **2.7 (2019/11/09)**
 

@@ -24,7 +24,8 @@ function blackhole_display_message() {
 
 function blackhole_message_default() {
 	
-	$message  = '<h1>'. esc_html__('You have been banned from this site.', 'blackhole-bad-bots') .'</h1>';
+	$message  = '<meta name="robots" content="noindex,nofollow,noarchive,nosnippet,noodp,noydir">';
+	$message .= '<h1>'. esc_html__('You have been banned from this site.', 'blackhole-bad-bots') .'</h1>';
 	$message .= '<p>'. esc_html__('If you think there has been a mistake, please contact the administrator via proxy server.', 'blackhole-bad-bots') .'</p>';
 	
 	return apply_filters('blackhole_message_default', $message);
