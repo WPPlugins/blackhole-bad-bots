@@ -96,12 +96,19 @@ function blackhole_whitelist($vars) {
 	
 	$whitelist_bots = isset($bbb_options['bot_whitelist']) ? $bbb_options['bot_whitelist'] : '';
 	$whitelist_bots = array_filter(array_map('trim', explode(',', $whitelist_bots)));
-	$whitelist_bots = implode('|', $whitelist_bots);
 	
-	if (!empty($whitelist_bots) && preg_match("/(".  $whitelist_bots .")/i",  $user_agent, $matches)) {
+	if (!empty($whitelist_bots)) {
 		
-		return true;
-	
+		foreach ($whitelist_bots as $bot) {
+			
+			if (stripos($user_agent, $bot) !== false) {
+				
+				return true;
+				
+			}
+			
+		}
+		
 	}
 	
 	// ips

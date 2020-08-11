@@ -14,6 +14,55 @@ function blackhole_trigger() {
 	
 }
 
+function blackhole_robots_rules($path) {
+	
+	$rules = "\n" .'User-agent: *'. "\n" .'Disallow: /*blackhole'. "\n" .'Disallow: /?blackhole'. "\n";
+	
+	return apply_filters('blackhole_robots_rules', $rules, $path);
+	
+}
+
+function blackhole_robots_wordpress($output, $public) {
+	
+	return $output . blackhole_robots();
+	
+}
+
+function blackhole_domain() {
+	
+	$server_name = isset($_SERVER['SERVER_NAME']) ? htmlentities($_SERVER['SERVER_NAME'], ENT_QUOTES) : '';
+	$http_host   = isset($_SERVER['HTTP_HOST'])   ? htmlentities($_SERVER['HTTP_HOST'],   ENT_QUOTES) : $server_name;
+	
+	return apply_filters('blackhole_domain', $http_host, $server_name);
+	
+}
+
+function blackhole_robots() {
+	
+	$protocol = is_ssl() ? 'https://' : 'http://';
+	
+	$base_url = esc_url($protocol . blackhole_domain());
+	
+	$site_url = site_url();
+	
+	$path = str_replace($base_url, '', $site_url);
+	
+	$check = strpos($site_url, $base_url);
+	
+	if (($check === false) || (filter_var($site_url, FILTER_VALIDATE_URL) === false) || (filter_var($base_url, FILTER_VALIDATE_URL) === false)) {
+		
+		$robots = '';
+		
+	} else {
+		
+		$robots = blackhole_robots_rules($path);
+		
+	}
+	
+	return $robots;
+	
+}
+
 function blackhole_scanner() {
 	
 	$vars = blackhole_get_vars();

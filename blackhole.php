@@ -9,9 +9,9 @@
 	Author URI: https://plugin-planet.com/
 	Donate link: https://monzillamedia.com/donate.html
 	Requires at least: 4.1
-	Tested up to: 5.4
-	Stable tag: 2.8
-	Version: 2.8
+	Tested up to: 5.5
+	Stable tag: 2.9
+	Version: 2.9
 	Requires PHP: 5.6.20
 	Text Domain: blackhole-bad-bots
 	Domain Path: /languages
@@ -67,8 +67,11 @@ if (!class_exists('Blackhole_Bad_Bots')) {
 				add_action('admin_init',            'blackhole_delete_bot');
 				add_action('admin_menu',            'blackhole_menu_pages');
 				
-				add_action('wp_footer', 'blackhole_trigger');
-				add_action('init',      'blackhole_scanner');
+				add_filter('robots_txt', 'blackhole_robots_wordpress', 10, 2);
+				
+				add_action('login_footer', 'blackhole_trigger');
+				add_action('wp_footer',    'blackhole_trigger');
+				add_action('init',         'blackhole_scanner');
 				
 			}
 			return self::$instance;
@@ -108,7 +111,7 @@ if (!class_exists('Blackhole_Bad_Bots')) {
 		
 		private function constants() {
 			if (!defined('BBB_REQUIRE')) define('BBB_REQUIRE', '4.1');
-			if (!defined('BBB_VERSION')) define('BBB_VERSION', '2.8');
+			if (!defined('BBB_VERSION')) define('BBB_VERSION', '2.9');
 			if (!defined('BBB_NAME'))    define('BBB_NAME',    'Blackhole for Bad Bots');
 			if (!defined('BBB_AUTHOR'))  define('BBB_AUTHOR',  'Jeff Starr');
 			if (!defined('BBB_HOME'))    define('BBB_HOME',    'https://perishablepress.com/blackhole-bad-bots/');
@@ -143,10 +146,7 @@ if (!class_exists('Blackhole_Bad_Bots')) {
 			$ip_server = isset($_SERVER['SERVER_ADDR']) ? sanitize_text_field($_SERVER['SERVER_ADDR']) : '';
 			$ip_remote = isset($_SERVER['REMOTE_ADDR']) ? sanitize_text_field($_SERVER['REMOTE_ADDR']) : '';
 			
-			$ip_securi = '162.216.19.183';
-			$ip_wprocket = '167.114.255.163, 167.114.238.112, 167.114.236.135, 167.114.234.234';
-			
-			$ips = $ip_server .', '. $ip_remote .', '. $ip_securi .', '. $ip_wprocket;
+			$ips = $ip_server .', '. $ip_remote;
 			
 			return apply_filters('blackhole_default_ips', $ips);
 			
@@ -157,7 +157,7 @@ if (!class_exists('Blackhole_Bad_Bots')) {
 			$uas  = 'a6-indexer, adsbot-google, ahrefsbot, aolbuild, apis-google, baidu, bingbot, bingpreview, butterfly, cloudflare, duckduckgo, embedly, ';
 			$uas .= 'facebookexternalhit, facebot, googlebot, ia_archiver, linkedinbot, mediapartners-google, msnbot, netcraftsurvey, ';
 			$uas .= 'outbrain, pinterest, quora, rogerbot, showyoubot, slackbot, slurp, sogou, teoma, tweetmemebot, twitterbot, ';
-			$uas .= 'uptimerobot, urlresolver, vkshare, w3c_validator, wordpress, wprocketbot, yandex';
+			$uas .= 'uptimerobot, urlresolver, vkshare, w3c_validator, wordpress, wp rocket, yandex';
 			
 			return apply_filters('blackhole_default_uas', $uas);
 			

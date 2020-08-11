@@ -9,9 +9,9 @@ Contributors: specialk
 Author URI: https://plugin-planet.com/
 Donate link: https://monzillamedia.com/donate.html
 Requires at least: 4.1
-Tested up to: 5.4
-Stable tag: 2.8
-Version: 2.8
+Tested up to: 5.5
+Stable tag: 2.9
+Version: 2.9
 Requires PHP: 5.6.20
 Text Domain: blackhole-bad-bots
 Domain Path: /languages
@@ -57,7 +57,9 @@ _Using a caching plugin? Check out the [Installation notes](https://wordpress.or
 * Complete inline documentation via the Help tab
 * Provides setting to whitelist any IP addresses
 * Customize the message displayed to bad bots ;)
-* One-click restore plugin default options
+* One-click restore the plugin default options
+* Works with or without Gutenberg Block Editor
+* Does NOT use or require any .htaccess rules
 
 Blackhole for Bad Bots protects your site against bad bots, spammers, scrapers, scanners, and other automated threats.
 
@@ -92,10 +94,6 @@ __Services:__ This plugin does not connect to any third-party locations or servi
 
 __Cookies:__ This plugin does not set any cookies.
 
-
-> Works with or without Gutenberg Block Editor
-
-
 _Header Image Courtesy NASA/JPL-Caltech._
 
 
@@ -113,24 +111,42 @@ _Header Image Courtesy NASA/JPL-Caltech._
 
 1. Upload the Blackhole plugin to your blog and activate
 2. Visit the Blackhole Settings and copy the Robots Rules
-3. Add the Robots Rules to your site's robots.txt file
+3. Add the Robots Rules to your site's robots.txt file (see note)*
 4. Configure the Blackhole Settings as desired and done
+
+* __Note:__ For the robots.txt rules, there are two scenarios:
+
+1. Your site has a physical robots.txt file that you can see on the server. In this case, you need to add the required rules manually.
+2. OR, your site is using the dynamic/virtual WP-generated robots.txt file, and there is no physical robots.txt file on your server. In this case, the plugin adds the required rules automatically. You do not need to add anything manually.
 
 For complete documentation, click the "Help" tab in the upper-right corner of the Blackhole settings screen. Help tab also available on the "Bad Bots" screen.
 
-[More info on installing WP plugins](https://codex.wordpress.org/Managing_Plugins#Installing_Plugins)
+[More info on installing WP plugins](https://wordpress.org/support/article/managing-plugins/#installing-plugins)
 
+[Verify Blackhole is working properly](https://plugin-planet.com/blackhole-pro-check-plugin-working/)
+
+_Using a caching plugin? Check out the section below called "Caching Plugins" for important info._
 
 
 **No robots.txt?**
 
-If your site does not have a robots.txt file, you can create one as follows:
+For the robots.txt file, there are two possible scenarios:
 
-1. Add a blank text file to the root directory of your site
-2. Name the text file, robots.txt and upload to your server
+1. You want to use your own physical robots.txt file that you can view and edit on the server. In this case, follow the steps below to create your site's robots.txt file.
+2. OR, you want to use the dynamic/virtual WP-generated robots.txt file, such that there is no physical robots.txt file on your server. In this case, you don't need to do anything, because WordPress automatically generates a robots.txt file when requested. 
 
-Done. See the next section to learn more and validate your robots.txt file.
+If you go with option #1, here are the steps to create a robots.txt file for your site:
 
+1. Add a blank plain-text file to the root directory of your site
+2. Name the text file `robots.txt` and upload to your server
+
+Done. Now you can add the Blackhole rules provided on the plugin settings page. See the next section to learn more and validate your robots.txt file.
+
+To view your robots.txt file, visit the following URL (replace example.com with your domain):
+
+	https://example.com/robots.txt
+
+__Tip:__ you can find a link to your site's robots.txt file on the plugin settings page.
 
 
 **Robots Tools & Info**
@@ -138,7 +154,10 @@ Done. See the next section to learn more and validate your robots.txt file.
 * [Learn more about robots.txt](https://www.robotstxt.org/)
 * [Validate your robots.txt file](https://lxrmarketplace.com/robots-txt-validator-tool.html)
 * [Validate robots.txt in Google Webmaster Tools](https://www.google.com/webmasters/tools/robots-testing-tool)
+* [Google Robots.txt Specifications](https://developers.google.com/search/reference/robots_txt)
+* [How to Create a robots.txt file](https://support.google.com/webmasters/answer/6062596?hl=en)
 
+Lots more great resources on the web to learn about and validate your robots.txt file. Read up, it's important for SEO.
 
 
 **Caching Plugins**
@@ -163,7 +182,7 @@ Click the link (the `href` value) to view the Warning Message. After visiting th
 
 Blackhole for Bad Bots is rigorously tested to ensure that the top search engine bots are NEVER BLOCKED. Any bots reporting a User Agent that contains any of the following strings will always have access to your site, even if they disobey robots.txt.
 
-	aolbuild, baidu, bingbot, bingpreview, msnbot, duckduckgo, adsbot-google, googlebot, mediapartners-google, teoma, slurp, yandex
+	a6-indexer, adsbot-google, ahrefsbot, aolbuild, apis-google, baidu, bingbot, bingpreview, butterfly, cloudflare, duckduckgo, embedly, facebookexternalhit, facebot, googlebot, ia_archiver, linkedinbot, mediapartners-google, msnbot, netcraftsurvey, outbrain, pinterest, quora, rogerbot, showyoubot, slackbot, slurp, sogou, teoma, tweetmemebot, twitterbot, uptimerobot, urlresolver, vkshare, w3c_validator, wordpress, wp rocket, yandex
 
 Of course, this list is completely customizable via the plugin settings. Each added string is matched against the full user agent, so be careful. Learn more about [user agents of the top search engines](https://perishablepress.com/list-all-user-agents-top-search-engines/).
 
@@ -328,7 +347,7 @@ Not yet, but it's on the to-do list.
 
 **Which IP address are added by default?**
 
-Your server IP address, your local (home) IP address, Securi Sitecheck IP address, WP Rocket IP addresses.
+Your server IP address and your local (home) IP address (or whichever IP you are using when the plugin is installed).
 
 
 **Can I manually include the blackhole link?**
@@ -401,6 +420,26 @@ Links, tweets and likes also appreciated. Thanks! :)
 
 If you like Blackhole for Bad Bots, please take a moment to [give a 5-star rating](https://wordpress.org/support/plugin/blackhole-bad-bots/reviews/?rate=5#new-post). It helps to keep development and support going strong. Thank you!
 
+__Important!__ You need to update your robots.txt file. The [robots standards have changed](https://webmasters.googleblog.com/2019/07/rep-id.html), so you need to update your robots.txt file with the new Blackhole rules. Visit the plugin settings page to get the latest rules, and then add them to your robots.txt file. More information in the Installation docs and Help tab (located on the plugin settings page).
+
+
+**2.9 (2020/08/09)**
+
+* Updates the Blackhole robots.txt rules (see above note)
+* Adds rules dynamically to WP robots.txt (Thanks @blackcapdesign)
+* Adds filter hooks `blackhole_robots_rules` and `blackhole_domain`
+* Adds Blackhole trigger to Login Page (Thanks @wp-henne)
+* Adds `wp rocket` to the default user-agent whitelist
+* Removes `wprocketbot` from default user-agent whitelist
+* Removes Securi and WP Rocket from default IP whitelist
+* Appends version number to CSS and JS on settings page
+* Bugfix: escapes special characters in whitelist setting
+* Bugfix: now loads JavaScript only on settings page
+* Updates contextual Help tab information
+* Updates default translation template
+* Refines the plugin setting page
+* Refines readme/documentation
+* Tests on WordPress 5.5
 
 **2.8 (2020/03/19)**
 

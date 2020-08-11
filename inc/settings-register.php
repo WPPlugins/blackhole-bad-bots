@@ -52,7 +52,13 @@ function blackhole_validate_options($input) {
 
 function blackhole_settings_section_options() {
 	
-	echo '<p>'. esc_html__('Thanks for using the free Blackhole plugin. May your site be free of disobedient bots. Visit the Help tab for complete documentation.', 'blackhole-bad-bots') .'</p>';
+	echo '<p>'. esc_html__('Thanks for using the free Blackhole plugin. May your site be free of bad bots. Visit the', 'blackhole-bad-bots');
+	
+	echo ' <strong>'. esc_html__('Help tab', 'blackhole-bad-bots') .'</strong> '. esc_html__('for complete documentation and tips.', 'blackhole-bad-bots') .'</p>';
+	
+	echo '<p><strong>'. esc_html__('Important', 'blackhole-bad-bots') .'</strong> '. esc_html__('note about', 'blackhole-bad-bots');
+	
+	echo ' <a target="_blank" rel="noopener noreferrer" href="https://plugin-planet.com/blackhole-pro-cache-plugins/">'. esc_html__('cache plugins', 'blackhole-bad-bots') .'&nbsp;&raquo;</a></p>';
 	
 }
 
@@ -175,28 +181,29 @@ function blackhole_callback_reset($args) {
 
 function blackhole_callback_robots() {
 	
-	$protocol = is_ssl() ? 'https://' : 'http://';
-	$base_url = esc_url($protocol . $_SERVER['HTTP_HOST']);
-	$site_url = esc_url(site_url() . '/?blackhole');
+	$rules = blackhole_robots();
 	
-	$check = strpos($site_url, $base_url);
-	
-	if (($check === false) || (filter_var($site_url, FILTER_VALIDATE_URL) === false) || (filter_var($base_url, FILTER_VALIDATE_URL) === false)) {
+	if (empty($rules)) {
 		
 		$display = '<em class="bbb-warning">'. esc_html__('Please check WP General Settings.', 'blackhole-bad-bots') .'</em>';
 		
 	} else {
 		
-		$site_url = str_replace($base_url, '', $site_url);
-		$robots   = 'User-agent: *'. "\n" .'Disallow: '. $site_url;
+		$protocol = is_ssl() ? 'https://' : 'http://';
 		
-		$robots_prefix = is_ssl() ? 'https://' : 'http://';
-		$robots_url    = isset($_SERVER['SERVER_NAME']) ? $robots_prefix . $_SERVER['SERVER_NAME'] .'/robots.txt' : '#';
-		$robots_link   = '<a target="_blank" rel="noopener noreferrer" href="'. esc_url($robots_url) .'" title="View robots.txt">'. esc_html__('robots.txt file', 'blackhole-bad-bots') .'</a>';
+		$url = $protocol . blackhole_domain() . '/robots.txt';
 		
-		$display  = '<em>'. esc_html__('Add the following rules to your site&rsquo;s ', 'blackhole-bad-bots') . $robots_link .':</em>';
-		$display .= '<pre>'. $robots .'</pre>';
-		$display .= '<em>'. esc_html__('Important note about', 'blackhole-bad-bots') .' <a target="_blank" rel="noopener noreferrer" href="https://plugin-planet.com/blackhole-pro-cache-plugins/">'. esc_html__('cache plugins', 'blackhole-bad-bots') .'&nbsp;&raquo;</a></em>';
+		$title = __('View your site&rsquo;s robots.txt', 'blackhole-bad-bots');
+		
+		$text = __('robots.txt file', 'blackhole-bad-bots');
+		
+		$link = '<a target="_blank" rel="noopener noreferrer" href="'. esc_url($url) .'" title="'. esc_attr($title) .'">'. esc_html($text) .'</a>';
+		
+		$display  = '<div><em>'. esc_html__('Add the following rules to your site&rsquo;s ', 'blackhole-bad-bots') . $link .':</em></div>';
+		
+		$display .= '<pre>'. trim($rules) .'</pre>';
+		
+		$display .= '<div><em>'. esc_html__('If you are using WP-generated robots.txt, these rules are added automatically.', 'blackhole-bad-bots') .'</em></div>';
 		
 	}
 	
