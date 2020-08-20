@@ -13,7 +13,7 @@
 .wp-admin .bbb-light-text { color: #777; font-size: 80%; }
 
 .wp-admin input[type=text] { width: 55%; }
-.wp-admin textarea { width: 77%; }
+.wp-admin textarea { width: 77%; min-height: 50px; }
 .wp-admin pre { box-sizing: border-box; max-width: 380px; padding: 20px; color: #fff; background-color: #222; border-radius: 1px; }
 
 .wp-admin .bbb-blocked-bots { width: 90%; height: 300px; overflow-x: auto; overflow-y: scroll; padding: 10px; background-color: #fff; border: 1px solid #eee; }

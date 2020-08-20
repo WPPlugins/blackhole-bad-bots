@@ -10,8 +10,8 @@ Author URI: https://plugin-planet.com/
 Donate link: https://monzillamedia.com/donate.html
 Requires at least: 4.1
 Tested up to: 5.5
-Stable tag: 2.9
-Version: 2.9
+Stable tag: 2.9.1
+Version: 2.9.1
 Requires PHP: 5.6.20
 Text Domain: blackhole-bad-bots
 Domain Path: /languages
@@ -176,6 +176,8 @@ To test that the Blackhole trap is working, view the source code of any web page
 
 Click the link (the `href` value) to view the Warning Message. After visiting the Warning Message, refresh the page to view the Access Denied message. And/or visit any other page on the front-end of your site to verify that you have been banned. But don't worry, you will never be banned from the WP Admin Area or the WP Login Page. So simply log in and remove your IP address from the Bad Bots list to restore front-end access. 
 
+More information on [how to verify Blackhole is working &raquo;](https://plugin-planet.com/blackhole-pro-check-plugin-working/)
+
 
 
 **Whitelisted Bots**
@@ -234,7 +236,7 @@ If you need a hook added, [drop me a line](https://perishablepress.com/contact/)
 
 The Blackhole displays two types of messages:
 
-* Warning Message - Displayed when bots follow the blackhole trigger link
+* Warning Message - Displayed when bots follow the blackhole trigger
 * Blocked Message - Displayed for all requests made by blocked bots
 
 The Blocked Message may be customized via the plugin settings. The Warning Message may be customized by setting up a custom template:
@@ -423,6 +425,14 @@ If you like Blackhole for Bad Bots, please take a moment to [give a 5-star ratin
 __Important!__ You need to update your robots.txt file. The [robots standards have changed](https://webmasters.googleblog.com/2019/07/rep-id.html), so you need to update your robots.txt file with the new Blackhole rules. Visit the plugin settings page to get the latest rules, and then add them to your robots.txt file. More information in the Installation docs and Help tab (located on the plugin settings page).
 
 
+**2.9.1 (2020/08/19)**
+
+* Updates contextual Help tab information
+* Updates default translation template
+* Refines the plugin setting page
+* Refines readme/documentation
+* Tests on WordPress 5.5
+
 **2.9 (2020/08/09)**
 
 * Updates the Blackhole robots.txt rules (see above note)
@@ -434,7 +444,7 @@ __Important!__ You need to update your robots.txt file. The [robots standards ha
 * Removes Securi and WP Rocket from default IP whitelist
 * Appends version number to CSS and JS on settings page
 * Bugfix: escapes special characters in whitelist setting
-* Bugfix: now loads JavaScript only on settings page
+* Bugfix: now loads JavaScript vars only on settings page
 * Updates contextual Help tab information
 * Updates default translation template
 * Refines the plugin setting page
