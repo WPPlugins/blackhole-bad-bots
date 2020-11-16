@@ -13,7 +13,8 @@ jQuery(document).ready(function($) {
 			title: alert_reset_options_title,
 			buttons: button_names,
 			modal: true,
-			width: 350
+			width: 350,
+			closeText: ''
 		});
 	});
 	
@@ -28,7 +29,8 @@ jQuery(document).ready(function($) {
 			title: alert_reset_badbots_title,
 			buttons: button_names,
 			modal: true,
-			width: 350
+			width: 350,
+			closeText: ''
 		});
 	});
 	
@@ -43,7 +45,8 @@ jQuery(document).ready(function($) {
 			title: alert_delete_bot_title,
 			buttons: button_names,
 			modal: true,
-			width: 350
+			width: 350,
+			closeText: ''
 		});
 	});
 	

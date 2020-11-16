@@ -93,7 +93,7 @@ function blackhole_validate_ip($ip) {
 			
 			$log = apply_filters('blackhole_validate_ip_log', 'Invalid IP Address: '. $ip, $ip);
 			
-			error_log($log);
+			if (!empty($log)) error_log($log);
 			
 		}
 		

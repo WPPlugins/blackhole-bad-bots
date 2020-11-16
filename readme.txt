@@ -9,9 +9,9 @@ Contributors: specialk
 Author URI: https://plugin-planet.com/
 Donate link: https://monzillamedia.com/donate.html
 Requires at least: 4.1
-Tested up to: 5.5
-Stable tag: 2.9.1
-Version: 2.9.1
+Tested up to: 5.6
+Stable tag: 3.0
+Version: 3.0
 Requires PHP: 5.6.20
 Text Domain: blackhole-bad-bots
 Domain Path: /languages
@@ -248,7 +248,7 @@ The Blocked Message may be customized via the plugin settings. The Warning Messa
 
 If the custom template exists in your theme directory, the plugin automatically will use it to display the Warning Message. If the custom template does not exist in your theme directory, the plugin will fallback to the default warning message.
 
-
+__Tip:__ Instead of including the custom template in your theme, you can include via `/wp-content/` directory, like: `/wp-content/blackhole/blackhole-template.php`
 
 _[More options available in the Pro version &raquo;](https://plugin-planet.com/blackhole-pro/)_
 
@@ -292,7 +292,7 @@ I recently recorded a video tutorial series for Lynda.com on [how to secure Word
 Blackhole uses its own "smart bot technology" that only blocks bots if they have demonstrated bad behavior. Firewalls typically are "static" and block requests based on a predefined set of patterns. That means that firewalls sometimes block legitimate visitors. Blackhole never blocks regular visitors, and only it blocks bots that disobey your site's robots.txt rules. So the rate of false positives is close to zero.
 
 
-**The trigger link is not appearing in the source code of my pages.**
+**The trigger link is not appearing in the source code?**
 
 In order for the plugin to add the trigger link to your pages, your theme must include the template tag, `wp_footer()`. This is a recommended tag for all WordPress themes, so your theme should include it. If not, you can either add it yourself or contact the theme developer and ask for help. Here is [more information about wp_footer()](https://codex.wordpress.org/Function_Reference/wp_footer). Once the footer tag is included, the plugin will be able to add the trigger link to your pages.
 
@@ -307,9 +307,11 @@ No. Never. All the major search engine bots are whitelisted and will never be bl
 Impossible because the plugin never blocks by user agent. It only blocks by IP address. No other criteria are used to block anything.
 
 
-**Is it possible to block some bots by just adding them to blocked list and deny them Access to my website?**
+**How to add bots to the Blackhole manually?**
 
-Not possible with the free version, but the [Pro version](https://plugin-planet.com/blackhole-pro/) includes an easy way to add bots manually (via the Bad Bot Log).
+Question: Is it possible to block some bots by just adding them to blocked list and deny them Access to my website?
+
+Answer: Not possible with the free version, but the [Pro version](https://plugin-planet.com/blackhole-pro/) includes an easy way to add bots manually (via the Bad Bots Log).
 
 
 **How do I add other bots to the whitelist?**
@@ -359,9 +361,11 @@ Yes, you can add the following code anywhere in your theme template:
 `<?php if (function_exists('blackhole_trigger')) blackhole_trigger(); ?>`
 
 
-**Should whitelisted bots contain exact names, or can I just use partial names?**
+**Should whitelisted bots contain exact names?**
 
-You can use partial names or full names, depending on how specific you would like to be with blocking. If you look at the default whitelisted bot strings, you will see that they are just portions of the full user agent. So for example you can block all bots that include the string "whateverbot" by including that string in the whitelist setting. It makes it easier to block bots, but you have to be careful about false positives.
+Question: Should whitelisted bots contain exact names, or can I just use partial names?
+
+Answer: You can use partial names or full names, depending on how specific you would like to be with blocking. If you look at the default whitelisted bot strings, you will see that they are just portions of the full user agent. So for example you can block all bots that include the string "whateverbot" by including that string in the whitelist setting. It makes it easier to block bots, but you have to be careful about false positives.
 
 
 **What about WordPress automatic (hidden) robots.txt?**
@@ -391,6 +395,15 @@ By default, the plugin uses PHP's `gethostbyaddr()` function to lookup the host 
 	function blackhole_enable_host_check() { return false; }
 	add_filter('blackhole_enable_host_check', 'blackhole_enable_host_check');
 
+
+**How to disable the error log entries?**
+
+By default the plugin adds an entry in the site error log for any invalid IP address. To disable this feature, add the following code snippet to your (child) theme's functions file, or add via simple custom plugin:
+
+	function blackhole_validate_ip_log_custom($log, $ip) { return ''; }
+	add_filter('blackhole_validate_ip_log', 'blackhole_validate_ip_log_custom', 10, 2);
+
+
 **Got a question?**
 
 Send any questions or feedback via my [contact form](https://perishablepress.com/contact/)
@@ -411,7 +424,7 @@ And/or purchase one of my premium WordPress plugins:
 * [BBQ Pro](https://plugin-planet.com/bbq-pro/) - Super fast WordPress firewall
 * [Blackhole Pro](https://plugin-planet.com/blackhole-pro/) - Automatically block bad bots
 * [Banhammer Pro](https://plugin-planet.com/banhammer-pro/) - Monitor traffic and ban the bad guys
-* [GA Google Analytics Pro](https://plugin-planet.com/ga-google-analytics-pro/) - Connect your WordPress to Google Analytics
+* [GA Google Analytics Pro](https://plugin-planet.com/ga-google-analytics-pro/) - Connect WordPress to Google Analytics
 * [USP Pro](https://plugin-planet.com/usp-pro/) - Unlimited front-end forms
 
 Links, tweets and likes also appreciated. Thanks! :)
@@ -424,6 +437,18 @@ If you like Blackhole for Bad Bots, please take a moment to [give a 5-star ratin
 
 __Important!__ You need to update your robots.txt file. The [robots standards have changed](https://webmasters.googleblog.com/2019/07/rep-id.html), so you need to update your robots.txt file with the new Blackhole rules. Visit the plugin settings page to get the latest rules, and then add them to your robots.txt file. More information in the Installation docs and Help tab (located on the plugin settings page).
 
+
+**3.0 (2020/11/15)**
+
+* Fixes bug with error log entries
+* Updates plugin script to account for changes in jQuery UI
+* Adds support for custom warning template in `/wp-content/`
+* Adds filter hook `blackhole_template_filename`
+* Adds filter hook `blackhole_custom_dir`
+* Updates default translation template
+* Updates and refines readme.txt
+* Tests on PHP 7.4 and 8.0
+* Tests on WordPress 5.6
 
 **2.9.1 (2020/08/19)**
 

@@ -54,15 +54,37 @@ function blackhole_get_host($ip_address) {
 
 function blackhole_get_deps() {
 	
+	$filename   = apply_filters('blackhole_template_filename', 'blackhole-template');
+	
+	$default    = BBB_DIR .'/inc/'. $filename .'.php';
+	
+	$custom     = get_stylesheet_directory() .'/'. $filename .'.php';
+	
+	$custom_dir = apply_filters('blackhole_custom_dir', 'blackhole');
+	
+	$custom_alt = WP_CONTENT_DIR .'/'. $custom_dir .'/'. $filename .'.php';
+	
 	require_once 'blackhole-lookup.php';
 	
-	$default = BBB_DIR .'/inc/blackhole-template.php';
-	$custom  = get_stylesheet_directory() .'/blackhole-template.php';
-	
-	if (file_exists($custom)) require_once $custom;
-	else                      require_once $default;
+	if (file_exists($custom)) {
+		
+		require_once $custom;
+		
+	} elseif (file_exists($custom_alt)) {
+		
+		require_once $custom_alt;
+		
+	} else {
+		
+		require_once $default;
+		
+	}
 	
 }
+
+
+
+
 
 function blackhole_abort($vars) {
 	

@@ -63,11 +63,11 @@ function blackhole_get_help_pro_info() {
 				'<li>Optionally redirect all blocked and/or whitelisted bots</li>'.
 			'</ul>'.
 			
-			'<p><strong>'. esc_html__('Bad Bot Log', 'blackhole-bad-bots') .'</strong></p>'.
+			'<p><strong>'. esc_html__('Bad Bots Log', 'blackhole-bad-bots') .'</strong></p>'.
 			
 			'<p>'. 
-				esc_html__('To make the Pro version extra awesome, Blackhole Pro includes a robust, full-featured Bad Bot Log, where you can view and manage all of your blocked bots. ', 'blackhole-bad-bots') . 
-				esc_html__('The Bad Bot Log is extra deluxe with the following features:', 'blackhole-bad-bots') . 
+				esc_html__('To make the Pro version extra awesome, Blackhole Pro includes a robust, full-featured Bad Bots Log, where you can view and manage all of your blocked bots. ', 'blackhole-bad-bots') . 
+				esc_html__('The Bad Bots Log is extra deluxe with the following features:', 'blackhole-bad-bots') . 
 			'</p>'. 
 			
 			'<ul>'.
@@ -109,7 +109,7 @@ function blackhole_settings_contextual_help() {
 					esc_html__('virtual blackhole', 'blackhole-bad-bots') .'</a>, '.  
 					esc_html__('where they are denied access to your entire site. ', 'blackhole-bad-bots') . 
 					esc_html__('You can customize Blackhole via the', 'blackhole-bad-bots') .' <a href="'. esc_url(admin_url('admin.php?page=blackhole_settings')) .'">'. esc_html__('Blackhole Settings', 'blackhole-bad-bots') .'</a>, '. 
-					esc_html__('and you can manage blocked bots via the', 'blackhole-bad-bots') .' <a href="'. esc_url(admin_url('admin.php?page=blackhole_badbots')) .'">'. esc_html__('Bad Bot Log', 'blackhole-bad-bots') .'</a>.'.
+					esc_html__('and you can manage blocked bots via the', 'blackhole-bad-bots') .' <a href="'. esc_url(admin_url('admin.php?page=blackhole_badbots')) .'">'. esc_html__('Bad Bots Log', 'blackhole-bad-bots') .'</a>.'.
 				'</p>'.
 				
 				'<p><strong>'. esc_html__('Useful Resources', 'blackhole-bad-bots') .'</strong></p>'.
@@ -125,7 +125,7 @@ function blackhole_settings_contextual_help() {
 				
 				'<p>'. 
 					esc_html__('Blackhole Pro is developed by', 'blackhole-bad-bots') .' <a target="_blank" rel="noopener noreferrer" href="https://twitter.com/perishable">'. esc_html__('Jeff Starr', 'blackhole-bad-bots') .'</a>, '.
-					esc_html__('10-year WordPress veteran and', 'blackhole-bad-bots') .' <a target="_blank" rel="noopener noreferrer" href="https://wp-tao.com/store/">'. esc_html__('book author', 'blackhole-bad-bots') .'</a>.'.
+					esc_html__('10-year WordPress veteran and', 'blackhole-bad-bots') .' <a target="_blank" rel="noopener noreferrer" href="https://books.perishablepress.com/">'. esc_html__('book author', 'blackhole-bad-bots') .'</a>.'.
 				'</p>'
 		)
 	);
@@ -327,8 +327,7 @@ function blackhole_settings_contextual_help() {
 				'<p><strong>'. esc_html__('Warning Message', 'blackhole-bad-bots') .'</strong></p>'. 
 				
 				'<p>'. 
-					
-					esc_html__('Notes about the warning message displayed to bad bots when they visit the Blackhole trigger link. ', 'blackhole-bad-bots') . 
+					esc_html__('About the warning message displayed to bad bots when they visit the Blackhole trigger link. ', 'blackhole-bad-bots') . 
 					esc_html__('The default warning message displays some basic info and a whois lookup on a red background. ', 'blackhole-bad-bots') . 
 					esc_html__('To customize this, follow these steps:', 'blackhole-bad-bots') . 
 				'</p>'.
@@ -340,7 +339,12 @@ function blackhole_settings_contextual_help() {
 					'<li>'. esc_html__('Upload to the server and done', 'blackhole-bad-bots') .'</li>'. 
 				'</ol>'. 
 				
-				'<p>'. esc_html__('Note that the template provides the following variables:', 'blackhole-bad-bots') .' <code>$ip</code>, <code>$date</code>, <code>$whois</code>, <code>$vars</code></p>'
+				'<p>
+					<strong>'. esc_html__('Tip:', 'blackhole-bad-bots') .'</strong> '. esc_html__('Instead of including the custom template in your theme, you can include via wp-content directory, like:', 'blackhole-bad-bots') .
+					' <code>/wp-content/blackhole/blackhole-template.php</code>'.
+				'</p>'. 
+				
+				'<p>'. esc_html__('Note that the template provides the following variables:', 'blackhole-bad-bots') .' <code>$ip</code>, <code>$host</code>, <code>$date</code>, <code>$whois</code>, <code>$vars</code></p>'
 			
 		)
 	);
@@ -407,7 +411,7 @@ function blackhole_settings_contextual_help() {
 			'content' => 
 				'<p><strong>'. esc_html__('Reset Options', 'blackhole-bad-bots') .'</strong></p>'.
 				
-				'<p>'. esc_html__('This setting enables you to restore the default plugin settings. Does not affect the Bad Bot Log.', 'blackhole-bad-bots') .'</p>'.
+				'<p>'. esc_html__('This setting enables you to restore the default plugin settings. Does not affect the Bad Bots Log.', 'blackhole-bad-bots') .'</p>'.
 				
 				'<p><em>'. esc_html__('Default: none (it&rsquo;s just a link)', 'blackhole-bad-bots') .'</em></p>'
 			
@@ -440,7 +444,7 @@ function blackhole_badbots_contextual_help() {
 		array(
 			
 			'id' => 'blackhole-badbots',
-			'title' => esc_attr__('Bad Bot Log', 'blackhole-bad-bots'),
+			'title' => esc_attr__('Bad Bots Log', 'blackhole-bad-bots'),
 			'content' => 
 				'<p><strong>'. esc_html__('Welcome to Blackhole..', 'blackhole-bad-bots') .'</strong></p>'.
 				
@@ -469,7 +473,7 @@ function blackhole_badbots_contextual_help() {
 			'content' => 
 				'<p><strong>'. esc_html__('Reset Bad Bots', 'blackhole-bad-bots') .'</strong></p>'.
 				
-				'<p>'. esc_html__('This setting enables you to clear the Bad Bot Log and restore the default bot. Does not affect plugin settings.', 'blackhole-bad-bots') .'</p>'.
+				'<p>'. esc_html__('This setting enables you to clear the Bad Bots Log and restore the default bot. Does not affect plugin settings.', 'blackhole-bad-bots') .'</p>'.
 				
 				'<p><em>'. esc_html__('Default: none (it&rsquo;s just a link)', 'blackhole-bad-bots') .'</em></p>'
 			

@@ -48,7 +48,7 @@ function blackhole_callback_reset_badbots($args) {
 	$nonce = wp_create_nonce('blackhole_reset_badbots');
 	$href = esc_url(add_query_arg(array('reset-badbots-verify' => $nonce), admin_url('admin.php?page=blackhole_badbots')));
 	
-	echo '<a class="bbb-reset-badbots" href="'. $href .'">'. esc_html__('Reset Bad Bot Log', 'blackhole-bad-bots') .'</a>';
+	echo '<a class="bbb-reset-badbots" href="'. $href .'">'. esc_html__('Reset Bad Bots Log', 'blackhole-bad-bots') .'</a>';
 	
 }
 
