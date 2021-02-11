@@ -9,9 +9,9 @@
 	Author URI: https://plugin-planet.com/
 	Donate link: https://monzillamedia.com/donate.html
 	Requires at least: 4.1
-	Tested up to: 5.6
-	Stable tag: 3.0
-	Version: 3.0
+	Tested up to: 5.7
+	Stable tag: 3.1
+	Version: 3.1
 	Requires PHP: 5.6.20
 	Text Domain: blackhole-bad-bots
 	Domain Path: /languages
@@ -32,7 +32,7 @@
 	You should have received a copy of the GNU General Public License
 	with this program. If not, visit: https://www.gnu.org/licenses/
 	
-	Copyright 2020 Monzilla Media. All rights reserved.
+	Copyright 2021 Monzilla Media. All rights reserved.
 */
 
 if (!defined('ABSPATH')) die();
@@ -103,7 +103,7 @@ if (!class_exists('Blackhole_Bad_Bots')) {
 					'referrer'     => 'https://domain.tld/',
 					'protocol'     => 'HTTP/1.1',
 					'method'       => 'GET',
-					'date'         => '2020/07/04 @ 12:00:00 am',
+					'date'         => '2024/07/04 @ 12:00:00 am',
 				)
 			);
 			return apply_filters('blackhole_badbots', $blackhole_badbots);
@@ -111,7 +111,7 @@ if (!class_exists('Blackhole_Bad_Bots')) {
 		
 		private function constants() {
 			if (!defined('BBB_REQUIRE')) define('BBB_REQUIRE', '4.1');
-			if (!defined('BBB_VERSION')) define('BBB_VERSION', '3.0');
+			if (!defined('BBB_VERSION')) define('BBB_VERSION', '3.1');
 			if (!defined('BBB_NAME'))    define('BBB_NAME',    'Blackhole for Bad Bots');
 			if (!defined('BBB_AUTHOR'))  define('BBB_AUTHOR',  'Jeff Starr');
 			if (!defined('BBB_HOME'))    define('BBB_HOME',    'https://perishablepress.com/blackhole-bad-bots/');

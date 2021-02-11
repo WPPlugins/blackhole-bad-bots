@@ -6,8 +6,8 @@ function blackhole_trigger() {
 	
 	$nonce = wp_create_nonce('blackhole_trigger');
 	$href  = site_url('/?blackhole='. $nonce);
-	$title = esc_attr__('Blackhole for Bad Bots', 'blackhole-bad-bots');
-	$text  = esc_html__('Do NOT follow this link or you will be banned from the site!', 'blackhole-bad-bots');
+	$title = esc_attr__('Do NOT follow this link or you will be banned from the site!', 'blackhole-bad-bots');
+	$text  = esc_html__(get_bloginfo('name'));
 	$link  = '<a rel="nofollow" style="display:none;" href="'. $href .'" title="'. $title .'">'. $text .'</a>' . "\n";
 	
 	echo apply_filters('blackhole_trigger', $link, $text, $title, $href, $nonce);

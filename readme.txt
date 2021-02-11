@@ -9,9 +9,9 @@ Contributors: specialk
 Author URI: https://plugin-planet.com/
 Donate link: https://monzillamedia.com/donate.html
 Requires at least: 4.1
-Tested up to: 5.6
-Stable tag: 3.0
-Version: 3.0
+Tested up to: 5.7
+Stable tag: 3.1
+Version: 3.1
 Requires PHP: 5.6.20
 Text Domain: blackhole-bad-bots
 Domain Path: /languages
@@ -58,7 +58,6 @@ _Using a caching plugin? Check out the [Installation notes](https://wordpress.or
 * Provides setting to whitelist any IP addresses
 * Customize the message displayed to bad bots ;)
 * One-click restore the plugin default options
-* Works with or without Gutenberg Block Editor
 * Does NOT use or require any .htaccess rules
 
 Blackhole for Bad Bots protects your site against bad bots, spammers, scrapers, scanners, and other automated threats.
@@ -114,7 +113,7 @@ _Header Image Courtesy NASA/JPL-Caltech._
 3. Add the Robots Rules to your site's robots.txt file (see note)*
 4. Configure the Blackhole Settings as desired and done
 
-* __Note:__ For the robots.txt rules, there are two scenarios:
+__Note:__ For the robots.txt rules, there are two scenarios:
 
 1. Your site has a physical robots.txt file that you can see on the server. In this case, you need to add the required rules manually.
 2. OR, your site is using the dynamic/virtual WP-generated robots.txt file, and there is no physical robots.txt file on your server. In this case, the plugin adds the required rules automatically. You do not need to add anything manually.
@@ -172,7 +171,7 @@ There are many types of cache plugins. They provide all sorts of different cachi
 
 To test that the Blackhole trap is working, view the source code of any web page on your site. Scroll down near the footer of the page until you locate a link that looks similar to the following:
 
-	<a rel="nofollow" style="display:none;" href="https://example.com/?blackhole=1234567890" title="Blackhole for Bad Bots">Do NOT follow this link or you will be banned from the site!</a>
+	<a rel="nofollow" style="display:none;" href="https://example.com/?blackhole=1234567890" title="Do NOT follow this link or you will be banned from the site!">Name of Your Website</a>
 
 Click the link (the `href` value) to view the Warning Message. After visiting the Warning Message, refresh the page to view the Access Denied message. And/or visit any other page on the front-end of your site to verify that you have been banned. But don't worry, you will never be banned from the WP Admin Area or the WP Login Page. So simply log in and remove your IP address from the Bad Bots list to restore front-end access. 
 
@@ -385,7 +384,7 @@ Yes! As explained in the "Uninstalling" section in the [plugin documentation](ht
 
 **Do you offer any other security plugins?**
 
-Yes, check out [BBQ: Block Bad Queries](https://wordpress.org/plugins/block-bad-queries/) for super-fast WordPress firewall security. I also have a [video course on WordPress security](https://m0n.co/securewp) with more plugin recommendations and lots of tips and tricks.
+Yes, check out [BBQ Firewall](https://wordpress.org/plugins/block-bad-queries/) for super-fast WordPress firewall security. I also have a [video course on WordPress security](https://m0n.co/securewp) with more plugin recommendations and lots of tips and tricks.
 
 
 **How to disable the hostname lookup?**
@@ -402,6 +401,18 @@ By default the plugin adds an entry in the site error log for any invalid IP add
 
 	function blackhole_validate_ip_log_custom($log, $ip) { return ''; }
 	add_filter('blackhole_validate_ip_log', 'blackhole_validate_ip_log_custom', 10, 2);
+
+
+**How to enable Blackhole protection on Login Page?**
+
+By default, Blackhole never blocks anything on the WP Login Page. This is to prevent new users from accidentally getting locked out of their site. 
+
+To change the default behavior, and add Blackhole protection to the Login Page, add the following code to theme or child theme's functions.php file (or add via simple custom plugin):
+
+`function blackhole_ignore_login($ignore) { return false; }
+add_filter('blackhole_ignore_login', 'blackhole_ignore_login');`
+
+If you get locked out inadvertently, simply remove the code and the Login Page will be accessible once again.
 
 
 **Got a question?**
@@ -437,6 +448,13 @@ If you like Blackhole for Bad Bots, please take a moment to [give a 5-star ratin
 
 __Important!__ You need to update your robots.txt file. The [robots standards have changed](https://webmasters.googleblog.com/2019/07/rep-id.html), so you need to update your robots.txt file with the new Blackhole rules. Visit the plugin settings page to get the latest rules, and then add them to your robots.txt file. More information in the Installation docs and Help tab (located on the plugin settings page).
 
+
+**3.1 (2021/02/11)**
+
+* Improves performance of IP functionality
+* Improves output of Blackhole trigger link
+* Updates default translation template
+* Tests on WordPress 5.7
 
 **3.0 (2020/11/15)**
 
