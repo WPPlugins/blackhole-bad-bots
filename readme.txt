@@ -9,9 +9,9 @@ Contributors: specialk
 Author URI: https://plugin-planet.com/
 Donate link: https://monzillamedia.com/donate.html
 Requires at least: 4.1
-Tested up to: 5.7
-Stable tag: 3.1
-Version: 3.1
+Tested up to: 5.8
+Stable tag: 3.2
+Version: 3.2
 Requires PHP: 5.6.20
 Text Domain: blackhole-bad-bots
 Domain Path: /languages
@@ -179,11 +179,27 @@ More information on [how to verify Blackhole is working &raquo;](https://plugin-
 
 
 
+**Why no bots?**
+
+If you're not seeing any bad bots getting blocked, there are several things to keep in mind:
+
+* Make sure you've set up according to the docs above
+* New(er) websites may not get a lot of bad bot traffic
+* Sites with low traffic may not get a lot of bad bots
+* Check if you are using any other bot-blocking plugins
+* Not all websites (even popular ones) get tons of bots
+* Blackhole will not work if you have page caching on site
+* If in doubt, you can test if the plugin is working (see previous section above)
+
+So keep those things in mind. In most cases it's just a matter of time before some bad bots fall into the black hole.
+
+
+
 **Whitelisted Bots**
 
 Blackhole for Bad Bots is rigorously tested to ensure that the top search engine bots are NEVER BLOCKED. Any bots reporting a User Agent that contains any of the following strings will always have access to your site, even if they disobey robots.txt.
 
-	a6-indexer, adsbot-google, ahrefsbot, aolbuild, apis-google, baidu, bingbot, bingpreview, butterfly, cloudflare, duckduckgo, embedly, facebookexternalhit, facebot, googlebot, ia_archiver, linkedinbot, mediapartners-google, msnbot, netcraftsurvey, outbrain, pinterest, quora, rogerbot, showyoubot, slackbot, slurp, sogou, teoma, tweetmemebot, twitterbot, uptimerobot, urlresolver, vkshare, w3c_validator, wordpress, wp rocket, yandex
+	a6-indexer, adsbot-google, ahrefsbot, aolbuild, apis-google, baidu, bingbot, bingpreview, butterfly, cloudflare, chrome, duckduckgo, embedly, facebookexternalhit, facebot, google page speed, googlebot, ia_archiver, linkedinbot, mediapartners-google, msnbot, netcraftsurvey, outbrain, pinterest, quora, rogerbot, showyoubot, slackbot, slurp, sogou, teoma, tweetmemebot, twitterbot, uptimerobot, urlresolver, vkshare, w3c_validator, wordpress, wp rocket, yandex
 
 Of course, this list is completely customizable via the plugin settings. Each added string is matched against the full user agent, so be careful. Learn more about [user agents of the top search engines](https://perishablepress.com/list-all-user-agents-top-search-engines/).
 
@@ -282,9 +298,17 @@ Note: uninstalling the plugin from the WP Plugins screen results in the removal 
 
 == Frequently Asked Questions ==
 
-**What other security plugins do you recommend?**
 
-I recently recorded a video tutorial series for Lynda.com on [how to secure WordPress sites](https://m0n.co/securewp). That's a good place to learn more about the best techniques and WP plugins for protecting your site against threats.
+**Do you offer any other security plugins?**
+
+Yes, three of them:
+
+* [BBQ Firewall](https://wordpress.org/plugins/block-bad-queries/) for super-fast firewall security
+* [Blackhole for Bad Bots](https://wordpress.org/plugins/blackhole-bad-bots/) to protect your site against bad bots
+* [Banhammer](https://wordpress.org/plugins/banhammer/) to monitor and ban any user or IP address
+
+Pro versions with more features available at [Plugin Planet](https://plugin-planet.com/).
+
 
 **How is this plugin different than a firewall?**
 
@@ -382,11 +406,6 @@ Check out the section on "Caching Plugins" in the [plugin documentation](https:/
 Yes! As explained in the "Uninstalling" section in the [plugin documentation](https://wordpress.org/plugins/blackhole-bad-bots/#installation), when Blackhole is uninstalled via the Plugins screen, it removes everything from the database. After uninstalling, don't forget to remove the blackhole rules from your `robots.txt` file. Then there will be zero trace of the plugin on your site.
 
 
-**Do you offer any other security plugins?**
-
-Yes, check out [BBQ Firewall](https://wordpress.org/plugins/block-bad-queries/) for super-fast WordPress firewall security. I also have a [video course on WordPress security](https://m0n.co/securewp) with more plugin recommendations and lots of tips and tricks.
-
-
 **How to disable the hostname lookup?**
 
 By default, the plugin uses PHP's `gethostbyaddr()` function to lookup the host name for blocked requests. This is fine on most servers but some may experience slight reduced performance. So for those who may need it, the following code snippet can be added to disable the host lookup:
@@ -448,6 +467,14 @@ If you like Blackhole for Bad Bots, please take a moment to [give a 5-star ratin
 
 __Important!__ You need to update your robots.txt file. The [robots standards have changed](https://webmasters.googleblog.com/2019/07/rep-id.html), so you need to update your robots.txt file with the new Blackhole rules. Visit the plugin settings page to get the latest rules, and then add them to your robots.txt file. More information in the Installation docs and Help tab (located on the plugin settings page).
 
+
+**3.2 (2021/07/19)**
+
+* Adds `chrome` agent to whitelist
+* Adds `google page speed` agent to whitelist
+* Increases priority for adding robots rules
+* Improves plugin readme/documentation
+* Tests on WordPress 5.8
 
 **3.1 (2021/02/11)**
 

@@ -9,9 +9,9 @@
 	Author URI: https://plugin-planet.com/
 	Donate link: https://monzillamedia.com/donate.html
 	Requires at least: 4.1
-	Tested up to: 5.7
-	Stable tag: 3.1
-	Version: 3.1
+	Tested up to: 5.8
+	Stable tag: 3.2
+	Version: 3.2
 	Requires PHP: 5.6.20
 	Text Domain: blackhole-bad-bots
 	Domain Path: /languages
@@ -71,7 +71,7 @@ if (!class_exists('Blackhole_Bad_Bots')) {
 				add_action('wp_footer',    'blackhole_trigger');
 				add_action('init',         'blackhole_scanner');
 				
-				add_filter('robots_txt', 'blackhole_robots_wordpress', 10, 2);
+				add_filter('robots_txt', 'blackhole_robots_wordpress', 11, 2);
 				
 			}
 			return self::$instance;
@@ -111,7 +111,7 @@ if (!class_exists('Blackhole_Bad_Bots')) {
 		
 		private function constants() {
 			if (!defined('BBB_REQUIRE')) define('BBB_REQUIRE', '4.1');
-			if (!defined('BBB_VERSION')) define('BBB_VERSION', '3.1');
+			if (!defined('BBB_VERSION')) define('BBB_VERSION', '3.2');
 			if (!defined('BBB_NAME'))    define('BBB_NAME',    'Blackhole for Bad Bots');
 			if (!defined('BBB_AUTHOR'))  define('BBB_AUTHOR',  'Jeff Starr');
 			if (!defined('BBB_HOME'))    define('BBB_HOME',    'https://perishablepress.com/blackhole-bad-bots/');
@@ -154,8 +154,8 @@ if (!class_exists('Blackhole_Bad_Bots')) {
 		
 		public static function default_uas() {
 			
-			$uas  = 'a6-indexer, adsbot-google, ahrefsbot, aolbuild, apis-google, baidu, bingbot, bingpreview, butterfly, cloudflare, duckduckgo, embedly, ';
-			$uas .= 'facebookexternalhit, facebot, googlebot, ia_archiver, linkedinbot, mediapartners-google, msnbot, netcraftsurvey, ';
+			$uas  = 'a6-indexer, adsbot-google, ahrefsbot, aolbuild, apis-google, baidu, bingbot, bingpreview, butterfly, cloudflare, chrome, duckduckgo, embedly, ';
+			$uas .= 'facebookexternalhit, facebot, google page speed, googlebot, ia_archiver, linkedinbot, mediapartners-google, msnbot, netcraftsurvey, ';
 			$uas .= 'outbrain, pinterest, quora, rogerbot, showyoubot, slackbot, slurp, sogou, teoma, tweetmemebot, twitterbot, ';
 			$uas .= 'uptimerobot, urlresolver, vkshare, w3c_validator, wordpress, wp rocket, yandex';
 			
