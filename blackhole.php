@@ -8,10 +8,10 @@
 	Contributors: specialk
 	Author URI: https://plugin-planet.com/
 	Donate link: https://monzillamedia.com/donate.html
-	Requires at least: 4.1
-	Tested up to: 5.8
-	Stable tag: 3.2
-	Version: 3.2
+	Requires at least: 4.6
+	Tested up to: 5.9
+	Stable tag: 3.3
+	Version: 3.3
 	Requires PHP: 5.6.20
 	Text Domain: blackhole-bad-bots
 	Domain Path: /languages
@@ -32,7 +32,7 @@
 	You should have received a copy of the GNU General Public License
 	with this program. If not, visit: https://www.gnu.org/licenses/
 	
-	Copyright 2021 Monzilla Media. All rights reserved.
+	Copyright 2022 Monzilla Media. All rights reserved.
 */
 
 if (!defined('ABSPATH')) die();
@@ -52,7 +52,7 @@ if (!class_exists('Blackhole_Bad_Bots')) {
 				
 				add_action('admin_init',          array(self::$instance, 'check_blackhole'));
 				add_action('admin_init',          array(self::$instance, 'check_version'));
-				add_action('plugins_loaded',      array(self::$instance, 'load_i18n'));
+				add_action('init',                array(self::$instance, 'load_i18n'));
 				add_filter('plugin_action_links', array(self::$instance, 'action_links'), 10, 2);
 				add_filter('plugin_row_meta',     array(self::$instance, 'plugin_links'), 10, 2);
 				add_filter('safe_style_css',      array(self::$instance, 'blackhole_allow_style'));
@@ -110,8 +110,8 @@ if (!class_exists('Blackhole_Bad_Bots')) {
 		}
 		
 		private function constants() {
-			if (!defined('BBB_REQUIRE')) define('BBB_REQUIRE', '4.1');
-			if (!defined('BBB_VERSION')) define('BBB_VERSION', '3.2');
+			if (!defined('BBB_REQUIRE')) define('BBB_REQUIRE', '4.6');
+			if (!defined('BBB_VERSION')) define('BBB_VERSION', '3.3');
 			if (!defined('BBB_NAME'))    define('BBB_NAME',    'Blackhole for Bad Bots');
 			if (!defined('BBB_AUTHOR'))  define('BBB_AUTHOR',  'Jeff Starr');
 			if (!defined('BBB_HOME'))    define('BBB_HOME',    'https://perishablepress.com/blackhole-bad-bots/');
@@ -245,7 +245,7 @@ if (!class_exists('Blackhole_Bad_Bots')) {
 		}
 
 		public function load_i18n() {
-			load_plugin_textdomain('blackhole-bad-bots', false, BBB_DIR .'languages/');
+			load_plugin_textdomain('blackhole-bad-bots', false, dirname(plugin_basename(__FILE__)) .'/languages/');
 		}
 		
 		public function __clone() {

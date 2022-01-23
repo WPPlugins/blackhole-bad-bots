@@ -8,10 +8,10 @@ Author: Jeff Starr
 Contributors: specialk
 Author URI: https://plugin-planet.com/
 Donate link: https://monzillamedia.com/donate.html
-Requires at least: 4.1
-Tested up to: 5.8
-Stable tag: 3.2
-Version: 3.2
+Requires at least: 4.6
+Tested up to: 5.9
+Stable tag: 3.3
+Version: 3.3
 Requires PHP: 5.6.20
 Text Domain: blackhole-bad-bots
 Domain Path: /languages
@@ -127,6 +127,15 @@ For complete documentation, click the "Help" tab in the upper-right corner of th
 _Using a caching plugin? Check out the section below called "Caching Plugins" for important info._
 
 
+
+**Caching Plugins**
+
+Blackhole works with any type of caching plugin where "page caching" is not enabled.
+
+There are many types of cache plugins. They provide all sorts of different caching mechanisms and features. All caching features work great with Blackhole except for “page caching”. With page caching, the required WP `init` hook may not be fired, which means that plugins like Blackhole are not able to log and ban requests dynamically. Fortunately, some of the most popular caching plugins provide settings that enable full compatibility with Blackhole. For a complete list, check out [this article](https://plugin-planet.com/blackhole-pro-cache-plugins/). Note: that article was written for [Blackhole Pro](https://plugin-planet.com/blackhole-pro/), but the compatibility list and general info apply also to Blackhole (free version).
+
+
+
 **No robots.txt?**
 
 For the robots.txt file, there are two possible scenarios:
@@ -148,30 +157,42 @@ To view your robots.txt file, visit the following URL (replace example.com with 
 __Tip:__ you can find a link to your site's robots.txt file on the plugin settings page.
 
 
+
 **Robots Tools & Info**
+
+Here are some collected resources for working with robots.txt. See also the next section, "Testing Robots.txt" for more tools.
 
 * [Learn more about robots.txt](https://www.robotstxt.org/)
 * [Validate your robots.txt file](https://lxrmarketplace.com/robots-txt-validator-tool.html)
 * [Validate robots.txt in Google Webmaster Tools](https://www.google.com/webmasters/tools/robots-testing-tool)
 * [Google Robots.txt Specifications](https://developers.google.com/search/reference/robots_txt)
-* [How to Create a robots.txt file](https://support.google.com/webmasters/answer/6062596?hl=en)
+* [How to Create a robots.txt file](https://developers.google.com/search/docs/advanced/robots/create-robots-txt)
 
 Lots more great resources on the web to learn about and validate your robots.txt file. Read up, it's important for SEO.
 
 
-**Caching Plugins**
 
-Blackhole works with any type of caching plugin where "page caching" is not enabled.
+**Testing Robots.txt**
 
-There are many types of cache plugins. They provide all sorts of different caching mechanisms and features. All caching features work great with Blackhole except for “page caching”. With page caching, the required WP `init` hook may not be fired, which means that plugins like Blackhole are not able to log and ban requests dynamically. Fortunately, some of the most popular caching plugins provide settings that enable full compatibility with Blackhole. For a complete list, check out [this article](https://plugin-planet.com/blackhole-pro-cache-plugins/). Note: that article was written for [Blackhole Pro](https://plugin-planet.com/blackhole-pro/), but the compatibility list and general info apply also to Blackhole (free version).
+To test that your site's robots.txt rules are correct, you can use a free robots.txt checker. Google provides a [robots checker](https://support.google.com/webmasters/answer/6062598) inside of your Google account (i.e., must be logged in to Google). There are many other robots validators around online. Here are some examples:
+
+* [Robots.txt Validator](https://technicalseo.com/tools/robots-txt/)
+* [Robots txt File Checker](https://pagedart.com/tools/robots-txt-file-checker/)
+* [Robots.txt Checker](https://www.websiteplanet.com/webtools/robots-txt/)
+* [Robots.txt Test Tool](https://en.ryte.com/free-tools/robots-txt/)
+* [Robots.txt Test](https://seositecheckup.com/tools/robotstxt-test)
+
+Tons more robots tools available online, just search for something like "validate robots.txt" (without the quotes) to discover more.
 
 
 
-**Testing**
+**Testing Blackhole**
 
-To test that the Blackhole trap is working, view the source code of any web page on your site. Scroll down near the footer of the page until you locate a link that looks similar to the following:
+To test that the Blackhole trap is working, first remove your IP address(es) from the plugin setting, "Whitelisted IPs". Also make sure your browser is not included in the plugin setting, "Whitelisted Bots" (for example, Chrome is whitelisted). OR instead of changing any plugin settings, you can use a proxy service and non-whitelisted browser (e.g., Brave or Opera) to perform the test. 
 
-	<a rel="nofollow" style="display:none;" href="https://example.com/?blackhole=1234567890" title="Do NOT follow this link or you will be banned from the site!">Name of Your Website</a>
+After removing your IP address and user agent (or using a proxy service), view the source code of any web page on your site. Scroll down near the footer of the page until you locate a link that looks similar to the following:
+
+	<a rel="nofollow" style="display:none" href="https://example.com/?blackhole=1234567890" title="Do NOT follow this link or you will be banned from the site!">Name of Your Website</a>
 
 Click the link (the `href` value) to view the Warning Message. After visiting the Warning Message, refresh the page to view the Access Denied message. And/or visit any other page on the front-end of your site to verify that you have been banned. But don't worry, you will never be banned from the WP Admin Area or the WP Login Page. So simply log in and remove your IP address from the Bad Bots list to restore front-end access. 
 
@@ -243,7 +264,7 @@ Blackhole provides plenty of hooks for customizing and extending:
 	blackhole_settings_contextual_help
 	blackhole_badbots_contextual_help
 
-If you need a hook added, [drop me a line](https://perishablepress.com/contact/), will be glad to hook it up ;)
+If you need a hook added, [drop me a line](https://plugin-planet.com/support/#contact), will be glad to hook it up ;)
 
 
 
@@ -436,7 +457,7 @@ If you get locked out inadvertently, simply remove the code and the Login Page w
 
 **Got a question?**
 
-Send any questions or feedback via my [contact form](https://perishablepress.com/contact/)
+Send any questions or feedback via my [contact form](https://plugin-planet.com/support/#contact)
 
 
 
@@ -448,6 +469,7 @@ I develop and maintain this free plugin with love for the WordPress community. T
 * [Digging into WordPress](https://digwp.com/)
 * [.htaccess made easy](https://htaccessbook.com/)
 * [WordPress Themes In Depth](https://wp-tao.com/wordpress-themes-book/)
+* [Wizard's SQL Recipes for WordPress](https://books.perishablepress.com/downloads/wizards-collection-sql-recipes-wordpress/)
 
 And/or purchase one of my premium WordPress plugins:
 
@@ -467,6 +489,16 @@ If you like Blackhole for Bad Bots, please take a moment to [give a 5-star ratin
 
 __Important!__ You need to update your robots.txt file. The [robots standards have changed](https://webmasters.googleblog.com/2019/07/rep-id.html), so you need to update your robots.txt file with the new Blackhole rules. Visit the plugin settings page to get the latest rules, and then add them to your robots.txt file. More information in the Installation docs and Help tab (located on the plugin settings page).
 
+
+**3.3 (2022/01/22)**
+
+* Improves loading of translations
+* Improves performance of plugin settings
+* Updates some links to external resources
+* Improves output of Blackhole trigger link
+* Changes minimum required WP version to 4.6
+* Updates default translation template
+* Tests on WordPress 5.9
 
 **3.2 (2021/07/19)**
 
