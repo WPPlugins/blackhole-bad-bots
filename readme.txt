@@ -3,15 +3,15 @@
 Plugin Name: Blackhole for Bad Bots
 Plugin URI: https://perishablepress.com/blackhole-bad-bots/
 Description: Protects your site against bad bots by trapping them in a virtual black hole.
-Tags: bots, blackhole, honeypot, security, anti-spam
+Tags: anti-spam, bad bots, blackhole, honeypot, security, anti spam, antispam, ban, blacklist, block, bots, ip, robots, robots.txt, spam, spider, trap, whois
 Author: Jeff Starr
 Contributors: specialk
 Author URI: https://plugin-planet.com/
 Donate link: https://monzillamedia.com/donate.html
-Requires at least: 4.7
-Tested up to: 7.2
-Stable tag: 3.9
-Version:    3.9
+Requires at least: 4.6
+Tested up to: 6.0
+Stable tag: 3.3.3
+Version: 3.3.3
 Requires PHP: 5.6.20
 Text Domain: blackhole-bad-bots
 Domain Path: /languages
@@ -23,31 +23,21 @@ Blackhole is a WordPress security plugin that detects and traps bad bots in a vi
 
 == Description ==
 
-> ✨ Trap bad bots in a virtual black hole
+> Add your own virtual black hole trap for bad bots.
 
-__Important:__ Do NOT use this plugin on sites with caching. [Learn more&nbsp;&raquo;](https://wordpress.org/support/topic/important-do-not-use-on-sites-with-caching/)
-
-
-
-**👾 Bye bye bad bots..**
+**Bye bye bad bots..**
 
 Bad bots are the worst. They do all sorts of nasty stuff and waste server resources. The Blackhole plugin helps to stop bad bots and save precious resources for legit visitors.
 
-
-
-**👾 How does it work?**
+**How does it work?**
 
 First the plugin adds a hidden trigger link to the footer of your pages. You then add a line to your robots.txt file that forbids all bots from following the hidden link. Bots that then ignore or disobey your robots rules will crawl the link and fall into the trap. Once trapped, bad bots are denied further access to your WordPress site.
 
 I call it the "one-strike" rule: bots have one chance to obey your site's robots.txt rule. Failure to comply results in immediate banishment. The best part is that the Blackhole only affects bad bots: human users never see the hidden link, and good bots obey the robots rules in the first place. Win-win! :)
 
-> ✨ Add a blackhole trap to help stop bad bots
+_Using a caching plugin? Check out the [Installation notes](https://wordpress.org/plugins/blackhole-bad-bots/installation/) for important info._
 
-__Important:__ Do NOT use this plugin on sites with caching. [Learn more&nbsp;&raquo;](https://wordpress.org/support/topic/important-do-not-use-on-sites-with-caching/)
-
-
-
-**👾 Features**
+**Features**
 
 * Easy to set up
 * Squeaky clean code
@@ -72,11 +62,13 @@ __Important:__ Do NOT use this plugin on sites with caching. [Learn more&nbsp;&r
 
 Blackhole for Bad Bots protects your site against bad bots, spammers, scrapers, scanners, and other automated threats.
 
-> ✨ Not using WordPress? Check out the [standalone PHP version of Blackhole](https://perishablepress.com/blackhole-bad-bots/)!
+_Not using WordPress? Check out the [standalone PHP version of Blackhole](https://perishablepress.com/blackhole-bad-bots/)!_
+
+_Check out [Blackhole Pro](https://plugin-planet.com/blackhole-pro/) and level up with advanced features!_
 
 
 
-**👾 Whitelist**
+**Whitelist**
 
 By default, this plugin does NOT block any of the major search engines (user agents):
 
@@ -91,36 +83,9 @@ By default, this plugin does NOT block any of the major search engines (user age
 
 These search engines (and all of their myriad variations) are whitelisted via user agent. So are a bunch of other "useful" bots. They always are allowed full access to your site, even if they disobey your robots.txt rules. This list can be customized in the plugin settings. For a complete list of whitelisted bots, visit the Help tab in the plugin settings (under "Whitelist Settings").
 
-> ✨ Check out [Blackhole Pro](https://plugin-planet.com/blackhole-pro/) and level up with advanced features!
 
 
-**👾 Exclusive Pro Features**
-
-* Option to disable for logged-in users
-* Threshold control (number of allowed hits)
-* Custom email alerts
-* Custom messages for blocked bots
-* Custom redirect for blocked bots
-* Custom blackhole trigger links
-* Complete inline documentation
-* Block bots based on user agent
-* Block bots based on IP address
-* Whitelist/allow bots by user agent
-* Whitelist/allow bots by IP address
-* Redirect whitelisted bots
-* Set custom HTTP Status Code
-* Full-featured Bad Bot Log with paging, sorting, and field search
-* Manually add bad bots to the Bad Bot Log
-* Geo/IP location lookups for each bad bot
-* Logs number of blocked hits for each bot
-
-..plus everything the free version can do and more.
-
-> ✨ Learn more and [get Blackhole Pro &raquo;](https://plugin-planet.com/blackhole-pro/)
-
-
-
-**👾 Privacy**
+**Privacy**
 
 __User Data:__ This plugin automatically blocks bad bots. When bad bots fall into the trap, their IP address, user agent, and other request data are stored in the WP database. No other user data is collected by this plugin. At any time, the administrator may delete all saved data via the plugin settings. 
 
@@ -128,35 +93,7 @@ __Services:__ This plugin does not connect to any third-party locations or servi
 
 __Cookies:__ This plugin does not set any cookies.
 
-__Credit:__ Header Image Courtesy NASA/JPL-Caltech.
-
-
-Blackhole for Bad Bots is developed and maintained by [Jeff Starr](https://x.com/perishable), 15-year [WordPress developer](https://plugin-planet.com/) and [book author](https://books.perishablepress.com/).
-
-
-
-**👾 Support development**
-
-I develop and maintain this free plugin with love for the WordPress community. To show support, you can [make a donation](https://monzillamedia.com/donate.html) or purchase one of my books: 
-
-* [The Tao of WordPress](https://wp-tao.com/)
-* [Digging into WordPress](https://digwp.com/)
-* [.htaccess made easy](https://htaccessbook.com/)
-* [WordPress Themes In Depth](https://wp-tao.com/wordpress-themes-book/)
-* [Wizard's SQL Recipes for WordPress](https://books.perishablepress.com/downloads/wizards-collection-sql-recipes-wordpress/)
-
-And/or purchase one of my premium WordPress plugins:
-
-* [BBQ Pro](https://plugin-planet.com/bbq-pro/) - Blazing fast WordPress firewall
-* [Blackhole Pro](https://plugin-planet.com/blackhole-pro/) - Automatically block bad bots
-* [Banhammer Pro](https://plugin-planet.com/banhammer-pro/) - Monitor traffic and ban the bad guys
-* [GA Google Analytics Pro](https://plugin-planet.com/ga-google-analytics-pro/) - Connect WordPress to Google Analytics
-* [Head Meta Pro](https://plugin-planet.com/head-meta-pro/) - Ultimate Meta Tags for WordPress
-* [REST Pro Tools](https://plugin-planet.com/rest-pro-tools/) - Awesome tools for managing the WP REST API
-* [Simple Ajax Chat Pro](https://plugin-planet.com/simple-ajax-chat-pro/) - Unlimited chat rooms
-* [USP Pro](https://plugin-planet.com/usp-pro/) - Unlimited front-end forms
-
-Links, tweets and likes also appreciated. Thank you! :)
+_Header Image Courtesy NASA/JPL-Caltech._
 
 
 
@@ -183,15 +120,19 @@ __Note:__ For the robots.txt rules, there are two scenarios:
 
 For complete documentation, click the "Help" tab in the upper-right corner of the Blackhole settings screen. Help tab also available on the "Bad Bots" screen.
 
-[More info on installing WP plugins](https://wordpress.org/documentation/article/manage-plugins/#installing-plugins-1)
+[More info on installing WP plugins](https://wordpress.org/support/article/managing-plugins/#installing-plugins)
 
 [Verify Blackhole is working properly](https://plugin-planet.com/blackhole-pro-check-plugin-working/)
+
+_Using a caching plugin? Check out the section below called "Caching Plugins" for important info._
 
 
 
 **Caching Plugins**
 
-__Important:__ Do NOT use this plugin on sites with caching. [Learn more&nbsp;&raquo;](https://wordpress.org/support/topic/important-do-not-use-on-sites-with-caching/)
+Blackhole works with any type of caching plugin where "page caching" is not enabled.
+
+There are many types of cache plugins. They provide all sorts of different caching mechanisms and features. All caching features work great with Blackhole except for “page caching”. With page caching, the required WP `init` hook may not be fired, which means that plugins like Blackhole are not able to log and ban requests dynamically. Fortunately, some of the most popular caching plugins provide settings that enable full compatibility with Blackhole. For a complete list, check out [this article](https://plugin-planet.com/blackhole-pro-cache-plugins/). Note: that article was written for [Blackhole Pro](https://plugin-planet.com/blackhole-pro/), but the compatibility list and general info apply also to Blackhole (free version).
 
 
 
@@ -222,10 +163,10 @@ __Tip:__ you can find a link to your site's robots.txt file on the plugin settin
 Here are some collected resources for working with robots.txt. See also the next section, "Testing Robots.txt" for more tools.
 
 * [Learn more about robots.txt](https://www.robotstxt.org/)
-* [Validate your robots.txt file](https://technicalseo.com/tools/robots-txt/)
+* [Validate your robots.txt file](https://lxrmarketplace.com/robots-txt-validator-tool.html)
 * [Validate robots.txt in Google Webmaster Tools](https://www.google.com/webmasters/tools/robots-testing-tool)
-* [Google Robots.txt Specifications](https://developers.google.com/crawling/docs/robots-txt/robots-txt-spec)
-* [How to Create a robots.txt file](https://developers.google.com/crawling/docs/robots-txt/create-robots-txt)
+* [Google Robots.txt Specifications](https://developers.google.com/search/reference/robots_txt)
+* [How to Create a robots.txt file](https://developers.google.com/search/docs/advanced/robots/create-robots-txt)
 
 Lots more great resources on the web to learn about and validate your robots.txt file. Read up, it's important for SEO.
 
@@ -236,7 +177,9 @@ Lots more great resources on the web to learn about and validate your robots.txt
 To test that your site's robots.txt rules are correct, you can use a free robots.txt checker. Google provides a [robots checker](https://support.google.com/webmasters/answer/6062598) inside of your Google account (i.e., must be logged in to Google). There are many other robots validators around online. Here are some examples:
 
 * [Robots.txt Validator](https://technicalseo.com/tools/robots-txt/)
+* [Robots txt File Checker](https://pagedart.com/tools/robots-txt-file-checker/)
 * [Robots.txt Checker](https://www.websiteplanet.com/webtools/robots-txt/)
+* [Robots.txt Test Tool](https://en.ryte.com/free-tools/robots-txt/)
 * [Robots.txt Test](https://seositecheckup.com/tools/robotstxt-test)
 
 Tons more robots tools available online, just search for something like "validate robots.txt" (without the quotes) to discover more.
@@ -245,7 +188,7 @@ Tons more robots tools available online, just search for something like "validat
 
 **Testing Blackhole**
 
-To test that the Blackhole trap is working, first remove your IP address(es) from the plugin setting, "Whitelist IPs". Also make sure your browser is not included in the plugin setting, "Whitelist Bots" (for example, Chrome is whitelisted). OR instead of changing any plugin settings, you can use a proxy service and non-whitelisted browser (e.g., Brave or Opera) to perform the test. 
+To test that the Blackhole trap is working, first remove your IP address(es) from the plugin setting, "Whitelisted IPs". Also make sure your browser is not included in the plugin setting, "Whitelisted Bots" (for example, Chrome is whitelisted). OR instead of changing any plugin settings, you can use a proxy service and non-whitelisted browser (e.g., Brave or Opera) to perform the test. 
 
 After removing your IP address and user agent (or using a proxy service), view the source code of any web page on your site. Scroll down near the footer of the page until you locate a link that looks similar to the following:
 
@@ -266,17 +209,10 @@ If you're not seeing any bad bots getting blocked, there are several things to k
 * Sites with low traffic may not get a lot of bad bots
 * Check if you are using any other bot-blocking plugins
 * Not all websites (even popular ones) get tons of bots
-* Blackhole will not work if you have any caching on site
+* Blackhole will not work if you have page caching on site
 * If in doubt, you can test if the plugin is working (see previous section above)
 
 So keep those things in mind. In most cases it's just a matter of time before some bad bots fall into the black hole.
-
-Also note that the plugin provides two "whitelist" settings:
-
-* Whitelist Bots
-* Whitelist IPs
-
-By default, certain things are automatically whitelisted when the plugin is activated. For example, your IP address is added to the whitelist IP setting. Also Chrome and other user agents are added to the whitelist user-agents setting. Just to keep in mind when testing plugin functionality.
 
 
 
@@ -284,11 +220,11 @@ By default, certain things are automatically whitelisted when the plugin is acti
 
 Blackhole for Bad Bots is rigorously tested to ensure that the top search engine bots are NEVER BLOCKED. Any bots reporting a User Agent that contains any of the following strings will always have access to your site, even if they disobey robots.txt.
 
-	adsbot-google, ahrefsbot, apis-google, baidu, bingbot, bingpreview, cloudflare, duckduckgo, embedly, facebookexternalhit, facebot, google page speed, googlebot, ia_archiver, linkedinbot, mediapartners-google, msnbot, pinterest, rogerbot, slackbot, slurp, teoma, twitterbot, uptimerobot, urlresolver, w3c_validator, wordpress, wp rocket, yandex
+	a6-indexer, adsbot-google, ahrefsbot, aolbuild, apis-google, baidu, bingbot, bingpreview, butterfly, cloudflare, chrome, duckduckgo, embedly, facebookexternalhit, facebot, google page speed, googlebot, ia_archiver, linkedinbot, mediapartners-google, msnbot, netcraftsurvey, outbrain, pinterest, quora, rogerbot, showyoubot, slackbot, slurp, sogou, teoma, tweetmemebot, twitterbot, uptimerobot, urlresolver, vkshare, w3c_validator, wordpress, wp rocket, yandex
 
 Of course, this list is completely customizable via the plugin settings. Each added string is matched against the full user agent, so be careful. Learn more about [user agents of the top search engines](https://perishablepress.com/list-all-user-agents-top-search-engines/).
 
-You can also whitelist bots by IP address. Visit the setting, "Whitelist IPs", and enter the IP address (separate multiple IPs with commas). You can also whitelist entire ranges of IPs. In the same plugin setting, add something like this:
+You can also whitelist bots by IP address. Visit the setting, "Whitelisted IPs", and enter the IP address (separate multiple IPs with commas). You can also whitelist entire ranges of IPs. In the same plugin setting, add something like this:
 
 	123.456.
 
@@ -356,7 +292,7 @@ _[More options available in the Pro version &raquo;](https://plugin-planet.com/b
 
 **Uninstalling**
 
-This plugin cleans up after itself. All plugin settings and collected data will be removed from the WordPress database when the plugin is deleted via the WP Plugins screen. After uninstalling, don't forget to remove the blackhole rules from your `robots.txt` file. It's fine to leave them in place, it will not hurt anything, but they serve no purpose without the plugin installed.
+Blackhole for Bad Bots cleans up after itself. All plugin settings and the bad bot list will be removed from your database when the plugin is uninstalled via the Plugins screen. After uninstalling, don't forget to remove the blackhole rules from your `robots.txt` file. It's fine to leave them in place, it will not hurt anything, but they serve no purpose without the plugin installed.
 
 More specifically, Blackhole adds only two things to the database: options and bot list. When the plugin is uninstalled/deleted via the Plugins screen, both of those items are removed automatically via the following lines in `uninstall.php`:
 
@@ -375,7 +311,9 @@ If you like Blackhole for Bad Bots, please take a moment to [give a 5-star ratin
 
 == Upgrade Notice ==
 
-Visit the WordPress Plugins screen, locate the plugin, and click "Update" :)
+To upgrade Blackhole for Bad Bots, remove the old version and replace with the new version. Or just click "Update" from the Plugins screen and let WordPress do it for you automatically.
+
+Note: uninstalling the plugin from the WP Plugins screen results in the removal of all settings and data from the WP database. 
 
 
 
@@ -400,7 +338,7 @@ Blackhole uses its own "smart bot technology" that only blocks bots if they have
 
 **The trigger link is not appearing in the source code?**
 
-In order for the plugin to add the trigger link to your pages, your theme must include the template tag, `wp_footer()`. This is a recommended tag for all WordPress themes, so your theme should include it. If not, you can either add it yourself or contact the theme developer and ask for help. Here is [more information about wp_footer()](https://developer.wordpress.org/reference/functions/wp_footer/). Once the footer tag is included, the plugin will be able to add the trigger link to your pages.
+In order for the plugin to add the trigger link to your pages, your theme must include the template tag, `wp_footer()`. This is a recommended tag for all WordPress themes, so your theme should include it. If not, you can either add it yourself or contact the theme developer and ask for help. Here is [more information about wp_footer()](https://codex.wordpress.org/Function_Reference/wp_footer). Once the footer tag is included, the plugin will be able to add the trigger link to your pages.
 
 
 **Will this block good bots like Google and Bing?**
@@ -479,9 +417,9 @@ Answer: You can use partial names or full names, depending on how specific you w
 By default, WordPress will automatically serve a hidden, "virtual" robots.txt file to anything that requests it. Once you add your own "real" robots.txt file, WordPress will stop generating the virtual one. So when it comes to WordPress and robots.txt, real trumps virtual. Blackhole Pro requires that you add some rules to an actual robots.txt file, but it does not create/add any robots rules or the robots.txt file for you. Check out the plugin's Help tab for more infos.
 
 
-**Which WP cache plugins are compatible with Blackhole?**
+**Which WP caching plugins are compatible with Blackhole?**
 
-Maybe some, but just to be safe I'll say "none". So keep it simple and DO NOT use this plugin on sites with any sort of caching. [Learn more&nbsp;&raquo;](https://wordpress.org/support/topic/important-do-not-use-on-sites-with-caching/)
+Check out the section on "Caching Plugins" in the [plugin documentation](https://wordpress.org/plugins/blackhole-bad-bots/#installation)
 
 
 **Does Blackhole clean up after itself?**
@@ -519,16 +457,31 @@ To change the default behavior, and add Blackhole protection to the Login Page, 
 If you get locked out inadvertently, simply remove the code and the Login Page will be accessible once again.
 
 
-**How to prevent automatic robots.txt rules?**
-
-By default, Blackhole will automatically add the required rules to your site's robots.txt file. This happens *only* when using WordPress' auto-generated robots.txt file.
-
-So if you would rather add the rules yourself, and not have Blackhole make any changes to robots.txt, simply add a physical robots.txt file instead of using the one that otherwise would be generated by WordPress. When an actual/physical robots.txt file exists in your site's root directory, WordPress will *not* auto-generate one, and thus Blackhole will not add any rules or make any changes.
-
-
 **Got a question?**
 
 Send any questions or feedback via my [contact form](https://plugin-planet.com/support/#contact)
+
+
+
+== Support development of this plugin ==
+
+I develop and maintain this free plugin with love for the WordPress community. To show support, you can [make a donation](https://monzillamedia.com/donate.html) or purchase one of my books: 
+
+* [The Tao of WordPress](https://wp-tao.com/)
+* [Digging into WordPress](https://digwp.com/)
+* [.htaccess made easy](https://htaccessbook.com/)
+* [WordPress Themes In Depth](https://wp-tao.com/wordpress-themes-book/)
+* [Wizard's SQL Recipes for WordPress](https://books.perishablepress.com/downloads/wizards-collection-sql-recipes-wordpress/)
+
+And/or purchase one of my premium WordPress plugins:
+
+* [BBQ Pro](https://plugin-planet.com/bbq-pro/) - Super fast WordPress firewall
+* [Blackhole Pro](https://plugin-planet.com/blackhole-pro/) - Automatically block bad bots
+* [Banhammer Pro](https://plugin-planet.com/banhammer-pro/) - Monitor traffic and ban the bad guys
+* [GA Google Analytics Pro](https://plugin-planet.com/ga-google-analytics-pro/) - Connect WordPress to Google Analytics
+* [USP Pro](https://plugin-planet.com/usp-pro/) - Unlimited front-end forms
+
+Links, tweets and likes also appreciated. Thanks! :)
 
 
 
@@ -536,19 +489,279 @@ Send any questions or feedback via my [contact form](https://plugin-planet.com/s
 
 If you like Blackhole for Bad Bots, please take a moment to [give a 5-star rating](https://wordpress.org/support/plugin/blackhole-bad-bots/reviews/?rate=5#new-post). It helps to keep development and support going strong. Thank you!
 
-> 👾 [Get Blackhole Pro](https://plugin-planet.com/blackhole-pro/) to unlock powerful features like threshold, bot blacklist, custom triggers, and advanced Bad Bot Log.
+__Important!__ You need to update your robots.txt file. The [robots standards have changed](https://webmasters.googleblog.com/2019/07/rep-id.html), so you need to update your robots.txt file with the new Blackhole rules. Visit the plugin settings page to get the latest rules, and then add them to your robots.txt file. More information in the Installation docs and Help tab (located on the plugin settings page).
 
 
-**3.9 (2026/11/06)**
+**3.3.3 (2022/05/17)**
 
-* Checks plugin with Plugin Check
-* Improves security of core functions
-* Improves security of plugin settings
-* Improves security of internal redirects
-* Move admin notice to settings
-* Updates plugin settings page
-* Improves plugin documentation
-* Tests on WordPress 7.2
+* Changes dashboard icon to shield
+* Adds filter hook `blackhole_dash_icon`
+* Tests on WordPress 6.0
 
+**3.3.2 (2022/01/26)**
 
-Full changelog @ [https://plugin-planet.com/wp/changelog/blackhole-bad-bots.txt](https://plugin-planet.com/wp/changelog/blackhole-bad-bots.txt)
+* Changes `REMOTE_ADDR` now checked before other IP headers
+* Tests on WordPress 5.9
+
+**3.3.1 (2022/01/25)**
+
+* Fixes issue with `CF-CONNECTING-IP` (Thanks Daniel Ruf @ [WPScan](https://wpscan.com/))
+* Tests on WordPress 5.9
+
+**3.3 (2022/01/22)**
+
+* Improves loading of translations
+* Improves performance of plugin settings
+* Updates some links to external resources
+* Improves output of Blackhole trigger link
+* Changes minimum required WP version to 4.6
+* Updates default translation template
+* Tests on WordPress 5.9
+
+**3.2 (2021/07/19)**
+
+* Adds `chrome` agent to whitelist
+* Adds `google page speed` agent to whitelist
+* Increases priority for adding robots rules
+* Improves plugin readme/documentation
+* Tests on WordPress 5.8
+
+**3.1 (2021/02/11)**
+
+* Improves performance of IP functionality
+* Improves output of Blackhole trigger link
+* Updates default translation template
+* Tests on WordPress 5.7
+
+**3.0 (2020/11/15)**
+
+* Fixes bug with error log entries
+* Updates plugin script to account for changes in jQuery UI
+* Adds support for custom warning template in `/wp-content/`
+* Adds filter hook `blackhole_template_filename`
+* Adds filter hook `blackhole_custom_dir`
+* Updates default translation template
+* Updates and refines readme.txt
+* Tests on PHP 7.4 and 8.0
+* Tests on WordPress 5.6
+
+**2.9.1 (2020/08/19)**
+
+* Updates contextual Help tab information
+* Updates default translation template
+* Refines the plugin setting page
+* Refines readme/documentation
+* Tests on WordPress 5.5
+
+**2.9 (2020/08/09)**
+
+* Updates the Blackhole robots.txt rules (see above note)
+* Adds rules dynamically to WP robots.txt (Thanks @blackcapdesign)
+* Adds filter hooks `blackhole_robots_rules` and `blackhole_domain`
+* Adds Blackhole trigger to Login Page (Thanks @wp-henne)
+* Adds `wp rocket` to the default user-agent whitelist
+* Removes `wprocketbot` from default user-agent whitelist
+* Removes Securi and WP Rocket from default IP whitelist
+* Appends version number to CSS and JS on settings page
+* Bugfix: escapes special characters in whitelist setting
+* Bugfix: now loads JavaScript vars only on settings page
+* Updates contextual Help tab information
+* Updates default translation template
+* Refines the plugin setting page
+* Refines readme/documentation
+* Tests on WordPress 5.5
+
+**2.8 (2020/03/19)**
+
+* Improves markup/meta of blackhole warning page
+* Adds note about cache plugins on settings page
+* Fixes PHP warning with `gethostbyaddr()`
+* Updates contextual help tab information
+* Generates new default translation template
+* Tests on WordPress 5.4
+
+**2.7 (2019/11/09)**
+
+* Adds Host Name to email alerts and warning page
+* Adds filter `hook blackhole_enable_host_check`
+* Adds `!defined('ABSPATH')` to new core files
+* Adds "uptimerobot" to default whitelist
+* Updates styles for plugin settings page
+* Tests on WordPress 5.3
+
+**2.6 (2019/08/21)**
+
+* Optimizes plugin performance
+* Optimizes internal code structure
+* Removes all transients functionality
+* Adds code to remove transients on uninstall
+* Adds filter for error log output
+* Improves error log handling
+* Updates some links to https
+* Generates new default translation template
+* Tests on WordPress 5.3 (alpha)
+
+**2.5 (2019/05/01)**
+
+* Bumps [minimum PHP version](https://codex.wordpress.org/Template:Server_requirements) to 5.6.20
+* Updates default translation template
+* Tests on WordPress 5.2
+
+**2.4 (2019/04/10)**
+
+* Adds caching for get_vars data
+* Adds `a6-indexer` and `ahrefsbot` to default user-agent whitelist
+* Tests on WordPress 5.1 and 5.2 (alpha)
+
+**2.3 (2019/03/11)**
+
+* Adds domain name to email alerts
+* Improves function `action_links()`
+* Refines plugin settings screen UI
+* Updates URL for constant `BBB_HOME`
+* Generates new default translation template
+* Tests on WordPress 5.1 and 5.2 (alpha)
+
+**2.2 (2019/02/20)**
+
+* Tests on WordPress 5.1
+
+**2.1 (2018/11/16)**
+
+* Adds link to robots.txt from settings page
+* Adds homepage link to Plugins screen
+* Updates default translation template
+* Tests on WordPress 5.0
+
+**2.0 (2018/08/21)**
+
+* Adds intro blurb to email alerts
+* Adds `rel="noopener noreferrer"` to all [blank-target links](https://perishablepress.com/wordpress-blank-target-vulnerability/)
+* Updates GDPR blurb and donate link
+* Regenerates default translation template
+* Further tests on WP 4.9 and 5.0 (alpha)
+
+**1.9.2 (2018/05/11)**
+
+* Adds support for WP Fastest Cache
+* Improves support for caching plugins
+* Updates default set of whitelisted user agents
+* Updates default set of whitelisted IP addresses
+* Adds filter hook, `blackhole_verify_nonce`
+* Adds function to enable `display` in textarea settings
+* Changes example IP address to `173.203.204.123`
+* Fixes obscure `call_user_func` error
+* Generates new translation template
+* Tests on WordPress 5.0 (alpha)
+
+**1.8 (2017/10/19)**
+
+* Adds to default whitelisted user agents: `apis-google`, `facebot`, `facebookexternalhit`, `pinterest`, `twitter`, `wordpress`
+* Updates readme/documentation
+* Tests on WordPress 4.9
+
+**1.7.1 (2017/08/13)**
+
+* Replaces `wp_doing_cron()` with direct check for `DOING_CRON`
+* Tests on WordPress 4.9 (alpha)
+
+**1.7 (2017/07/29)**
+
+* Adds support for CIDR notation for whitelisted IPs
+* Adds function to ignore command-line requests
+* Adds logic to ignore WP-Cron requests
+* Updates contextual help (Help tab)
+* Tests on WordPress 4.9 (alpha)
+
+**1.6 (2017/04/09)**
+
+* Updates default IP keys
+* Adds some missing translation strings
+* Auto-adds server IP to whitelist settings
+* Adds French translation (thanks to Bouzin)
+* Adds filter for IP keys, `blackhole_ip_keys`
+* Adds meta noindex, nofollow to blackhole page
+* Replaces global `$wp_version` with `get_bloginfo('version')`
+* Enhances default character set for whois lookup
+* Regenerates default translation template
+* Tests on WordPress version 4.8
+
+**1.5 (2017/03/08)**
+
+* Fixes some incorrect translation strings
+* Adds some style to the Robots Rules setting
+* Adds complete contextual help (via the Help tab)
+* Adds info about the default bot to the Bad Bots screen
+* Replaces delete link with blackhole icon for default bot
+* Removes line breaks from plugin-activation warning messages
+* Replaces `admin_url()` with `admin_url('plugins.php')` for activation warning
+* Replaces `get_template_directory` with `get_stylesheet_directory`
+* Updates plugin links on the WP Plugins screen
+* Adds default option for `ip_whitelist` setting
+* Adds option to set the address for the "From" email header
+* Improves loading of PHP include files
+* Changes link text for clearing list of bad bots
+* Adds new action hook: `blackhole_settings_contextual_help`
+* Adds new action hook: `blackhole_badbots_contextual_help`
+* Refines the Settings and Bad Bots screens
+* Improves logic for script/style enqueue
+* Adds blurb about Pro version
+* Generates new translation template
+* Tests on WordPress version 4.8 (alpha)
+
+**1.4 (2016/11/14)**
+
+Important: if you are upgrading from a previous version and are using a Custom Warning Template, please move it to your theme directory. Otherwise it will be deleted when you upgrade the plugin. Check out the "Custom Warning Template" section under the [Installation documentation](https://wordpress.org/plugins/blackhole-bad-bots/installation/) for more information.
+
+* Fixes missing settings notices via settings_errors
+* Adds strong tags to admin notices
+* Changes directory for custom warning template
+* Removes the `/custom/` directory
+* Removes Save Changes button from Bad Bot screen
+* Updates some default settings page styles
+* Changes stable tag from trunk to latest version
+* Adds `&raquo;` to rate plugin link on Plugins screen
+* Improves escaping for localization tags
+* Updates URl for rate this plugin link
+* Tests on WordPress version 4.7 (beta)
+
+**1.3.1 (2016/08/11)**
+
+* Fixes bug with IP-address whitelisting
+* Fixes bug with user-agent whitelisting
+* Makes a small change to settings label
+* Generates new translation template
+
+**1.3 (2016/08/08)**
+
+* Updates [WP Admin Notices](https://digwp.com/2016/05/wordpress-admin-notices/)
+* Replaces `_e()` with `esc_html_e()`
+* Replaces `__()` with `esc_html__()`
+* Removes unnecessary `settings_errors()`
+* Renames text domain from "bbb" to "blackhole-bad-bots"
+* Renames `/lang/` directory to `/languages/`
+* Updates `load_i18n()`
+* Refines `blackhole_callback_robots()`
+* Fixes bug in `blackhole_whois()`
+* Improves performance by eliminating redundant whois lookup
+* Adds new hook to filter IP address validation: `blackhole_ip_filter`
+* Improves IP address handling (adds three new IP-related functions)
+* Improves readability of whois email notifications
+* Adds "Whitelisted IPs" setting
+* Adds a rate this plugin link
+* Tests on WordPress 4.6
+
+**1.2 (2016/03/28)**
+
+* Updates URL for BBB_HOME
+* Tweaks display of "Blocked Bots" in plugin settings
+* Tests on WordPress 4.5 beta
+
+**1.1 (2016/02/22)**
+
+* Adds "baidu" to the search engine whitelist
+* Adds credit to documentation for header image
+
+**1.0 (2016/02/22)**
+
+* Initial release

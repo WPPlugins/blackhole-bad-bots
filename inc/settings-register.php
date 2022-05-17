@@ -8,61 +8,20 @@ function blackhole_register_settings() {
 	register_setting('bbb_options', 'bbb_options', 'blackhole_validate_options');
 	
 	// add_settings_section( $id, $title, $callback, $page ); 
-	add_settings_section('settings', esc_html__('Set the Controls..', 'blackhole-bad-bots'), 'blackhole_settings_section_settings', 'bbb_options');
+	add_settings_section('settings', esc_html__('Set the Controls..', 'blackhole-bad-bots'), 'blackhole_settings_section_options', 'bbb_options');
 	
 	// add_settings_field( $id, $title, $callback, $page, $section, $args );
-	add_settings_field('robots_rules',  esc_html__('Robots Rules',    'blackhole-bad-bots'), 'blackhole_callback_robots', 'bbb_options', 'settings', array('id' => 'robots_rules',  'label' => esc_html__('Add these rules to your site&rsquo;s robots.txt file', 'blackhole-bad-bots')));
-	add_settings_field('disable_login', esc_html__('Logged-in Users', 'blackhole-bad-bots'), 'blackhole_callback_gopro',  'bbb_options', 'settings', array('id' => 'disable_login', 'label' => esc_html__('Disable Blackhole for logged-in users', 'blackhole-bad-bots')));
-	add_settings_field('hits_required', esc_html__('Threshold',       'blackhole-bad-bots'), 'blackhole_callback_gopro',  'bbb_options', 'settings', array('id' => 'hits_required', 'label' => esc_html__('Number of hits before blocking', 'blackhole-bad-bots')));
-	
-	// Email Alerts
-	
-	add_settings_section('alerts', esc_html__('Email Alerts', 'blackhole-bad-bots'), 'blackhole_settings_section_alerts', 'bbb_options');
-	
-	add_settings_field('email_alerts',  esc_html__('Email Alerts',   'blackhole-bad-bots'), 'blackhole_callback_checkbox', 'bbb_options', 'alerts', array('id' => 'email_alerts',  'label' => esc_html__('Enable email alerts', 'blackhole-bad-bots')));
-	add_settings_field('email_address', esc_html__('Email Address',  'blackhole-bad-bots'), 'blackhole_callback_text',     'bbb_options', 'alerts', array('id' => 'email_address', 'label' => esc_html__('Email address for alerts', 'blackhole-bad-bots')));
-	add_settings_field('email_from',    esc_html__('Email From',     'blackhole-bad-bots'), 'blackhole_callback_text',     'bbb_options', 'alerts', array('id' => 'email_from',    'label' => esc_html__('Email address for &ldquo;From&rdquo; header', 'blackhole-bad-bots')));
-	add_settings_field('alert_type',    esc_html__('Alert Type',     'blackhole-bad-bots'), 'blackhole_callback_gopro',    'bbb_options', 'alerts', array('id' => 'alert_type',    'label' => esc_html__('Type of email alert', 'blackhole-bad-bots')));
-	add_settings_field('alert_message', esc_html__('Custom Message', 'blackhole-bad-bots'), 'blackhole_callback_gopro',    'bbb_options', 'alerts', array('id' => 'alert_message', 'label' => esc_html__('Custom alert message', 'blackhole-bad-bots')));
-		
-	// Front-end Display
-	
-	add_settings_section('frontend', esc_html__('Front-end Display', 'blackhole-bad-bots'), 'blackhole_settings_section_frontend', 'bbb_options');
-	
-	add_settings_field('warning_message',  esc_html__('Warning Message', 'blackhole-bad-bots'), 'blackhole_callback_gopro',    'bbb_options', 'frontend', array('id' => 'warning_message',  'label' => esc_html__('Warning message for bad bots', 'blackhole-bad-bots')));
-	add_settings_field('message_display',  esc_html__('Blocked Message', 'blackhole-bad-bots'), 'blackhole_callback_radio',    'bbb_options', 'frontend', array('id' => 'message_display',  'label' => esc_html__('Message displayed to blocked bots', 'blackhole-bad-bots')));
-	add_settings_field('message_custom',   esc_html__('Custom Message',  'blackhole-bad-bots'), 'blackhole_callback_textarea', 'bbb_options', 'frontend', array('id' => 'message_custom',   'label' => esc_html__('Custom blocked message', 'blackhole-bad-bots') .' <span class="bbb-light-text">'. esc_html__('(when Custom is selected in previous setting)', 'blackhole-bad-bots') .'</span>'));
-	add_settings_field('blocked_redirect', esc_html__('Custom Redirect', 'blackhole-bad-bots'), 'blackhole_callback_gopro',    'bbb_options', 'frontend', array('id' => 'blocked_redirect', 'label' => esc_html__('Enter a custom URL for blocked bots', 'blackhole-bad-bots')));
-	
-	// Blackhole Trigger
-	
-	add_settings_section('trigger', esc_html__('Blackhole Trigger', 'blackhole-bad-bots'), 'blackhole_settings_section_trigger', 'bbb_options');
-	
-	$screenshot_trigger = '<a target="_blank" rel="noopener noreferrer" href="'. BBB_URL .'img/blackhole-pro-trigger.png" title="'. esc_attr__('View screenshot', 'blackhole-bad-bots') .'">'. esc_html__('trigger settings', 'blackhole-bad-bots') .'</a>';
-	
-	add_settings_field('trigger_settings', esc_html__('Trigger Settings', 'blackhole-bad-bots'), 'blackhole_callback_gopro', 'bbb_options', 'trigger', array('id' => 'trigger_settings', 'label' => esc_html__('Check out', 'blackhole-bad-bots') .' '. $screenshot_trigger .' '. esc_html__('available in pro version', 'blackhole-bad-bots')));
-	
-	// Bad Bots Log
-	
-	add_settings_section('botlog', esc_html__('Bad Bots Log', 'blackhole-bad-bots'), 'blackhole_settings_section_botlog', 'bbb_options');
-	
-	$screenshot_botlog = '<a target="_blank" rel="noopener noreferrer" href="'. BBB_URL .'img/blackhole-pro-bad-bot-log.jpg" title="'. esc_attr__('View screenshot', 'blackhole-bad-bots') .'">'. esc_html__('Bad Bot Log', 'blackhole-bad-bots') .'</a>';
-	
-	add_settings_field('botlog_settings', esc_html__('Bot Log Settings', 'blackhole-bad-bots'), 'blackhole_callback_gopro', 'bbb_options', 'botlog', array('id' => 'botlog_settings', 'label' => esc_html__('Check out', 'blackhole-bad-bots') .' '. $screenshot_botlog .' '. esc_html__('available in pro version', 'blackhole-bad-bots')));
-	
-	// Advanced Settings
-	
-	add_settings_section('advanced', esc_html__('Advanced Settings', 'blackhole-bad-bots'), 'blackhole_settings_section_advanced', 'bbb_options');
-	
-	add_settings_field('bot_blacklist',      esc_html__('Blacklist Bots',     'blackhole-bad-bots'), 'blackhole_callback_gopro',    'bbb_options', 'advanced', array('id' => 'bot_blacklist',      'label' => esc_html__('User agents that always should be blocked', 'blackhole-bad-bots')));
-	add_settings_field('bot_whitelist',      esc_html__('Whitelist Bots',     'blackhole-bad-bots'), 'blackhole_callback_textarea', 'bbb_options', 'advanced', array('id' => 'bot_whitelist',      'label' => esc_html__('User agents that never should be blocked', 'blackhole-bad-bots')  .' <span class="bbb-light-text">'. esc_html__('(separate with commas)', 'blackhole-bad-bots') .'</span>'));
-	add_settings_field('ip_whitelist',       esc_html__('Whitelist IPs',      'blackhole-bad-bots'), 'blackhole_callback_textarea', 'bbb_options', 'advanced', array('id' => 'ip_whitelist',       'label' => esc_html__('IP addresses that never should be blocked', 'blackhole-bad-bots') .' <span class="bbb-light-text">'. esc_html__('(one IP address per line)', 'blackhole-bad-bots') .'</span>'));
-	add_settings_field('whitelist_redirect', esc_html__('Whitelist Redirect', 'blackhole-bad-bots'), 'blackhole_callback_gopro',    'bbb_options', 'advanced', array('id' => 'whitelist_redirect', 'label' => esc_html__('Enter a custom URL for whitelisted bots', 'blackhole-bad-bots')));
-	add_settings_field('status_code',        esc_html__('Status Code',        'blackhole-bad-bots'), 'blackhole_callback_gopro',    'bbb_options', 'advanced', array('id' => 'status_code',        'label' => esc_html__('Status code for all blocked bots', 'blackhole-bad-bots')));
-	add_settings_field('reset_options',      esc_html__('Reset Options',      'blackhole-bad-bots'), 'blackhole_callback_reset',    'bbb_options', 'advanced', array('id' => 'reset_options',      'label' => esc_html__('Restore default plugin options', 'blackhole-bad-bots')));
-	add_settings_field('rate_plugin',        esc_html__('Rate Plugin',        'blackhole-bad-bots'), 'blackhole_callback_rate',     'bbb_options', 'advanced', array('id' => 'rate_plugin',        'label' => esc_html__('Show support with a 5-star rating &raquo;', 'blackhole-bad-bots')));
-	add_settings_field('show_support',       esc_html__('Show Support',       'blackhole-bad-bots'), 'blackhole_callback_support',  'bbb_options', 'advanced', array('id' => 'show_support',       'label' => esc_html__('Show support with a small donation &raquo;', 'blackhole-bad-bots')));
-	add_settings_field('pro_version',        esc_html__('Upgrade to Pro',     'blackhole-bad-bots'), 'blackhole_callback_pro',      'bbb_options', 'advanced', array('id' => 'pro_version',        'label' => esc_html__('Get Blackhole Pro &raquo;', 'blackhole-bad-bots')));
+	add_settings_field('robots_rules',    esc_html__('Robots Rules',     'blackhole-bad-bots'), 'blackhole_callback_robots',   'bbb_options', 'settings', array('id' => 'robots_rules',    'label' => esc_html__('Add these rules to your site&rsquo;s robots.txt file', 'blackhole-bad-bots')));
+	add_settings_field('email_alerts',    esc_html__('Email Alerts',     'blackhole-bad-bots'), 'blackhole_callback_checkbox', 'bbb_options', 'settings', array('id' => 'email_alerts',    'label' => esc_html__('Enable email alerts', 'blackhole-bad-bots')));
+	add_settings_field('email_address',   esc_html__('Email Address',    'blackhole-bad-bots'), 'blackhole_callback_text',     'bbb_options', 'settings', array('id' => 'email_address',   'label' => esc_html__('Email address for alerts', 'blackhole-bad-bots')));
+	add_settings_field('email_from',      esc_html__('From Address',     'blackhole-bad-bots'), 'blackhole_callback_text',     'bbb_options', 'settings', array('id' => 'email_from',      'label' => esc_html__('Email address for &ldquo;From&rdquo; header', 'blackhole-bad-bots')));
+	add_settings_field('message_display', esc_html__('Message Display',  'blackhole-bad-bots'), 'blackhole_callback_radio',    'bbb_options', 'settings', array('id' => 'message_display', 'label' => esc_html__('Message displayed to blocked bots', 'blackhole-bad-bots')));
+	add_settings_field('message_custom',  esc_html__('Message Custom',   'blackhole-bad-bots'), 'blackhole_callback_textarea', 'bbb_options', 'settings', array('id' => 'message_custom',  'label' => esc_html__('Custom message', 'blackhole-bad-bots') .' <span class="bbb-light-text">'. esc_html__('(when Custom is selected in previous setting)', 'blackhole-bad-bots') .'</span>'));
+	add_settings_field('bot_whitelist',   esc_html__('Whitelisted Bots', 'blackhole-bad-bots'), 'blackhole_callback_textarea', 'bbb_options', 'settings', array('id' => 'bot_whitelist',   'label' => esc_html__('User agents that never should be blocked', 'blackhole-bad-bots')  .' <span class="bbb-light-text">'. esc_html__('(separate with commas)', 'blackhole-bad-bots') .'</span>'));
+	add_settings_field('ip_whitelist',    esc_html__('Whitelisted IPs',  'blackhole-bad-bots'), 'blackhole_callback_textarea', 'bbb_options', 'settings', array('id' => 'ip_whitelist',    'label' => esc_html__('IP addresses that never should be blocked', 'blackhole-bad-bots') .' <span class="bbb-light-text">'. esc_html__('(separate with commas)', 'blackhole-bad-bots') .'</span>'));
+	add_settings_field('reset_options',   esc_html__('Reset Options',    'blackhole-bad-bots'), 'blackhole_callback_reset',    'bbb_options', 'settings', array('id' => 'reset_options',   'label' => esc_html__('Restore default plugin options', 'blackhole-bad-bots')));
+	add_settings_field('rate_plugin',     esc_html__('Support Plugin',   'blackhole-bad-bots'), 'blackhole_callback_rate',     'bbb_options', 'settings', array('id' => 'rate_plugin',     'label' => esc_html__('Show support with a 5-star rating &raquo;', 'blackhole-bad-bots')));
+	add_settings_field('pro_version',     esc_html__('Upgrade to Pro',   'blackhole-bad-bots'), 'blackhole_callback_pro',      'bbb_options', 'settings', array('id' => 'pro_version',     'label' => esc_html__('Get Blackhole Pro &raquo;', 'blackhole-bad-bots')));
 	
 }
 
@@ -91,47 +50,15 @@ function blackhole_validate_options($input) {
 	
 }
 
-function blackhole_settings_section_settings() {
+function blackhole_settings_section_options() {
 	
 	echo '<p>'. esc_html__('Thanks for using the free Blackhole plugin. May your site be free of bad bots. Visit the', 'blackhole-bad-bots');
 	
 	echo ' <strong>'. esc_html__('Help tab', 'blackhole-bad-bots') .'</strong> '. esc_html__('for complete documentation and tips.', 'blackhole-bad-bots') .'</p>';
 	
-	echo '<p><strong>'. esc_html__('Important:', 'blackhole-bad-bots') .'</strong> '. esc_html__('Blackhole is not compatible with caching,', 'blackhole-bad-bots');
+	echo '<p><strong>'. esc_html__('Important', 'blackhole-bad-bots') .'</strong> '. esc_html__('note about', 'blackhole-bad-bots');
 	
-	echo ' <a target="_blank" rel="noopener noreferrer" href="https://wordpress.org/support/topic/important-do-not-use-on-sites-with-caching/" title="'. esc_html__('Read announcement at WordPress.org', 'blackhole-bad-bots') .'">';
-	
-	echo esc_html__('learn more', 'blackhole-bad-bots') .'&nbsp;&raquo;</a></p>';
-	
-}
-
-function blackhole_settings_section_alerts() {
-	
-	echo '<p>'. esc_html__('Stay aware with Blackhole Email Alerts.', 'blackhole-bad-bots') .'</p>';
-	
-}
-
-function blackhole_settings_section_frontend() {
-	
-	echo '<p>'. esc_html__('Customize the appearance of the Blackhole on the frontend.', 'blackhole-bad-bots') .'</p>';
-	
-}
-
-function blackhole_settings_section_advanced() {
-	
-	echo '<p>'. esc_html__('Advanced settings. Read the Help tab for more information.', 'blackhole-bad-bots') .'</p>';
-	
-}
-
-function blackhole_settings_section_trigger() {
-	
-	echo '<p>'. esc_html__('Customize the trigger link with these settings.', 'blackhole-bad-bots') .'</p>';
-	
-}
-
-function blackhole_settings_section_botlog() {
-	
-	echo '<p>'. esc_html__('These settings control the Bad Bots Log.', 'blackhole-bad-bots') .'</p>';
+	echo ' <a target="_blank" rel="noopener noreferrer" href="https://plugin-planet.com/blackhole-pro-cache-plugins/">'. esc_html__('cache plugins', 'blackhole-bad-bots') .'&nbsp;&raquo;</a></p>';
 	
 }
 
@@ -163,8 +90,8 @@ function blackhole_callback_text($args) {
 	$label = isset($args['label']) ? $args['label'] : '';
 	$value = isset($bbb_options[$id]) ? sanitize_text_field($bbb_options[$id]) : '';
 	
-	echo '<input name="bbb_options['. esc_attr($id) .']" type="text" size="40" value="'. esc_attr($value) .'" />';
-	echo '<label class="bbb-label" for="bbb_options['. esc_attr($id) .']">'. $label .'</label>';
+	echo '<input name="bbb_options['. $id .']" type="text" size="40" value="'. $value .'" />';
+	echo '<label class="bbb-label" for="bbb_options['. $id .']">'. $label .'</label>';
 	
 }
 
@@ -177,25 +104,9 @@ function blackhole_callback_textarea($args) {
 	$id = isset($args['id']) ? $args['id'] : '';
 	$label = isset($args['label']) ? $args['label'] : '';
 	$value = isset($bbb_options[$id]) ? wp_kses(stripslashes_deep($bbb_options[$id]), $allowed_tags) : '';
-	$class = ($id === 'message_custom') ? 'class="code"' : '';
 	
-	$message = '<label class="bbb-label textarea-message"><span class="message-dot"></span>'. esc_html__('Read important message about this setting in the Help tab above', 'blackhole-bad-bots') .' <span class="bbb-light-text">('. esc_html__('under &ldquo;Whitelist Settings&rdquo;', 'blackhole-bad-bots') .')</span></label>';
-	
-	if ($id === 'bot_whitelist') {
-		
-		echo $message;
-		
-	} elseif ($id === 'ip_whitelist') {
-		
-		$value = explode(",", $value);
-		$value = array_filter(array_map('trim', $value));
-		$value = array_unique($value);
-		$value = implode("\n", $value);
-		
-	}
-	
-	echo '<textarea '. $class .' name="bbb_options['. esc_attr($id) .']" rows="3" cols="50">'. esc_attr($value) .'</textarea>';
-	echo '<label class="bbb-label" for="bbb_options['. esc_attr($id) .']">'. $label .'</label>';
+	echo '<textarea name="bbb_options['. $id .']" rows="3" cols="50">'. $value .'</textarea>';
+	echo '<label class="bbb-label" for="bbb_options['. $id .']">'. $label .'</label>';
 	
 }
 
@@ -207,8 +118,8 @@ function blackhole_callback_checkbox($args) {
 	$label = isset($args['label']) ? $args['label'] : '';
 	$checked = isset($bbb_options[$id]) ? checked($bbb_options[$id], 1, false) : '';
 	
-	echo '<input name="bbb_options['. esc_attr($id) .']" type="checkbox" value="1" '. $checked .' /> ';
-	echo '<label class="bbb-label inline-block" for="bbb_options['. esc_attr($id) .']">'. $label .'</label>';
+	echo '<input name="bbb_options['. $id .']" type="checkbox" value="1" '. $checked .' /> ';
+	echo '<label class="bbb-label inline-block" for="bbb_options['. $id .']">'. $label .'</label>';
 	
 }
 
@@ -223,7 +134,7 @@ function blackhole_callback_radio($args) {
 	$label = isset($args['label']) ? $args['label'] : '';
 	$value = isset($bbb_options[$id]) ? sanitize_text_field($bbb_options[$id]) : '';
 	
-	echo '<label class="bbb-label inline-block" for="bbb_options['. esc_attr($id) .']">'. $label .'</label>';
+	echo '<label class="bbb-label inline-block" for="bbb_options['. $id .']">'. $label .'</label>';
 	echo '<ul>';
 	
 	foreach ($options_array as $option) {
@@ -231,7 +142,7 @@ function blackhole_callback_radio($args) {
 		$checked = '';
 		if ($value == $option['value']) $checked = ' checked="checked"';
 		
-		echo '<li><input type="radio" name="bbb_options['. esc_attr($id) .']" value="'. esc_attr($option['value']) .'"'. $checked .' /> '. $option['label'] .'</li>';
+		echo '<li><input type="radio" name="bbb_options['. $id .']" value="'. $option['value'] .'"'. $checked .' /> '. $option['label'] .'</li>';
 		
 	}
 	echo '</ul>';
@@ -249,133 +160,24 @@ function blackhole_callback_select($args) {
 	$label = isset($args['label']) ? $args['label'] : '';
 	$value = isset($bbb_options[$id]) ? sanitize_text_field($bbb_options[$id]) : '';
 	
-	echo '<select name="bbb_options['. esc_attr($id) .']">';
+	echo '<select name="bbb_options['. $id .']">';
 	
 	foreach ($options_array as $option) {
-		echo '<option '. selected($option['value'], $value, false) .' value="'. esc_attr($option['value']) .'">'. $option['label'] .'</option>';
+		echo '<option '. selected($option['value'], $value, false) .' value="'. $option['value'] .'">'. $option['label'] .'</option>';
 	}
-	echo '</select><label class="bbb-label inline-block" for="bbb_options['. esc_attr($id) .']">'. $label .'</label>';
+	echo '</select><label class="bbb-label inline-block" for="bbb_options['. $id .']">'. $label .'</label>';
 	
 }
 
 function blackhole_callback_reset($args) {
 	
 	$nonce = wp_create_nonce('blackhole_reset_options');
-	$href  = add_query_arg(array('reset-options-verify' => $nonce), admin_url('options-general.php?page=blackhole_settings'));
-	$label = isset($args['label']) ? $args['label'] : __('Restore default plugin options', 'blackhole-bad-bots');
+	$href  = esc_url(add_query_arg(array('reset-options-verify' => $nonce), admin_url('options-general.php?page=blackhole_settings')));
+	$label = isset($args['label']) ? $args['label'] : esc_html__('Restore default plugin options', 'blackhole-bad-bots');
 	
-	echo '<a class="bbb-reset-options" href="'. esc_url($href) .'">'. esc_html($label) .'</a>';
-	
-}
-
-//
-
-function blackhole_callback_gopro_checkbox($id, $label, $title) {
-	
-	echo '<input title="'. esc_attr($title) .'" name="bbb_options['. esc_attr($id) .']" type="checkbox" disabled /> ';
-	echo '<label title="'. esc_attr($title) .'" class="bbb-label inline-block" for="bbb_options['. esc_attr($id) .']">'. $label .'</label> ';
+	echo '<a class="bbb-reset-options" href="'. $href .'">'. $label .'</a>';
 	
 }
-
-function blackhole_callback_gopro_number($id, $label, $title, $number) {
-	
-	echo '<input title="'. esc_attr($title) .'" class="small-text" name="bbb_options['. esc_attr($id) .']" type="number" value="'. esc_attr($number) .'" disabled /> ';
-	echo '<label title="'. esc_attr($title) .'" class="bbb-label inline-block" for="bbb_options['. esc_attr($id) .']">'. $label .'</label> ';
-	
-}
-
-function blackhole_callback_gopro_select($id, $label, $title, $option) {
-	
-	echo '<select title="'. esc_attr($title) .'" name="bbb_options['. esc_attr($id) .']" disabled>';
-	echo '<option selected>'. esc_html($option) .'</option></select> ';
-	echo '<label title="'. esc_attr($title) .'" class="bbb-label inline-block" for="bbb_options['. esc_attr($id) .']">'. $label .'</label> ';
-	
-}
-
-function blackhole_callback_gopro_text($id, $label, $title) {
-	
-	echo '<input title="'. esc_attr($title) .'" class="slim-width" name="bbb_options['. esc_attr($id) .']" type="text" size="10" disabled /> ';
-	echo '<label title="'. esc_attr($title) .'" class="bbb-label inline-block" for="bbb_options['. esc_attr($id) .']">'. $label .'</label> ';
-	
-}
-
-function blackhole_callback_gopro_label($id, $label, $title) {
-	
-	echo '<label title="'. esc_attr($title) .'" class="bbb-label inline-block" for="bbb_options['. esc_attr($id) .']">'. $label .'</label> ';
-	
-}
-
-function blackhole_callback_gopro($args) {
-	
-	$id    = isset($args['id']) ? $args['id'] : '';
-	
-	$label = isset($args['label']) ? $args['label'] : '';
-	
-	$title = esc_attr__('Go Pro to unlock this feature', 'blackhole-bad-bots');
-	
-	if ($id === 'disable_login') {
-		
-		blackhole_callback_gopro_checkbox($id, $label, $title);
-		
-	} elseif ($id === 'hits_required') {
-		
-		blackhole_callback_gopro_number($id, $label, $title, '1');
-		
-	} elseif ($id === 'alert_type') {
-		
-		blackhole_callback_gopro_select($id, $label, $title, esc_attr__('Daily Report', 'blackhole-bad-bots'));
-		
-	} elseif ($id === 'alert_message') {
-		
-		blackhole_callback_gopro_text($id, $label, $title);
-		
-	} elseif ($id === 'warning_message') {
-		
-		blackhole_callback_gopro_select($id, $label, $title, esc_attr__('Default Message', 'blackhole-bad-bots'));
-		
-	} elseif ($id === 'blocked_redirect') {
-		
-		blackhole_callback_gopro_text($id, $label, $title);
-		
-	} elseif ($id === 'trigger_settings') {
-		
-		blackhole_callback_gopro_label($id, $label, $title);
-		
-	} elseif ($id === 'botlog_settings') {
-		
-		blackhole_callback_gopro_label($id, $label, $title);
-		
-	} elseif ($id === 'bot_blacklist') {
-		
-		blackhole_callback_gopro_text($id, $label, $title);
-		
-	} elseif ($id === 'whitelist_redirect') {
-		
-		blackhole_callback_gopro_text($id, $label, $title);
-		
-	} elseif ($id === 'status_code') {
-		
-		blackhole_callback_gopro_select($id, $label, $title, esc_attr__('403 Forbidden', 'blackhole-bad-bots'));
-		
-	}
-	
-	echo blackhole_go_pro();
-	
-}
-
-function blackhole_go_pro() {
-	
-	$output  = '<span class="gopro">';
-	$output .= '<span class="gopro-arrow">'. esc_html__('&#9654;', 'blackhole-bad-bots') .'</span> ';
-	$output .= '<a target="_blank" rel="noopener noreferrer" href="https://plugin-planet.com/blackhole-pro/" title="'. esc_attr__('Check out Blackhole Pro at Plugin Planet', 'blackhole-bad-bots') .'">';
-	$output .= esc_html__('Go Pro', 'blackhole-bad-bots') .'</a> '. esc_html__('to unlock this feature', 'blackhole-bad-bots');
-	$output .= '</span>';
-	
-	return $output;
-	
-}
-
-//
 
 function blackhole_callback_robots() {
 	
@@ -413,66 +215,19 @@ function blackhole_callback_rate($args) {
 	
 	$label = isset($args['label']) ? $args['label'] : esc_html__('Show support with a 5-star rating &raquo;', 'blackhole-bad-bots');
 	$href  = 'https://wordpress.org/support/plugin/'. BBB_SLUG .'/reviews/?rate=5#new-post';
-	$title = __('Help keep Blackhole going strong! A huge THANK YOU for your support!', 'blackhole-bad-bots');
+	$title = esc_attr__('Help keep Blackhole going strong! A huge THANK YOU for your support!', 'blackhole-bad-bots');
 	
-	echo '<a target="_blank" rel="noopener noreferrer" class="bbb-rate-plugin" href="'. esc_url($href) .'" title="'. esc_attr($title) .'">'. $label .'</a>';
-	
-}
-
-function blackhole_callback_support($args) {
-	
-	$href  = 'https://monzillamedia.com/donate.html';
-	$title = __('Donate via PayPal, credit card, or cryptocurrency', 'blackhole-bad-bots');
-	$text  = isset($args['label']) ? $args['label'] : __('Show support with a small donation&nbsp;&raquo;', 'blackhole-bad-bots');
-	
-	echo '<a target="_blank" rel="noopener noreferrer" class="bbb-show-support" href="'. esc_url($href) .'" title="'. esc_attr($title) .'">'. esc_html($text) .'</a>';
+	echo '<a target="_blank" rel="noopener noreferrer" class="bbb-rate-plugin" href="'. $href .'" title="'. $title .'">'. $label .'</a>';
 	
 }
 
 function blackhole_callback_pro($args) {
 	
-	$href = 'https://plugin-planet.com/blackhole-pro/';
-	$text = __('👾 Unlock all features!', 'blackhole-bad-bots');
-	$link = __('Upgrade to Pro &raquo;', 'blackhole-bad-bots');
+	$label = isset($args['label']) ? $args['label'] : esc_html__('Get Blackhole Pro &raquo;', 'blackhole-bad-bots');
+	$href  = 'https://plugin-planet.com/blackhole-pro/';
+	$alt   = esc_attr__('Blackhole Pro', 'blackhole-bad-bots');
 	
-	blackhole_callback_pro_banner();
-	
-	echo '<p class="bbb-pro bbb-pro-2">'. esc_html($text) .' <a target="_blank" rel="noopener noreferrer" href="'. esc_url($href) .'">'. esc_html($link) .'</a></p>';
-	
-}
-
-function blackhole_callback_pro_banner() {
-	
-	$src  = BBB_URL .'/img/blackhole-pro.jpg';
-	$href = 'https://plugin-planet.com/blackhole-pro/';
-	$alt  = __('Blackhole Pro', 'blackhole-bad-bots');
-	
-	echo '<p class="bbb-pro bbb-pro-1"><a target="_blank" rel="noopener noreferrer" href="'. esc_url($href) .'"><img src="'. esc_url($src) .'" width="400" height="104" alt=""></a></p>';
-	
-}
-
-function blackhole_callback_pro_extra() {
-	
-	$href_1 = esc_url(BBB_URL .'img/blackhole-pro-settings.jpg');
-	$href_2 = esc_url(BBB_URL .'img/blackhole-pro-bad-bot-log.jpg');
-	$href_3 = esc_url(BBB_URL .'img/blackhole-pro-add-bot.jpg');
-	
-	$src_1 = esc_url(BBB_URL .'img/blackhole-pro-settings-400.jpg');
-	$src_2 = esc_url(BBB_URL .'img/blackhole-pro-bad-bot-log-400.jpg');
-	$src_3 = esc_url(BBB_URL .'img/blackhole-pro-add-bot-400.jpg');
-	
-	$alt_1 = esc_attr__('Screenshot showing Pro settings',    'blackhole-bad-bots');
-	$alt_2 = esc_attr__('Screenshot showing Bad Bot Log',     'blackhole-bad-bots');
-	$alt_3 = esc_attr__('Screenshot showing Add Bot feature', 'blackhole-bad-bots');
-	
-	$title = esc_attr__('Click to view full size screenshot (opens new tab)', 'blackhole-bad-bots');
-	
-	$output  = '<p class="bbb-pro bbb-pro-3">';
-	$output .= '<a target="_blank" rel="noopener noreferrer" href="'. $href_1 .'" title="'. $title .'"><img src="'. $src_1 .'" width="110" height="110" alt="'. $alt_1 .'" title="'. $alt_1 .'"></a>';
-	$output .= '<a target="_blank" rel="noopener noreferrer" href="'. $href_2 .'" title="'. $title .'"><img src="'. $src_2 .'" width="110" height="110" alt="'. $alt_2 .'" title="'. $alt_2 .'"></a>';
-	$output .= '<a target="_blank" rel="noopener noreferrer" href="'. $href_3 .'" title="'. $title .'"><img src="'. $src_3 .'" width="110" height="110" alt="'. $alt_3 .'" title="'. $alt_3 .'"></a>';
-	$output .= '</p>';
-	
-	echo $output;
+	echo '<div class="blackhole-pro"><a target="_blank" rel="noopener noreferrer" href="'. $href .'" title="'. $label .'">';
+	echo '<img src="'. BBB_URL .'/img/blackhole-pro.jpg" width="400" height="104" alt="'. $alt .'" /></a></div>';
 	
 }
