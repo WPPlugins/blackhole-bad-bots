@@ -32,7 +32,19 @@ function blackhole_get_vars() {
 
 function blackhole_get_date() {
 	
-	return current_datetime()->format('Y/m/d \@ h:i:s a');
+	$format = 'Y/m/d \@ h:i:s a';
+	
+	if (function_exists('current_datetime')) {
+		
+		$date = current_datetime()->format($format);
+		
+	} else {
+		
+		$date = date($format, current_time('timestamp'));
+		
+	}
+	
+	return $date;
 	
 }
 
