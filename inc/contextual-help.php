@@ -23,9 +23,11 @@ function blackhole_get_help_sidebar() {
 		'<p><strong>'. esc_html__('Follow &amp; Share', 'blackhole-bad-bots') .'</strong></p>'.
 		
 		'<ul>
-			<li><a target="_blank" rel="noopener noreferrer" href="https://twitter.com/perishable">Follow on Twitter &raquo;</a></li>
-			<li><a target="_blank" rel="noopener noreferrer" href="https://twitter.com/intent/tweet?text='. rawurlencode('Blackhole for Bad Bots: Trap bad bots in a virtual black hole.') .'&url=https://wordpress.org/plugins/blackhole-bad-bots/&hashtags=WordPress,security,plugin">Share on Twitter &raquo;</a></li>
-			<li><a target="_blank" rel="noopener noreferrer" href="https://www.facebook.com/sharer/sharer.php?quote='. rawurlencode('Blackhole for Bad Bots: Trap bad bots in a virtual black hole. #WordPress #security #plugin') .'&u='. rawurlencode('https://wordpress.org/plugins/blackhole-bad-bots/') .'">Share on Facebook &raquo;</a></li>
+			<li><a target="_blank" rel="noopener noreferrer" href="https://x.com/perishable">'. esc_html__('Follow on X (Twitter) &raquo;', 'blackhole-bad-bots') .'</a></li>
+			<li><a target="_blank" rel="noopener noreferrer" href="https://x.com/intent/post?text='. rawurlencode('Blackhole for Bad Bots: Trap bad bots in a virtual black hole. Free #WordPress #security #plugin by Jeff Starr @perishable') .'&url='. rawurlencode('https://wordpress.org/plugins/blackhole-bad-bots/') .'">Share on X (Twitter) &raquo;</a></li>
+			<li><a target="_blank" rel="noopener noreferrer" href="https://www.facebook.com/sharer/sharer.php?quote='. rawurlencode('Blackhole for Bad Bots: Trap bad bots in a virtual black hole. Free #WordPress #security #plugin by Jeff Starr') .'&u='. rawurlencode('https://wordpress.org/plugins/blackhole-bad-bots/') .'">Share on Facebook &raquo;</a></li>
+			<li><a target="_blank" rel="noopener noreferrer" href="https://mastodonshare.com/?text='. rawurlencode('Blackhole for Bad Bots: Trap bad bots in a virtual black hole. Free #WordPress #security #plugin by Jeff Starr @perishable') .'&url='. rawurlencode('https://wordpress.org/plugins/blackhole-bad-bots/') .'">Share on Mastodon &raquo;</a></li>
+			<li><a target="_blank" rel="noopener noreferrer" href="https://bsky.app/intent/compose?text='. rawurlencode('Blackhole for Bad Bots: Trap bad bots in a virtual black hole. Free #WordPress #security #plugin by Jeff Starr @perishable https://wordpress.org/plugins/blackhole-bad-bots/') .'">Share on Bluesky &raquo;</a></li>
 		</ul>';
 		
 }
@@ -93,9 +95,9 @@ function blackhole_settings_contextual_help() {
 		array(
 			
 			'id' => 'blackhole-intro',
-			'title' => esc_attr__('Introduction', 'blackhole-bad-bots'),
+			'title' => esc_attr__('Welcome', 'blackhole-bad-bots'),
 			'content' => 
-				'<p><strong>'. esc_html__('Introduction', 'blackhole-bad-bots') .'</strong></p>'.
+				'<p><strong>'. esc_html__('Welcome', 'blackhole-bad-bots') .'</strong></p>'.
 				
 				'<p>'. 
 					esc_html__('Blackhole for Bad Bots is a WordPress security plugin that detects and traps bad bots in a', 'blackhole-bad-bots') . 
@@ -111,16 +113,18 @@ function blackhole_settings_contextual_help() {
 				'<ul>'.
 					'<li><a target="_blank" rel="noopener noreferrer" href="https://wordpress.org/plugins/blackhole-bad-bots/">'. esc_html__('View the plugin documentation', 'blackhole-bad-bots') .'</a></li>'.
 					'<li><a target="_blank" rel="noopener noreferrer" href="https://wordpress.org/support/plugin/blackhole-bad-bots">'. esc_html__('Report an issue in the Support Forum', 'blackhole-bad-bots') .'</a></li>'. 
-					'<li><a target="_blank" rel="noopener noreferrer" href="https://plugin-planet.com/blackhole-pro/#contact">'. esc_html__('Contact the plugin developer for help', 'blackhole-bad-bots') .'</a></li>'.
+					'<li><a target="_blank" rel="noopener noreferrer" href="https://plugin-planet.com/support/#contact">'. esc_html__('Contact the plugin developer for help', 'blackhole-bad-bots') .'</a></li>'.
 					'<li><a target="_blank" rel="noopener noreferrer" href="https://plugin-planet.com/blackhole-pro/">'. esc_html__('Check out Blackhole Pro', 'blackhole-bad-bots') .'</a></li>'.
 				'</ul>'.
 				
 				'<p><strong>'. esc_html__('About the Developer', 'blackhole-bad-bots') .'</strong></p>'.
 				
 				'<p>'. 
-					esc_html__('Blackhole Pro is developed by', 'blackhole-bad-bots') .' <a target="_blank" rel="noopener noreferrer" href="https://twitter.com/perishable">'. esc_html__('Jeff Starr', 'blackhole-bad-bots') .'</a>, '.
-					esc_html__('10-year WordPress veteran and', 'blackhole-bad-bots') .' <a target="_blank" rel="noopener noreferrer" href="https://books.perishablepress.com/">'. esc_html__('book author', 'blackhole-bad-bots') .'</a>.'.
+					esc_html__('Blackhole is developed by', 'blackhole-bad-bots') .' <a target="_blank" rel="noopener noreferrer" href="https://profiles.wordpress.org/specialk/">'. esc_html__('Jeff Starr', 'blackhole-bad-bots') .'</a>, '.
+					esc_html__('15-year', 'blackhole-bad-bots') .' <a target="_blank" rel="noopener noreferrer" href="https://plugin-planet.com/">'. esc_html__('WordPress developer', 'blackhole-bad-bots') .'</a> '.
+					esc_html__('and', 'blackhole-bad-bots') .' <a target="_blank" rel="noopener noreferrer" href="https://books.perishablepress.com/">'. esc_html__('book author', 'blackhole-bad-bots') .'</a>.'.
 				'</p>'
+			
 		)
 	);
 	
@@ -161,19 +165,12 @@ function blackhole_settings_contextual_help() {
 					esc_html__('Worst-case scenario if someone ignores the warning and follows the link? Visit the Bad Bots screen and remove them from the list.', 'blackhole-bad-bots') . 
 				'</p>'.
 				
-				'<p><strong>'. esc_html__('Important note about cache plugins', 'blackhole-bad-bots') .'</strong></p>'.
+				'<p><strong>'. esc_html__('Important note about caching', 'blackhole-bad-bots') .'</strong></p>'.
 				
 				'<p>'. 
-					esc_html__('Blackhole works with any type of cache plugin where "page caching" is not enabled. ', 'blackhole-bad-bots') . 
+					esc_html__('Blackhole is not compatible with *any* type of caching.', 'blackhole-bad-bots') . 
+					' <a target="_blank" rel="noopener noreferrer" href="https://wordpress.org/support/topic/important-do-not-use-on-sites-with-caching/">'. esc_html__('Learn more at WordPress.org', 'blackhole-bad-bots') .'&nbsp;&raquo;</a>'.
 				'</p>'.
-				
-				'<p>'.
-					esc_html__('There are many types of cache plugins. They provide all sorts of different caching mechanisms and features. All caching features work great with Blackhole except for "page caching". ', 'blackhole-bad-bots') . 
-					esc_html__('With page caching, the required WP init hook may not be fired, which means that plugins like Blackhole are not able to log and ban requests dynamically. ', 'blackhole-bad-bots') . 
-					esc_html__('Fortunately, some of the most popular cache plugins provide settings that enable full compatibility with Blackhole. For a complete list, check out', 'blackhole-bad-bots') . 
-					' <a target="_blank" rel="noopener noreferrer" href="https://plugin-planet.com/blackhole-pro-cache-plugins/">this post</a> '.
-					esc_html__('at Plugin Planet.', 'blackhole-bad-bots') . 
-				'</p>'. 
 				
 				'<p><strong>'. esc_html__('How to use Blackhole Pro', 'blackhole-bad-bots') .'</strong></p>'.
 				
@@ -201,7 +198,10 @@ function blackhole_settings_contextual_help() {
 				
 				'<p><strong>'. esc_html__('Verify that Blackhole is working', 'blackhole-bad-bots') .'</strong></p>'.
 				
-				'<p>'. esc_html__('Here is a tutorial that explains how to', 'blackhole-bad-bots') .' <a target="_blank" rel="noopener noreferrer" href="https://plugin-planet.com/blackhole-pro-check-plugin-working/">'. esc_html__('verify that Blackhole is working properly', 'blackhole-bad-bots') .'</a>.</p>'
+				'<p>'. 
+					esc_html__('Here is a tutorial that explains how to', 'blackhole-bad-bots') .' <a target="_blank" rel="noopener noreferrer" href="https://plugin-planet.com/blackhole-pro-check-plugin-working/">'. esc_html__('verify that Blackhole is working properly', 'blackhole-bad-bots') .'</a>. '. 
+					esc_html__('Tip: when testing blackhole functionality, remember to remove your IP address from the &ldquo;Whitelist IP&rdquo; setting. And if testing in Chrome browser, remove the &ldquo;chrome&rdquo; string from &ldquo;Whitelist Bots&rdquo; setting.', 'blackhole-bad-bots') . 
+				'</p>'
 			
 		)
 	);
@@ -272,17 +272,25 @@ function blackhole_settings_contextual_help() {
 				
 				'<p><strong>'. esc_html__('Email Address', 'blackhole-bad-bots') .'</strong></p>'. 
 				
-				'<p>'. esc_html__('The email address to which email alerts should be sent. ', 'blackhole-bad-bots') . '</p>'.
+				'<p>'. esc_html__('The email address to which email alerts should be sent. Use commas to separate multiple addresses.', 'blackhole-bad-bots') . '</p>'.
 				
 				'<p><em>'. esc_html__('Default: Admin email', 'blackhole-bad-bots') .'</em></p>'. 
 				
 				'<p><strong>'. esc_html__('Email From', 'blackhole-bad-bots') .'</strong></p>'. 
 				
 				'<p>'. 
-					esc_html__('The address to be used in the &ldquo;From&rdquo; header for email alerts. ', 'blackhole-bad-bots') . 
+					esc_html__('The address to be used in the &ldquo;From&rdquo; header for email alerts. Use commas to separate multiple addresses. ', 'blackhole-bad-bots') . 
 					esc_html__('If your email address is a domain-based address, then this setting should be the same as the previous Email setting. ', 'blackhole-bad-bots') . 
 					esc_html__('Otherwise, if you are using a 3rd-party email service, this setting should be a local, domain-based address. ', 'blackhole-bad-bots') . 
 					esc_html__('If you find that the email alerts are getting sent to the spam bin, this setting may help.', 'blackhole-bad-bots') . 
+				'</p>'.
+				
+				'<p><strong>'. esc_html__('Important!', 'blackhole-bad-bots') .'</strong></p>'. 
+				
+				'<p>'.
+					esc_html__('If multiple addresses are specified for the setting &ldquo;Email Address&rdquo;, ', 'blackhole-bad-bots') .
+					esc_html__('include an equal number of addresses for the setting &ldquo;Email From&rdquo; (in the same order). ', 'blackhole-bad-bots') .
+					esc_html__('They should match up.', 'blackhole-bad-bots') .
 				'</p>'.
 				
 				'<p><em>'. esc_html__('Default: Admin email', 'blackhole-bad-bots') .'</em></p>'
@@ -295,7 +303,7 @@ function blackhole_settings_contextual_help() {
 		array(
 			
 			'id' => 'blackhole-frontend-display',
-			'title' => esc_attr__('Frontend Display', 'blackhole-bad-bots'),
+			'title' => esc_attr__('Front-End Display', 'blackhole-bad-bots'),
 			'content' => 
 				
 				'<p><strong>'. esc_html__('Message Display', 'blackhole-bad-bots') .'</strong></p>'.
@@ -350,12 +358,34 @@ function blackhole_settings_contextual_help() {
 			'id' => 'blackhole-whitelist',
 			'title' => esc_attr__('Whitelist Settings', 'blackhole-bad-bots'),
 			'content' => 
-				'<p><strong>'. esc_html__('Whitelisted Bots', 'blackhole-bad-bots') .'</strong></p>'.
+				'<p><strong>'. esc_html__('Whitelist Bots', 'blackhole-bad-bots') .'</strong></p>'.
 				
 				'<p>'. 
 					esc_html__('Blackhole blocks bad bots via their reported IP address. This setting enables you to whitelist bots based on their reported user agent. ', 'blackhole-bad-bots') . 
 					esc_html__('That way you will never block important things like Google, et al. When adding user agents to the list, keep the names short, simple, and as unique as possible. Also do not include any special characters. Separate multiple strings with commas.', 'blackhole-bad-bots') . 
 				'</p>'.
+				
+				'<p>'. 
+					'<span class="message-dot"></span><strong>'. esc_html__('Important Message:', 'blackhole-bad-bots') .'</strong> '.
+					esc_html__('The &ldquo;Whitelist Bots&rdquo; setting works by checking the bot&rsquo;s reported user agent. Bots often spoof or fake their reported user agent. So if the bot is claiming to be Googlebot, and &ldquo;google&rdquo; is included in the Whitelist Bots setting, the bot will *not* be added to the block list, and will be able to visit your site just like anyone else. ', 'blackhole-bad-bots') . 
+					esc_html__('To prevent this, you can remove all entries from the Whitelist Bots setting, so it is empty. That way, there will be no whitelisted user agents to spoof, and all bots will be blocked or not blocked based on their IP address.', 'blackhole-bad-bots') . 
+				'</p>'.
+				
+				'<p>'. 
+					esc_html__('The downside to *not* whitelisting any user agents, is that &ldquo;good&rdquo; bots are known to disobey robots.txt and nofollow rules, and thus may fall into the blackhole trap and get blocked from your site. So basically you have a couple of options:', 'blackhole-bad-bots') . 
+				'</p>'.
+				
+				'<ul>'. 
+					'<li>'. esc_html__('Recommended approach: leave the whitelist bots in place and let the plugin work as it has for over 10 years. This way, many bad bots will be blocked, but any bots pretending to be Googlebot or any other whitelisted user agent will not be blocked.', 'blackhole-bad-bots') .'</li>'. 
+					'<li>'. esc_html__('Or, you can remove all entries from the Whitelist Bots setting, and use the &ldquo;Whitelist IPs&rdquo; setting instead. It requires more work to find and add the related IP addresses, but doing so will make it impossible to spoof any user agents.', 'blackhole-bad-bots') .'</li>'. 
+				'</ul>'. 
+				
+				'<p>'. 
+					esc_html__('If you go with the second approach, you can find the IP addresses for most bots online. For example, here is how to', 'blackhole-bad-bots') .' <a target="_blank" rel="noopener noreferrer" href="https://searchengineland.com/google-publishes-the-list-of-googlebot-ip-addresses-375935">'. esc_html__('get all IP addresses for googlebot', 'blackhole-bad-bots') .'</a>, '. 
+					esc_html__('and', 'blackhole-bad-bots') .' <a target="_blank" rel="noopener noreferrer" href="https://searchengineland.com/microsoft-list-of-bingbot-ip-addresses-released-376039">'. esc_html__('all IP addresses for Bingbot', 'blackhole-bad-bots') .'</a>.'. 
+				'</p>'.
+				
+				'<p><strong>'. esc_html__('Important:', 'blackhole-bad-bots') .'</strong> '. esc_html__('User-agent pattern matching is substring-based. So for example, if you enter "chrome" in the whitelist setting, then *any* user agent that contains the string "chrome" will be matched. Caution is advised.', 'blackhole-bad-bots') .'</p>'.
 				
 				'<p><strong>'. esc_html__('Important:', 'blackhole-bad-bots') .'</strong> '. esc_html__('Commas are used to separate the user-agent strings. Do NOT include them anywhere else.', 'blackhole-bad-bots') .'</p>'.
 				
@@ -363,7 +393,7 @@ function blackhole_settings_contextual_help() {
 				
 				'<p><em>'. esc_html__('Default:', 'blackhole-bad-bots') .' a6-indexer, adsbot-google, ahrefsbot, aolbuild, apis-google, baidu, bingbot, bingpreview, butterfly, cloudflare, chrome, duckduckgo, embedly, facebookexternalhit, facebot, google page speed, googlebot, ia_archiver, linkedinbot, mediapartners-google, msnbot, netcraftsurvey, outbrain, pinterest, quora, rogerbot, showyoubot, slackbot, slurp, sogou, teoma, tweetmemebot, twitterbot, uptimerobot, urlresolver, vkshare, w3c_validator, wordpress, wp rocket, yandex</em></p>'. 
 				
-				'<p><strong>'. esc_html__('Whitelisted IPs', 'blackhole-bad-bots') .'</strong></p>'.
+				'<p><strong>'. esc_html__('Whitelist IPs', 'blackhole-bad-bots') .'</strong></p>'.
 				
 				'<p>'. 
 					esc_html__('Here you can whitelist bots based on their IP address. ', 'blackhole-bad-bots') . 
@@ -372,15 +402,15 @@ function blackhole_settings_contextual_help() {
 				'</p>'.
 				
 				'<ul>'. 
-					'<li>'. esc_html__('Block an individual IP address, like', 'blackhole-bad-bots') .' <code>173.203.204.22</code></li>'. 
-					'<li>'. esc_html__('Block a range of sequential IP addresses, like', 'blackhole-bad-bots') .' <code>173.203.</code></li>'. 
-					'<li>'. esc_html__('Block a range of IP addresses in CIDR notation, like', 'blackhole-bad-bots') .' <code>173.203.204.22/24</code></li>'. 
+					'<li>'. esc_html__('Add an individual IP address, like', 'blackhole-bad-bots') .' <code>173.203.204.22</code></li>'. 
+					'<li>'. esc_html__('Add a range of sequential IP addresses, like', 'blackhole-bad-bots') .' <code>173.203.</code></li>'. 
+					'<li>'. esc_html__('Add a range of IP addresses in CIDR notation, like', 'blackhole-bad-bots') .' <code>173.203.204.22/24</code></li>'. 
 				'</ul>'. 
 				
 				'<p>'. 
 					esc_html__('Separate multiple IP/strings with commas. ', 'blackhole-bad-bots') . 
 					esc_html__('Note that the plugin automatically adds your server IP address, if it is available. ', 'blackhole-bad-bots') . 
-					esc_html__('If you are using anything like caching, load-balancing, or reverse proxy, make sure to add their respective IPs to the whitelist.', 'blackhole-bad-bots') . 
+					esc_html__('If you are using anything like load-balancing or reverse proxy, make sure to add their respective IPs to the whitelist as well.', 'blackhole-bad-bots') . 
 				'</p>'.
 				
 				'<p><strong>'. esc_html__('Important:', 'blackhole-bad-bots') .'</strong> '. esc_html__('Commas are used to separate the IP addresses. Do NOT include them anywhere else.', 'blackhole-bad-bots') .'</p>'.
